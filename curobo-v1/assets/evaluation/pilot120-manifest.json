@@ -1,0 +1,1120 @@
+{
+  "schema": "curobo-v1-public-pilot-v1",
+  "corpus_git_revision": "81e3d1d605de84100d8ab880b43096aba221a48b",
+  "sources": {
+    "motion_benchmaker": {
+      "url": "https://raw.githubusercontent.com/fishbotics/robometrics/81e3d1d605de84100d8ab880b43096aba221a48b/robometrics/content/dataset/mb_set.yaml",
+      "sha256": "5165ad4fb55f93c63dbbdda6f25a14f3ceb24ee3305e27ad317f38f1e0d6ed0d",
+      "raw": 800,
+      "eligible": 799
+    },
+    "mpinets": {
+      "url": "https://raw.githubusercontent.com/fishbotics/robometrics/81e3d1d605de84100d8ab880b43096aba221a48b/robometrics/content/dataset/mpinets_set.yaml",
+      "sha256": "9189186d83e51600a2c768aa7657933aa052150501852771994757052b797bbf",
+      "raw": 1800,
+      "eligible": 1791
+    }
+  },
+  "selection": {
+    "seed": 20261208,
+    "ranking": "SHA-256 of the ASCII string seed/dataset/source_group/raw_index_0based",
+    "eligibility": "collision_buffer_ik >= 0, as in the v0.7.8 runner",
+    "family_quota": 10,
+    "mpinets_quota": "alternate 2/3/5 and 3/2/5 for neutral_goal/neutral_start/task_oriented",
+    "reads_planner_outcomes": false
+  },
+  "task": {
+    "robot": "Franka Panda",
+    "payload_kg": 0,
+    "curobo_tag": "v0.7.8",
+    "official_entry_point": "MotionGen.plan_single",
+    "start_and_goal": "original start joints and Cartesian end-effector goal pose"
+  },
+  "counts": {
+    "total": 120,
+    "motion_benchmaker": 80,
+    "mpinets": 40
+  },
+  "cases": [
+    {
+      "case_id": "motion_benchmaker:bookshelf_small_panda:30",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_small_panda",
+      "source_group": "bookshelf_small_panda",
+      "raw_index_0based": 30,
+      "v078_runner_index_1based": 31,
+      "request_sha256": "06515e27d1c2f02dcc5c9af22277ff6c38f0edaeac2b184d8a31fe7336aa3dae"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_small_panda:41",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_small_panda",
+      "source_group": "bookshelf_small_panda",
+      "raw_index_0based": 41,
+      "v078_runner_index_1based": 42,
+      "request_sha256": "160e06555ecc35071e442eefb40c62f0ddda0675042766a0caf52c2554c5d0e0"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_small_panda:49",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_small_panda",
+      "source_group": "bookshelf_small_panda",
+      "raw_index_0based": 49,
+      "v078_runner_index_1based": 50,
+      "request_sha256": "ae2aab64f85bc422c0c9ff954e55960c8f9595c3de12b9ac81c6c250d4a99e5c"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_small_panda:60",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_small_panda",
+      "source_group": "bookshelf_small_panda",
+      "raw_index_0based": 60,
+      "v078_runner_index_1based": 61,
+      "request_sha256": "fc4dd8ff29b1f6e546d027ee02bbd62b5933aa54f896378c768c35204a385a04"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_small_panda:64",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_small_panda",
+      "source_group": "bookshelf_small_panda",
+      "raw_index_0based": 64,
+      "v078_runner_index_1based": 65,
+      "request_sha256": "a2496a2932fd45e9b644c2eecbb33295fedf467361697da7f09465b75b8b329e"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_small_panda:65",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_small_panda",
+      "source_group": "bookshelf_small_panda",
+      "raw_index_0based": 65,
+      "v078_runner_index_1based": 66,
+      "request_sha256": "fb17697fe96a1fd85b527b45dea0968f3d527870d9ed73c0777f50a39796397d"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_small_panda:69",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_small_panda",
+      "source_group": "bookshelf_small_panda",
+      "raw_index_0based": 69,
+      "v078_runner_index_1based": 70,
+      "request_sha256": "4cb4411c2e1c7ccb107ed099529a34cf841ad8779a1a440b102b716c9d188cab"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_small_panda:75",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_small_panda",
+      "source_group": "bookshelf_small_panda",
+      "raw_index_0based": 75,
+      "v078_runner_index_1based": 76,
+      "request_sha256": "c7ca5c1624678aa4d83f46da636f3e598c19de7918da2518362e065f4527ffc0"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_small_panda:85",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_small_panda",
+      "source_group": "bookshelf_small_panda",
+      "raw_index_0based": 85,
+      "v078_runner_index_1based": 86,
+      "request_sha256": "4c24834901dfe63c1416e1d38d2a8d6cf7a6bfc04e5a182c6d32e2d2a6891264"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_small_panda:99",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_small_panda",
+      "source_group": "bookshelf_small_panda",
+      "raw_index_0based": 99,
+      "v078_runner_index_1based": 100,
+      "request_sha256": "5edc104fb3cfcc2bec0b6116846fe20e060d04cf2e2786796afaedd7900f5716"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_tall_panda:3",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_tall_panda",
+      "source_group": "bookshelf_tall_panda",
+      "raw_index_0based": 3,
+      "v078_runner_index_1based": 4,
+      "request_sha256": "f59d5e58bc681381b75f506daea8292840d4cca4e84d768abbd2fa3897822d0a"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_tall_panda:43",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_tall_panda",
+      "source_group": "bookshelf_tall_panda",
+      "raw_index_0based": 43,
+      "v078_runner_index_1based": 44,
+      "request_sha256": "f998169466e5f0c1fa3364fab8ffa85747f1db93f870bbaf487cee88a4ae6574"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_tall_panda:47",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_tall_panda",
+      "source_group": "bookshelf_tall_panda",
+      "raw_index_0based": 47,
+      "v078_runner_index_1based": 48,
+      "request_sha256": "4b88cb731845a47bd8657e7fe756977e45cfa6743df7440e1e91a54e3123061f"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_tall_panda:53",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_tall_panda",
+      "source_group": "bookshelf_tall_panda",
+      "raw_index_0based": 53,
+      "v078_runner_index_1based": 54,
+      "request_sha256": "8f3f5ef281c76cf885d765dc42575ebdb544c34c8d4e92aa7394bb50eb1318df"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_tall_panda:56",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_tall_panda",
+      "source_group": "bookshelf_tall_panda",
+      "raw_index_0based": 56,
+      "v078_runner_index_1based": 57,
+      "request_sha256": "21cc7ffab900eaeeb49de9eea28a979d5bf11e07d845708ba43cc793e5ed634b"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_tall_panda:69",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_tall_panda",
+      "source_group": "bookshelf_tall_panda",
+      "raw_index_0based": 69,
+      "v078_runner_index_1based": 70,
+      "request_sha256": "b01294748e5b605ee1fb4fc00cb434044d6e1d2112569d181853f0b168c706b5"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_tall_panda:71",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_tall_panda",
+      "source_group": "bookshelf_tall_panda",
+      "raw_index_0based": 71,
+      "v078_runner_index_1based": 72,
+      "request_sha256": "c51849914bac084504ee058a7db4fee7e82cda37980c7bfe777120b6c0a0a8a2"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_tall_panda:74",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_tall_panda",
+      "source_group": "bookshelf_tall_panda",
+      "raw_index_0based": 74,
+      "v078_runner_index_1based": 75,
+      "request_sha256": "a87eb79ff446b94fdce6eb623d9b7b4b4480fdcce01c1eeb86754c96882b7ad4"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_tall_panda:85",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_tall_panda",
+      "source_group": "bookshelf_tall_panda",
+      "raw_index_0based": 85,
+      "v078_runner_index_1based": 86,
+      "request_sha256": "224dab90c8e10176278fbf6e2a4944f167f261d606bd4e050d2636d0c2fcd7a1"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_tall_panda:98",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_tall_panda",
+      "source_group": "bookshelf_tall_panda",
+      "raw_index_0based": 98,
+      "v078_runner_index_1based": 99,
+      "request_sha256": "c8356d4b3bbb65051d87faec1ccaf29b11433ddef0b6bcaf06ababb4dc5e7ae3"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_thin_panda:39",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_thin_panda",
+      "source_group": "bookshelf_thin_panda",
+      "raw_index_0based": 39,
+      "v078_runner_index_1based": 40,
+      "request_sha256": "a688dc51db86214ddd840405769f0e16178400abd303309bcd91e6edad4d5f7e"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_thin_panda:42",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_thin_panda",
+      "source_group": "bookshelf_thin_panda",
+      "raw_index_0based": 42,
+      "v078_runner_index_1based": 43,
+      "request_sha256": "b3407857c35961025017c535b6a0be015902c973dec1b29af079df5fedde892a"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_thin_panda:50",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_thin_panda",
+      "source_group": "bookshelf_thin_panda",
+      "raw_index_0based": 50,
+      "v078_runner_index_1based": 51,
+      "request_sha256": "ee7ad38efcd57c499347bbda37dd4239ba77382d181f6925a2363b142d887db6"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_thin_panda:52",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_thin_panda",
+      "source_group": "bookshelf_thin_panda",
+      "raw_index_0based": 52,
+      "v078_runner_index_1based": 53,
+      "request_sha256": "74692c1496575d679f950bc573217e98262850525d578d7050a1395b74a5ab09"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_thin_panda:55",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_thin_panda",
+      "source_group": "bookshelf_thin_panda",
+      "raw_index_0based": 55,
+      "v078_runner_index_1based": 56,
+      "request_sha256": "1a12c48077da46218a00b5192a235ed34c940463c035d2007c0786240d635972"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_thin_panda:57",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_thin_panda",
+      "source_group": "bookshelf_thin_panda",
+      "raw_index_0based": 57,
+      "v078_runner_index_1based": 58,
+      "request_sha256": "2c91bfa76233508bc4a32039287d74636492bc9a00e5674ce65480919d123910"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_thin_panda:72",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_thin_panda",
+      "source_group": "bookshelf_thin_panda",
+      "raw_index_0based": 72,
+      "v078_runner_index_1based": 73,
+      "request_sha256": "484285cb3a20c1db26015254cf72176a679ff5f9f9d7cf3e89d94a401afeb38d"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_thin_panda:77",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_thin_panda",
+      "source_group": "bookshelf_thin_panda",
+      "raw_index_0based": 77,
+      "v078_runner_index_1based": 78,
+      "request_sha256": "76a081422fe5cb2ba22b7978a262daa15e9c6cbf0ae1a4ad9021ca9c914086a2"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_thin_panda:86",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_thin_panda",
+      "source_group": "bookshelf_thin_panda",
+      "raw_index_0based": 86,
+      "v078_runner_index_1based": 87,
+      "request_sha256": "d1c3cf210816118d7b964242a19898e3d9517dce44008dc885febd8110fd9335"
+    },
+    {
+      "case_id": "motion_benchmaker:bookshelf_thin_panda:88",
+      "dataset": "motion_benchmaker",
+      "scene_family": "bookshelf_thin_panda",
+      "source_group": "bookshelf_thin_panda",
+      "raw_index_0based": 88,
+      "v078_runner_index_1based": 89,
+      "request_sha256": "aa74b6218c8faaba9d044eda2683cdaed35840a84d32bd8b34f55cf079838777"
+    },
+    {
+      "case_id": "motion_benchmaker:box_panda:10",
+      "dataset": "motion_benchmaker",
+      "scene_family": "box_panda",
+      "source_group": "box_panda",
+      "raw_index_0based": 10,
+      "v078_runner_index_1based": 11,
+      "request_sha256": "441280540c3ac5b7a2aff6dc91716080ac7924f35c67ae3d79cd64644fe6aa5f"
+    },
+    {
+      "case_id": "motion_benchmaker:box_panda:33",
+      "dataset": "motion_benchmaker",
+      "scene_family": "box_panda",
+      "source_group": "box_panda",
+      "raw_index_0based": 33,
+      "v078_runner_index_1based": 34,
+      "request_sha256": "490a9e4fd58f898f503cef70083147729bee23f7c20594fef68432ff26eb2e21"
+    },
+    {
+      "case_id": "motion_benchmaker:box_panda:34",
+      "dataset": "motion_benchmaker",
+      "scene_family": "box_panda",
+      "source_group": "box_panda",
+      "raw_index_0based": 34,
+      "v078_runner_index_1based": 35,
+      "request_sha256": "dc9fa17ac20f1ae62948b8fc152a93a15281f22f85db580423cf0254e2e94ceb"
+    },
+    {
+      "case_id": "motion_benchmaker:box_panda:39",
+      "dataset": "motion_benchmaker",
+      "scene_family": "box_panda",
+      "source_group": "box_panda",
+      "raw_index_0based": 39,
+      "v078_runner_index_1based": 40,
+      "request_sha256": "a521bd9d8b07d985335d945b4d3d8d69041459f388c8084a74a2714301589ece"
+    },
+    {
+      "case_id": "motion_benchmaker:box_panda:40",
+      "dataset": "motion_benchmaker",
+      "scene_family": "box_panda",
+      "source_group": "box_panda",
+      "raw_index_0based": 40,
+      "v078_runner_index_1based": 41,
+      "request_sha256": "320b5443a17c4410d33fae5577866180699353c9e03264aaf0d83b31d8f1df6b"
+    },
+    {
+      "case_id": "motion_benchmaker:box_panda:41",
+      "dataset": "motion_benchmaker",
+      "scene_family": "box_panda",
+      "source_group": "box_panda",
+      "raw_index_0based": 41,
+      "v078_runner_index_1based": 42,
+      "request_sha256": "56df0930925dca83a3c09e4e30724a8b61ada1f4d5cef051e381682e5b58f4ab"
+    },
+    {
+      "case_id": "motion_benchmaker:box_panda:61",
+      "dataset": "motion_benchmaker",
+      "scene_family": "box_panda",
+      "source_group": "box_panda",
+      "raw_index_0based": 61,
+      "v078_runner_index_1based": 62,
+      "request_sha256": "a942973eb9cab79b1a8ad45e2737ba449db3ed4a0155eaa596fab79109464675"
+    },
+    {
+      "case_id": "motion_benchmaker:box_panda:70",
+      "dataset": "motion_benchmaker",
+      "scene_family": "box_panda",
+      "source_group": "box_panda",
+      "raw_index_0based": 70,
+      "v078_runner_index_1based": 71,
+      "request_sha256": "00481cbf9b768c0c5a184b516ca80dcb1523aca9b4feae87d7d5df9fed4d6cc9"
+    },
+    {
+      "case_id": "motion_benchmaker:box_panda:75",
+      "dataset": "motion_benchmaker",
+      "scene_family": "box_panda",
+      "source_group": "box_panda",
+      "raw_index_0based": 75,
+      "v078_runner_index_1based": 76,
+      "request_sha256": "5fde66c98a75233f1918e3d0e95e10be90d8b7c730bf3eed7553a1f30931f80b"
+    },
+    {
+      "case_id": "motion_benchmaker:box_panda:94",
+      "dataset": "motion_benchmaker",
+      "scene_family": "box_panda",
+      "source_group": "box_panda",
+      "raw_index_0based": 94,
+      "v078_runner_index_1based": 95,
+      "request_sha256": "dfe0a8f26be4b84affcaa12537f9c41e7468c97629b45b569a9ae6f6a4ceee60"
+    },
+    {
+      "case_id": "motion_benchmaker:box_panda_flipped:10",
+      "dataset": "motion_benchmaker",
+      "scene_family": "box_panda_flipped",
+      "source_group": "box_panda_flipped",
+      "raw_index_0based": 10,
+      "v078_runner_index_1based": 11,
+      "request_sha256": "56885a625a7554706b9150a8d4af210e39403a1ea5668b421f3f3f191f7e4c85"
+    },
+    {
+      "case_id": "motion_benchmaker:box_panda_flipped:11",
+      "dataset": "motion_benchmaker",
+      "scene_family": "box_panda_flipped",
+      "source_group": "box_panda_flipped",
+      "raw_index_0based": 11,
+      "v078_runner_index_1based": 12,
+      "request_sha256": "7b6af886db07cd28bbd6c59c379c010e225712faee531969993643cf6b12433b"
+    },
+    {
+      "case_id": "motion_benchmaker:box_panda_flipped:41",
+      "dataset": "motion_benchmaker",
+      "scene_family": "box_panda_flipped",
+      "source_group": "box_panda_flipped",
+      "raw_index_0based": 41,
+      "v078_runner_index_1based": 42,
+      "request_sha256": "5da8200ee385880a32b136ad3fb877b9e39794acb803fbc771fb020b59151360"
+    },
+    {
+      "case_id": "motion_benchmaker:box_panda_flipped:55",
+      "dataset": "motion_benchmaker",
+      "scene_family": "box_panda_flipped",
+      "source_group": "box_panda_flipped",
+      "raw_index_0based": 55,
+      "v078_runner_index_1based": 56,
+      "request_sha256": "746f3485cefface6cedaabf5c72d62ee08cda0c4741eabcf2950dc1b978f8d12"
+    },
+    {
+      "case_id": "motion_benchmaker:box_panda_flipped:62",
+      "dataset": "motion_benchmaker",
+      "scene_family": "box_panda_flipped",
+      "source_group": "box_panda_flipped",
+      "raw_index_0based": 62,
+      "v078_runner_index_1based": 63,
+      "request_sha256": "52bbfbd10a939ed384ffd5aad4d904e8113cb01e86c2f87087a8f038d6400b39"
+    },
+    {
+      "case_id": "motion_benchmaker:box_panda_flipped:69",
+      "dataset": "motion_benchmaker",
+      "scene_family": "box_panda_flipped",
+      "source_group": "box_panda_flipped",
+      "raw_index_0based": 69,
+      "v078_runner_index_1based": 70,
+      "request_sha256": "ea792966bcec4873377e3bda80c443b2fa88f71198538fa9292ec93e88ce7351"
+    },
+    {
+      "case_id": "motion_benchmaker:box_panda_flipped:80",
+      "dataset": "motion_benchmaker",
+      "scene_family": "box_panda_flipped",
+      "source_group": "box_panda_flipped",
+      "raw_index_0based": 80,
+      "v078_runner_index_1based": 81,
+      "request_sha256": "83182d05fa8d83fc55d6dc44169787b2ca081194a193cca52bce33fd9894bc0b"
+    },
+    {
+      "case_id": "motion_benchmaker:box_panda_flipped:86",
+      "dataset": "motion_benchmaker",
+      "scene_family": "box_panda_flipped",
+      "source_group": "box_panda_flipped",
+      "raw_index_0based": 86,
+      "v078_runner_index_1based": 87,
+      "request_sha256": "74dc0a82ae5cbbf86df51edfd3a8f3177bf8da2d9d1548e9ae231a44e2724d11"
+    },
+    {
+      "case_id": "motion_benchmaker:box_panda_flipped:87",
+      "dataset": "motion_benchmaker",
+      "scene_family": "box_panda_flipped",
+      "source_group": "box_panda_flipped",
+      "raw_index_0based": 87,
+      "v078_runner_index_1based": 88,
+      "request_sha256": "e2ff5d2b7dd3fafee8ba0c9959cce380e3f3f5882bbaab22151b00684647af4e"
+    },
+    {
+      "case_id": "motion_benchmaker:box_panda_flipped:99",
+      "dataset": "motion_benchmaker",
+      "scene_family": "box_panda_flipped",
+      "source_group": "box_panda_flipped",
+      "raw_index_0based": 99,
+      "v078_runner_index_1based": 100,
+      "request_sha256": "c80e6a4574849d6b25d96f9c0beff1b329f1653494955de2fe0b45408b20f010"
+    },
+    {
+      "case_id": "motion_benchmaker:cage_panda:3",
+      "dataset": "motion_benchmaker",
+      "scene_family": "cage_panda",
+      "source_group": "cage_panda",
+      "raw_index_0based": 3,
+      "v078_runner_index_1based": 4,
+      "request_sha256": "9d847e5ca3d32e1afa947be45876bce94321bbd4505d835fb901ddc82ba717ab"
+    },
+    {
+      "case_id": "motion_benchmaker:cage_panda:5",
+      "dataset": "motion_benchmaker",
+      "scene_family": "cage_panda",
+      "source_group": "cage_panda",
+      "raw_index_0based": 5,
+      "v078_runner_index_1based": 6,
+      "request_sha256": "b0d136046097f4a189bdf468e799202efb81b0e6aecb4621eff5601fff817733"
+    },
+    {
+      "case_id": "motion_benchmaker:cage_panda:14",
+      "dataset": "motion_benchmaker",
+      "scene_family": "cage_panda",
+      "source_group": "cage_panda",
+      "raw_index_0based": 14,
+      "v078_runner_index_1based": 15,
+      "request_sha256": "795fb3e56b63b1a8084212c36098e319636fbac81d1a35c3b576de59d1661f00"
+    },
+    {
+      "case_id": "motion_benchmaker:cage_panda:15",
+      "dataset": "motion_benchmaker",
+      "scene_family": "cage_panda",
+      "source_group": "cage_panda",
+      "raw_index_0based": 15,
+      "v078_runner_index_1based": 16,
+      "request_sha256": "5d2691b6c84fdd7b560bd256c96615edd858e59d2aa5340d45a916d8c4a048c9"
+    },
+    {
+      "case_id": "motion_benchmaker:cage_panda:32",
+      "dataset": "motion_benchmaker",
+      "scene_family": "cage_panda",
+      "source_group": "cage_panda",
+      "raw_index_0based": 32,
+      "v078_runner_index_1based": 33,
+      "request_sha256": "3bfeaa85c8c196fd1c73c762811c4fcb39a6a353cb80d9f7c39a8180945a9fce"
+    },
+    {
+      "case_id": "motion_benchmaker:cage_panda:42",
+      "dataset": "motion_benchmaker",
+      "scene_family": "cage_panda",
+      "source_group": "cage_panda",
+      "raw_index_0based": 42,
+      "v078_runner_index_1based": 43,
+      "request_sha256": "933d61964a8bf7783c26c61666f9c6575ad1a4709e672ab37ac922f4400784cf"
+    },
+    {
+      "case_id": "motion_benchmaker:cage_panda:48",
+      "dataset": "motion_benchmaker",
+      "scene_family": "cage_panda",
+      "source_group": "cage_panda",
+      "raw_index_0based": 48,
+      "v078_runner_index_1based": 49,
+      "request_sha256": "5feabca6b150f84a039b27b30d01a71a6c3331587de076dbab5b5dd6049212e9"
+    },
+    {
+      "case_id": "motion_benchmaker:cage_panda:56",
+      "dataset": "motion_benchmaker",
+      "scene_family": "cage_panda",
+      "source_group": "cage_panda",
+      "raw_index_0based": 56,
+      "v078_runner_index_1based": 57,
+      "request_sha256": "863285fafaac20a1ceed01f2143abf5eef9629c62a2e50f20a090bebe9e8ce79"
+    },
+    {
+      "case_id": "motion_benchmaker:cage_panda:58",
+      "dataset": "motion_benchmaker",
+      "scene_family": "cage_panda",
+      "source_group": "cage_panda",
+      "raw_index_0based": 58,
+      "v078_runner_index_1based": 59,
+      "request_sha256": "57959c098561a15eda02a9d494c92fd9b0f091340c0623a056c7056579515671"
+    },
+    {
+      "case_id": "motion_benchmaker:cage_panda:62",
+      "dataset": "motion_benchmaker",
+      "scene_family": "cage_panda",
+      "source_group": "cage_panda",
+      "raw_index_0based": 62,
+      "v078_runner_index_1based": 63,
+      "request_sha256": "189a01de74040d4389168916e22dbf5ea77dac7fd3c3c79709bd58abce086ebb"
+    },
+    {
+      "case_id": "motion_benchmaker:table_pick_panda:25",
+      "dataset": "motion_benchmaker",
+      "scene_family": "table_pick_panda",
+      "source_group": "table_pick_panda",
+      "raw_index_0based": 25,
+      "v078_runner_index_1based": 26,
+      "request_sha256": "77f0852b582bed5c524c9ffe19481a001901baf00b7f64b5dc78e35783f4935f"
+    },
+    {
+      "case_id": "motion_benchmaker:table_pick_panda:30",
+      "dataset": "motion_benchmaker",
+      "scene_family": "table_pick_panda",
+      "source_group": "table_pick_panda",
+      "raw_index_0based": 30,
+      "v078_runner_index_1based": 31,
+      "request_sha256": "796be716541dd138f5d3a23a28954643d5b0c0b28d2de8971e26822b0b73c1cd"
+    },
+    {
+      "case_id": "motion_benchmaker:table_pick_panda:47",
+      "dataset": "motion_benchmaker",
+      "scene_family": "table_pick_panda",
+      "source_group": "table_pick_panda",
+      "raw_index_0based": 47,
+      "v078_runner_index_1based": 48,
+      "request_sha256": "b8dc2c868baa060a25b51c0ce87655186aef169c9cf0dc5d2d42605a620a8d91"
+    },
+    {
+      "case_id": "motion_benchmaker:table_pick_panda:50",
+      "dataset": "motion_benchmaker",
+      "scene_family": "table_pick_panda",
+      "source_group": "table_pick_panda",
+      "raw_index_0based": 50,
+      "v078_runner_index_1based": 51,
+      "request_sha256": "bc2350b3ce4b390e41ba80476160ad6aad83966570ae22634b400c7be7b97430"
+    },
+    {
+      "case_id": "motion_benchmaker:table_pick_panda:59",
+      "dataset": "motion_benchmaker",
+      "scene_family": "table_pick_panda",
+      "source_group": "table_pick_panda",
+      "raw_index_0based": 59,
+      "v078_runner_index_1based": 60,
+      "request_sha256": "31d1ef6903fa76c7d38f3cd447c5bd1db4ec0b2a09d2ab06a1b486fb0a66f565"
+    },
+    {
+      "case_id": "motion_benchmaker:table_pick_panda:77",
+      "dataset": "motion_benchmaker",
+      "scene_family": "table_pick_panda",
+      "source_group": "table_pick_panda",
+      "raw_index_0based": 77,
+      "v078_runner_index_1based": 78,
+      "request_sha256": "80ce6d22bad02dc4920756a6d6701deec2f541f5c5feeda0d8ec17383931b0a7"
+    },
+    {
+      "case_id": "motion_benchmaker:table_pick_panda:84",
+      "dataset": "motion_benchmaker",
+      "scene_family": "table_pick_panda",
+      "source_group": "table_pick_panda",
+      "raw_index_0based": 84,
+      "v078_runner_index_1based": 85,
+      "request_sha256": "5519b28881c35ffa7a4d44882ed27a864382bc85215b4b8803e7890899b49e5d"
+    },
+    {
+      "case_id": "motion_benchmaker:table_pick_panda:90",
+      "dataset": "motion_benchmaker",
+      "scene_family": "table_pick_panda",
+      "source_group": "table_pick_panda",
+      "raw_index_0based": 90,
+      "v078_runner_index_1based": 91,
+      "request_sha256": "c440f7c4026c286d31582723ce049f71bdb7563a6bdfc4a6ab26777ecb9600b8"
+    },
+    {
+      "case_id": "motion_benchmaker:table_pick_panda:93",
+      "dataset": "motion_benchmaker",
+      "scene_family": "table_pick_panda",
+      "source_group": "table_pick_panda",
+      "raw_index_0based": 93,
+      "v078_runner_index_1based": 94,
+      "request_sha256": "82c67bdb895338b3b36d13f09915c688e62869b766cea2f069b1826417c15638"
+    },
+    {
+      "case_id": "motion_benchmaker:table_pick_panda:99",
+      "dataset": "motion_benchmaker",
+      "scene_family": "table_pick_panda",
+      "source_group": "table_pick_panda",
+      "raw_index_0based": 99,
+      "v078_runner_index_1based": 100,
+      "request_sha256": "894d7ad99037d332b680b1c38c0dbc440110dba3a793f5e0fc14fd089a073811"
+    },
+    {
+      "case_id": "motion_benchmaker:table_under_pick_panda:9",
+      "dataset": "motion_benchmaker",
+      "scene_family": "table_under_pick_panda",
+      "source_group": "table_under_pick_panda",
+      "raw_index_0based": 9,
+      "v078_runner_index_1based": 10,
+      "request_sha256": "ed0caaa9f04d4b30ccc7ee6153bb555d6eb79905e44d5f1bf5a1dc3e93d2e7ca"
+    },
+    {
+      "case_id": "motion_benchmaker:table_under_pick_panda:14",
+      "dataset": "motion_benchmaker",
+      "scene_family": "table_under_pick_panda",
+      "source_group": "table_under_pick_panda",
+      "raw_index_0based": 14,
+      "v078_runner_index_1based": 15,
+      "request_sha256": "c5cb1ee1db222ab5e962bedf143d61c017e7188b83973866fcd4a1c2efed9827"
+    },
+    {
+      "case_id": "motion_benchmaker:table_under_pick_panda:16",
+      "dataset": "motion_benchmaker",
+      "scene_family": "table_under_pick_panda",
+      "source_group": "table_under_pick_panda",
+      "raw_index_0based": 16,
+      "v078_runner_index_1based": 17,
+      "request_sha256": "d344cb0fe9438cda595ff259d8ad16c764be617d1c1249ee21cedd1f259dea5b"
+    },
+    {
+      "case_id": "motion_benchmaker:table_under_pick_panda:18",
+      "dataset": "motion_benchmaker",
+      "scene_family": "table_under_pick_panda",
+      "source_group": "table_under_pick_panda",
+      "raw_index_0based": 18,
+      "v078_runner_index_1based": 19,
+      "request_sha256": "de841ab248d8e2d3eace7c9e45512826b9a898625b8a352f1c3559487c09749a"
+    },
+    {
+      "case_id": "motion_benchmaker:table_under_pick_panda:33",
+      "dataset": "motion_benchmaker",
+      "scene_family": "table_under_pick_panda",
+      "source_group": "table_under_pick_panda",
+      "raw_index_0based": 33,
+      "v078_runner_index_1based": 34,
+      "request_sha256": "04b12024b80d5d28f8a29aa8307500391e575bd07952109889730a77557e4005"
+    },
+    {
+      "case_id": "motion_benchmaker:table_under_pick_panda:35",
+      "dataset": "motion_benchmaker",
+      "scene_family": "table_under_pick_panda",
+      "source_group": "table_under_pick_panda",
+      "raw_index_0based": 35,
+      "v078_runner_index_1based": 36,
+      "request_sha256": "cdb2fdc03d7d1eeb90653eeb84772d846ebdee9a5c5ef31e6c8b539570dcead2"
+    },
+    {
+      "case_id": "motion_benchmaker:table_under_pick_panda:50",
+      "dataset": "motion_benchmaker",
+      "scene_family": "table_under_pick_panda",
+      "source_group": "table_under_pick_panda",
+      "raw_index_0based": 50,
+      "v078_runner_index_1based": 51,
+      "request_sha256": "389f392e4656bf01f71dd68e7b929a583199b47e6f1050ee7fcd6e4bfdf989b6"
+    },
+    {
+      "case_id": "motion_benchmaker:table_under_pick_panda:62",
+      "dataset": "motion_benchmaker",
+      "scene_family": "table_under_pick_panda",
+      "source_group": "table_under_pick_panda",
+      "raw_index_0based": 62,
+      "v078_runner_index_1based": 63,
+      "request_sha256": "52bdbfac53fd22621a7df334f8f6ba48adf81ab6ab62a392609b00761d4360f7"
+    },
+    {
+      "case_id": "motion_benchmaker:table_under_pick_panda:90",
+      "dataset": "motion_benchmaker",
+      "scene_family": "table_under_pick_panda",
+      "source_group": "table_under_pick_panda",
+      "raw_index_0based": 90,
+      "v078_runner_index_1based": 91,
+      "request_sha256": "ba2503a2cb99a25226d56d5f5212645fb9f9a9bb2e277b0a419e068df8f1926e"
+    },
+    {
+      "case_id": "motion_benchmaker:table_under_pick_panda:96",
+      "dataset": "motion_benchmaker",
+      "scene_family": "table_under_pick_panda",
+      "source_group": "table_under_pick_panda",
+      "raw_index_0based": 96,
+      "v078_runner_index_1based": 97,
+      "request_sha256": "2ba8b0b13bfabae34360e1081eef3c2f843ad08afd4f80cda44f440de877080a"
+    },
+    {
+      "case_id": "mpinets:cubby_neutral_goal:12",
+      "dataset": "mpinets",
+      "scene_family": "cubby",
+      "source_group": "cubby_neutral_goal",
+      "raw_index_0based": 12,
+      "v078_runner_index_1based": 13,
+      "request_sha256": "8c9ae3e2de3fa728a39ad70582b6750e5f4ff7913516692edc749f078f43466b"
+    },
+    {
+      "case_id": "mpinets:cubby_neutral_goal:19",
+      "dataset": "mpinets",
+      "scene_family": "cubby",
+      "source_group": "cubby_neutral_goal",
+      "raw_index_0based": 19,
+      "v078_runner_index_1based": 20,
+      "request_sha256": "71307a83358d997770dc51f0c4940c22b7049bdb0bb0b585ead49e39a41e02c3"
+    },
+    {
+      "case_id": "mpinets:cubby_neutral_start:2",
+      "dataset": "mpinets",
+      "scene_family": "cubby",
+      "source_group": "cubby_neutral_start",
+      "raw_index_0based": 2,
+      "v078_runner_index_1based": 3,
+      "request_sha256": "29099e8ad914da19efc0f6a31861b3729b6e3c602eafd4dfd8c31b70b9d5b43c"
+    },
+    {
+      "case_id": "mpinets:cubby_neutral_start:4",
+      "dataset": "mpinets",
+      "scene_family": "cubby",
+      "source_group": "cubby_neutral_start",
+      "raw_index_0based": 4,
+      "v078_runner_index_1based": 5,
+      "request_sha256": "2e4a20d92e22c47cf653ea26c80603e0fb38918913302c29d67b08214cbb10bf"
+    },
+    {
+      "case_id": "mpinets:cubby_neutral_start:70",
+      "dataset": "mpinets",
+      "scene_family": "cubby",
+      "source_group": "cubby_neutral_start",
+      "raw_index_0based": 70,
+      "v078_runner_index_1based": 71,
+      "request_sha256": "8ef3bafbdc29a156f987ca4e04c1c11a851bf3d5b5a64d065ea4aeb6464d4b89"
+    },
+    {
+      "case_id": "mpinets:cubby_task_oriented:6",
+      "dataset": "mpinets",
+      "scene_family": "cubby",
+      "source_group": "cubby_task_oriented",
+      "raw_index_0based": 6,
+      "v078_runner_index_1based": 7,
+      "request_sha256": "970a15998696f3054c87396a341473a36ca9a4c80f818253610e2bb372d5ba09"
+    },
+    {
+      "case_id": "mpinets:cubby_task_oriented:66",
+      "dataset": "mpinets",
+      "scene_family": "cubby",
+      "source_group": "cubby_task_oriented",
+      "raw_index_0based": 66,
+      "v078_runner_index_1based": 67,
+      "request_sha256": "a8232f47956d00a690df00c50a37472126acf1967448ba843bac58ccd04de992"
+    },
+    {
+      "case_id": "mpinets:cubby_task_oriented:78",
+      "dataset": "mpinets",
+      "scene_family": "cubby",
+      "source_group": "cubby_task_oriented",
+      "raw_index_0based": 78,
+      "v078_runner_index_1based": 79,
+      "request_sha256": "9f18060edc4bbce518e6d31d6bfe8d3bbc1beeb51ff19902772e209ecab773b6"
+    },
+    {
+      "case_id": "mpinets:cubby_task_oriented:84",
+      "dataset": "mpinets",
+      "scene_family": "cubby",
+      "source_group": "cubby_task_oriented",
+      "raw_index_0based": 84,
+      "v078_runner_index_1based": 85,
+      "request_sha256": "63758b426e54f013bf8287cae531b077aef28ea351a3768f42bb9ab7dab6954e"
+    },
+    {
+      "case_id": "mpinets:cubby_task_oriented:102",
+      "dataset": "mpinets",
+      "scene_family": "cubby",
+      "source_group": "cubby_task_oriented",
+      "raw_index_0based": 102,
+      "v078_runner_index_1based": 103,
+      "request_sha256": "c55ad775fb156073108fd595cb9759b8d2c34849e0798c921b42e4b8c364278c"
+    },
+    {
+      "case_id": "mpinets:dresser_neutral_goal:11",
+      "dataset": "mpinets",
+      "scene_family": "dresser",
+      "source_group": "dresser_neutral_goal",
+      "raw_index_0based": 11,
+      "v078_runner_index_1based": 12,
+      "request_sha256": "b8995b44aa58a43f9803ae7278519d2bfaa9087f8692e02cfc0d18e3673f16c0"
+    },
+    {
+      "case_id": "mpinets:dresser_neutral_goal:44",
+      "dataset": "mpinets",
+      "scene_family": "dresser",
+      "source_group": "dresser_neutral_goal",
+      "raw_index_0based": 44,
+      "v078_runner_index_1based": 45,
+      "request_sha256": "d7e8b14a640636c96727df5cc313427b48ca8a87fa7940f58981d2045e659fb2"
+    },
+    {
+      "case_id": "mpinets:dresser_neutral_goal:70",
+      "dataset": "mpinets",
+      "scene_family": "dresser",
+      "source_group": "dresser_neutral_goal",
+      "raw_index_0based": 70,
+      "v078_runner_index_1based": 71,
+      "request_sha256": "066e91de29bd980b78617d669a24fd0399e7334f735a49f7621f33e361f0704f"
+    },
+    {
+      "case_id": "mpinets:dresser_neutral_start:73",
+      "dataset": "mpinets",
+      "scene_family": "dresser",
+      "source_group": "dresser_neutral_start",
+      "raw_index_0based": 73,
+      "v078_runner_index_1based": 74,
+      "request_sha256": "6e621af662b3e11ab1d2cbfdd95a1742bf89dccb056793c085f3854ac25119bf"
+    },
+    {
+      "case_id": "mpinets:dresser_neutral_start:97",
+      "dataset": "mpinets",
+      "scene_family": "dresser",
+      "source_group": "dresser_neutral_start",
+      "raw_index_0based": 97,
+      "v078_runner_index_1based": 98,
+      "request_sha256": "f2388e741b83e452d7f1904208e5deceb46046db1c006aeb6dd9cd8b2e7532cd"
+    },
+    {
+      "case_id": "mpinets:dresser_task_oriented:1",
+      "dataset": "mpinets",
+      "scene_family": "dresser",
+      "source_group": "dresser_task_oriented",
+      "raw_index_0based": 1,
+      "v078_runner_index_1based": 2,
+      "request_sha256": "7304feb0f8a54f686125ea5a6d773ba89fc294c65d9e3ac6e0b660de24f0d91f"
+    },
+    {
+      "case_id": "mpinets:dresser_task_oriented:71",
+      "dataset": "mpinets",
+      "scene_family": "dresser",
+      "source_group": "dresser_task_oriented",
+      "raw_index_0based": 71,
+      "v078_runner_index_1based": 72,
+      "request_sha256": "b1b33a35a8ed5e8ec3b54042566272af4dbf31db884047258018a89f973a2c96"
+    },
+    {
+      "case_id": "mpinets:dresser_task_oriented:159",
+      "dataset": "mpinets",
+      "scene_family": "dresser",
+      "source_group": "dresser_task_oriented",
+      "raw_index_0based": 159,
+      "v078_runner_index_1based": 160,
+      "request_sha256": "6eb62ad83bda525e10182e471c8bd8e2afcdebffd8fd28316aa998f03cbcb6e1"
+    },
+    {
+      "case_id": "mpinets:dresser_task_oriented:269",
+      "dataset": "mpinets",
+      "scene_family": "dresser",
+      "source_group": "dresser_task_oriented",
+      "raw_index_0based": 269,
+      "v078_runner_index_1based": 270,
+      "request_sha256": "b53dda8b207c5de98fd5dac3ec14ee71c8734a75d99f7ba467a7c922ffc05a71"
+    },
+    {
+      "case_id": "mpinets:dresser_task_oriented:281",
+      "dataset": "mpinets",
+      "scene_family": "dresser",
+      "source_group": "dresser_task_oriented",
+      "raw_index_0based": 281,
+      "v078_runner_index_1based": 282,
+      "request_sha256": "b94869342a4e40aefd38117583672a688278b2a6467defb15ba06a01c04e5a9f"
+    },
+    {
+      "case_id": "mpinets:merged_cubby_neutral_goal:37",
+      "dataset": "mpinets",
+      "scene_family": "merged_cubby",
+      "source_group": "merged_cubby_neutral_goal",
+      "raw_index_0based": 37,
+      "v078_runner_index_1based": 38,
+      "request_sha256": "e38fe68c82b7270be2450be21869e3eca2dbb76a7cd4c344efe6a4106d6df79e"
+    },
+    {
+      "case_id": "mpinets:merged_cubby_neutral_goal:47",
+      "dataset": "mpinets",
+      "scene_family": "merged_cubby",
+      "source_group": "merged_cubby_neutral_goal",
+      "raw_index_0based": 47,
+      "v078_runner_index_1based": 48,
+      "request_sha256": "74b3bffa7217f31750db2aa276e2546d302250498c1cbb37ea220833abf863b0"
+    },
+    {
+      "case_id": "mpinets:merged_cubby_neutral_start:29",
+      "dataset": "mpinets",
+      "scene_family": "merged_cubby",
+      "source_group": "merged_cubby_neutral_start",
+      "raw_index_0based": 29,
+      "v078_runner_index_1based": 30,
+      "request_sha256": "d17dc8d991170e206fc6b7eeb44a9d148508790ec937bb5d40ecd5546e5b58df"
+    },
+    {
+      "case_id": "mpinets:merged_cubby_neutral_start:33",
+      "dataset": "mpinets",
+      "scene_family": "merged_cubby",
+      "source_group": "merged_cubby_neutral_start",
+      "raw_index_0based": 33,
+      "v078_runner_index_1based": 34,
+      "request_sha256": "cdf2947c7a47de990f96e5517eec5dd9bb76935aba7e9046a4c9f9c01e5a38b1"
+    },
+    {
+      "case_id": "mpinets:merged_cubby_neutral_start:63",
+      "dataset": "mpinets",
+      "scene_family": "merged_cubby",
+      "source_group": "merged_cubby_neutral_start",
+      "raw_index_0based": 63,
+      "v078_runner_index_1based": 64,
+      "request_sha256": "90b24c24c1ee3016a5c3c507d6f497038a07e6f5cefa0ec88341f6c489c82a82"
+    },
+    {
+      "case_id": "mpinets:merged_cubby_task_oriented:15",
+      "dataset": "mpinets",
+      "scene_family": "merged_cubby",
+      "source_group": "merged_cubby_task_oriented",
+      "raw_index_0based": 15,
+      "v078_runner_index_1based": 16,
+      "request_sha256": "76d7966022041168352abaf583d825f239bda91b09c1328f3ff8e33040c5940b"
+    },
+    {
+      "case_id": "mpinets:merged_cubby_task_oriented:16",
+      "dataset": "mpinets",
+      "scene_family": "merged_cubby",
+      "source_group": "merged_cubby_task_oriented",
+      "raw_index_0based": 16,
+      "v078_runner_index_1based": 17,
+      "request_sha256": "e4155f39f4bc12a41bd3ddc0e7215eaffa49b4728aedba7a4ad0cf9c4b728a64"
+    },
+    {
+      "case_id": "mpinets:merged_cubby_task_oriented:116",
+      "dataset": "mpinets",
+      "scene_family": "merged_cubby",
+      "source_group": "merged_cubby_task_oriented",
+      "raw_index_0based": 116,
+      "v078_runner_index_1based": 117,
+      "request_sha256": "d1d203fe9de5ab79c237b58b87c3315b86c6db1e3b464c48915980e5aaddc383"
+    },
+    {
+      "case_id": "mpinets:merged_cubby_task_oriented:119",
+      "dataset": "mpinets",
+      "scene_family": "merged_cubby",
+      "source_group": "merged_cubby_task_oriented",
+      "raw_index_0based": 119,
+      "v078_runner_index_1based": 120,
+      "request_sha256": "d50255a0b4d679bb75c4e4a8693dc92bce4774cbc8aa1ae78ac858d4e2cab6ae"
+    },
+    {
+      "case_id": "mpinets:merged_cubby_task_oriented:126",
+      "dataset": "mpinets",
+      "scene_family": "merged_cubby",
+      "source_group": "merged_cubby_task_oriented",
+      "raw_index_0based": 126,
+      "v078_runner_index_1based": 127,
+      "request_sha256": "f7401c2599b4a4ae8435d75630cf38103a06dbd0e16804860eb994bcf6d8fef0"
+    },
+    {
+      "case_id": "mpinets:tabletop_neutral_goal:49",
+      "dataset": "mpinets",
+      "scene_family": "tabletop",
+      "source_group": "tabletop_neutral_goal",
+      "raw_index_0based": 49,
+      "v078_runner_index_1based": 50,
+      "request_sha256": "8f9e9700466476d03e2483e46bcff91262169e9f8a60c6f0434018b697648b28"
+    },
+    {
+      "case_id": "mpinets:tabletop_neutral_goal:80",
+      "dataset": "mpinets",
+      "scene_family": "tabletop",
+      "source_group": "tabletop_neutral_goal",
+      "raw_index_0based": 80,
+      "v078_runner_index_1based": 81,
+      "request_sha256": "7649a7e28acb89e6f21d9b47eacb0521600454fe27b1b4320a79dc918b32b236"
+    },
+    {
+      "case_id": "mpinets:tabletop_neutral_goal:86",
+      "dataset": "mpinets",
+      "scene_family": "tabletop",
+      "source_group": "tabletop_neutral_goal",
+      "raw_index_0based": 86,
+      "v078_runner_index_1based": 87,
+      "request_sha256": "733badbbcd7811e6ebbfe214647e60ec4fc1d6a6a128c3d78b92169d81566f6e"
+    },
+    {
+      "case_id": "mpinets:tabletop_neutral_start:26",
+      "dataset": "mpinets",
+      "scene_family": "tabletop",
+      "source_group": "tabletop_neutral_start",
+      "raw_index_0based": 26,
+      "v078_runner_index_1based": 27,
+      "request_sha256": "78686e1f46e622f845498a483aef294bb197e1063c5d8ec69d58c03fa2c6bbe5"
+    },
+    {
+      "case_id": "mpinets:tabletop_neutral_start:65",
+      "dataset": "mpinets",
+      "scene_family": "tabletop",
+      "source_group": "tabletop_neutral_start",
+      "raw_index_0based": 65,
+      "v078_runner_index_1based": 66,
+      "request_sha256": "b2db7afa78246b49d3f1ea89c6de484507903b69cea446f98bdfb6a384fa2c13"
+    },
+    {
+      "case_id": "mpinets:tabletop_task_oriented:9",
+      "dataset": "mpinets",
+      "scene_family": "tabletop",
+      "source_group": "tabletop_task_oriented",
+      "raw_index_0based": 9,
+      "v078_runner_index_1based": 10,
+      "request_sha256": "757483afaeb0dc33c2d27e5833b119da3655b31893921c00855c3846e8f10b1d"
+    },
+    {
+      "case_id": "mpinets:tabletop_task_oriented:45",
+      "dataset": "mpinets",
+      "scene_family": "tabletop",
+      "source_group": "tabletop_task_oriented",
+      "raw_index_0based": 45,
+      "v078_runner_index_1based": 46,
+      "request_sha256": "5595af24270b1f2dcadd918f0650326bd77c22090bde2547738ffc4a671b6802"
+    },
+    {
+      "case_id": "mpinets:tabletop_task_oriented:147",
+      "dataset": "mpinets",
+      "scene_family": "tabletop",
+      "source_group": "tabletop_task_oriented",
+      "raw_index_0based": 147,
+      "v078_runner_index_1based": 148,
+      "request_sha256": "091c29f5439245b422b800de0a7a28ba463aa15dd3fc8678af967293ed11d816"
+    },
+    {
+      "case_id": "mpinets:tabletop_task_oriented:148",
+      "dataset": "mpinets",
+      "scene_family": "tabletop",
+      "source_group": "tabletop_task_oriented",
+      "raw_index_0based": 148,
+      "v078_runner_index_1based": 149,
+      "request_sha256": "1ea3c02d75ee148cc46771f4e379465e7c8970557578958e24e9619f51760356"
+    },
+    {
+      "case_id": "mpinets:tabletop_task_oriented:224",
+      "dataset": "mpinets",
+      "scene_family": "tabletop",
+      "source_group": "tabletop_task_oriented",
+      "raw_index_0based": 224,
+      "v078_runner_index_1based": 225,
+      "request_sha256": "e25108bd3e98d28b1b41e9ae7fa399d5e13f1104ddf308ac33f6fff347d67a0b"
+    }
+  ]
+}

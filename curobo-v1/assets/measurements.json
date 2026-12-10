@@ -1,0 +1,1255 @@
+{
+  "schema_version": "curobo-v1-v2-v2fast-unified-910b3-20261209",
+  "benchmark": {
+    "curobo_tag": "v0.7.8",
+    "curobo_commit": "d64c4b005459db10c5dd867d8b30a87d5bda9bdb",
+    "roster_count": 120,
+    "panel15_indices": [
+      0,
+      9,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      103,
+      110,
+      113
+    ],
+    "manifest_sha256": "e357400ac0733b169229905b10d58192f2e923e4252afde423128d75729d5c49",
+    "robot_model": "Franka Panda 61-sphere nominal (collision_buffer=0.0, finger 0.04m MotionBenchMaker / 0.025m MpiNets)",
+    "max_obbs": 41,
+    "hardware": {
+      "npu": "Ascend 910B3 (single guarded idle card)",
+      "gpu": "NVIDIA RTX PRO 5000 Laptop GPU (stock CUDA Graph)"
+    },
+    "generations": [
+      "v1 (v0.7.8)",
+      "v2 (v0.8.0)",
+      "v2-Fast (v0.9.0)"
+    ]
+  },
+  "v1": {
+    "archived_prior_eager_3scene": {
+      "measured": 3,
+      "verified_0kg": 2,
+      "verified_3kg": 2,
+      "min_p50_max_ms": [
+        6763.54,
+        9736.73,
+        28499.81
+      ],
+      "warm_retime_range_s": [
+        8.56,
+        12.82
+      ]
+    },
+    "full_120": {
+      "rtx_pro_5000": {
+        "measured": 120,
+        "planner_success": 120,
+        "used_graph_count": 11,
+        "verified_0kg": 111,
+        "verified_3kg": 95,
+        "paired_0kg_ms": {
+          "min": 42.51,
+          "p50": 49.14,
+          "max": 1019.96
+        },
+        "paired_3kg_ms": {
+          "min": 69.74,
+          "p50": 77.58,
+          "max": 1049.51
+        },
+        "stages_ms": {
+          "world_update_ms": {
+            "min": 0.89,
+            "p50": 1.9,
+            "max": 7.41
+          },
+          "ik_ms": {
+            "min": 3.73,
+            "p50": 5.39,
+            "max": 28.5
+          },
+          "init_traj_ms": {
+            "min": 0.0,
+            "p50": 0.0,
+            "max": 1104.81
+          },
+          "trajopt_ms": {
+            "min": 3.1,
+            "p50": 7.22,
+            "max": 59.78
+          },
+          "finetune_ms": {
+            "min": 11.47,
+            "p50": 15.65,
+            "max": 31.78
+          },
+          "validate_interp_ms": {
+            "min": 0.44,
+            "p50": 0.5,
+            "max": 0.91
+          },
+          "request_to_candidate_ms": {
+            "min": 39.31,
+            "p50": 49.7,
+            "max": 1268.77
+          }
+        },
+        "linear_only_ms": {
+          "min": 39.31,
+          "p50": 49.02,
+          "max": 73.53
+        },
+        "prm_triggered_ms": {
+          "min": 135.21,
+          "p50": 205.91,
+          "max": 1268.77
+        }
+      },
+      "ascend_910b3_s5": {
+        "measured": 120,
+        "planner_success": 116,
+        "used_graph_count": 19,
+        "verified_0kg": 114,
+        "verified_3kg": 97,
+        "paired_0kg_ms": {
+          "min": 59.0,
+          "p50": 82.4,
+          "max": 3405.09
+        },
+        "paired_3kg_ms": {
+          "min": 87.11,
+          "p50": 110.85,
+          "max": 3405.09
+        },
+        "stages_ms": {
+          "world_update_ms": {
+            "min": 0.67,
+            "p50": 0.76,
+            "max": 1.09
+          },
+          "ik_ms": {
+            "min": 13.14,
+            "p50": 15.6,
+            "max": 102.95
+          },
+          "init_traj_ms": {
+            "min": 0.0,
+            "p50": 0.8,
+            "max": 3343.92
+          },
+          "trajopt_ms": {
+            "min": 0.0,
+            "p50": 29.01,
+            "max": 249.42
+          },
+          "finetune_ms": {
+            "min": 0.0,
+            "p50": 22.18,
+            "max": 103.18
+          },
+          "validate_interp_ms": {
+            "min": 0.0,
+            "p50": 11.41,
+            "max": 29.41
+          },
+          "request_to_candidate_ms": {
+            "min": 59.0,
+            "p50": 82.4,
+            "max": 3405.09
+          }
+        },
+        "linear_only_ms": {
+          "min": 59.0,
+          "p50": 80.75,
+          "max": 230.87
+        },
+        "prm_triggered_ms": {
+          "min": 229.77,
+          "p50": 338.64,
+          "max": 3405.09
+        },
+        "init_wall_s": 10.14
+      },
+      "scene_families": [
+        {
+          "dataset": "motion_benchmaker",
+          "scene_family": "bookshelf_small_panda",
+          "count": 10,
+          "rtx_0kg_ok": 9,
+          "rtx_3kg_ok": 9,
+          "rtx_p50_ms": 48.2,
+          "npu_0kg_ok": 10,
+          "npu_3kg_ok": 10,
+          "npu_p50_ms": 71.78,
+          "npu_prm_count": 1,
+          "rtx_prm_count": 1
+        },
+        {
+          "dataset": "motion_benchmaker",
+          "scene_family": "bookshelf_tall_panda",
+          "count": 10,
+          "rtx_0kg_ok": 10,
+          "rtx_3kg_ok": 10,
+          "rtx_p50_ms": 45.77,
+          "npu_0kg_ok": 9,
+          "npu_3kg_ok": 8,
+          "npu_p50_ms": 85.36,
+          "npu_prm_count": 1,
+          "rtx_prm_count": 1
+        },
+        {
+          "dataset": "motion_benchmaker",
+          "scene_family": "bookshelf_thin_panda",
+          "count": 10,
+          "rtx_0kg_ok": 9,
+          "rtx_3kg_ok": 8,
+          "rtx_p50_ms": 46.46,
+          "npu_0kg_ok": 10,
+          "npu_3kg_ok": 10,
+          "npu_p50_ms": 100.33,
+          "npu_prm_count": 1,
+          "rtx_prm_count": 0
+        },
+        {
+          "dataset": "motion_benchmaker",
+          "scene_family": "box_panda",
+          "count": 10,
+          "rtx_0kg_ok": 10,
+          "rtx_3kg_ok": 10,
+          "rtx_p50_ms": 44.76,
+          "npu_0kg_ok": 10,
+          "npu_3kg_ok": 10,
+          "npu_p50_ms": 83.79,
+          "npu_prm_count": 0,
+          "rtx_prm_count": 0
+        },
+        {
+          "dataset": "motion_benchmaker",
+          "scene_family": "box_panda_flipped",
+          "count": 10,
+          "rtx_0kg_ok": 8,
+          "rtx_3kg_ok": 0,
+          "rtx_p50_ms": 45.51,
+          "npu_0kg_ok": 10,
+          "npu_3kg_ok": 0,
+          "npu_p50_ms": 87.75,
+          "npu_prm_count": 0,
+          "rtx_prm_count": 0
+        },
+        {
+          "dataset": "motion_benchmaker",
+          "scene_family": "cage_panda",
+          "count": 10,
+          "rtx_0kg_ok": 8,
+          "rtx_3kg_ok": 6,
+          "rtx_p50_ms": 46.79,
+          "npu_0kg_ok": 8,
+          "npu_3kg_ok": 8,
+          "npu_p50_ms": 84.82,
+          "npu_prm_count": 3,
+          "rtx_prm_count": 0
+        },
+        {
+          "dataset": "motion_benchmaker",
+          "scene_family": "table_pick_panda",
+          "count": 10,
+          "rtx_0kg_ok": 10,
+          "rtx_3kg_ok": 9,
+          "rtx_p50_ms": 46.22,
+          "npu_0kg_ok": 8,
+          "npu_3kg_ok": 9,
+          "npu_p50_ms": 80.44,
+          "npu_prm_count": 0,
+          "rtx_prm_count": 0
+        },
+        {
+          "dataset": "motion_benchmaker",
+          "scene_family": "table_under_pick_panda",
+          "count": 10,
+          "rtx_0kg_ok": 7,
+          "rtx_3kg_ok": 3,
+          "rtx_p50_ms": 196.82,
+          "npu_0kg_ok": 9,
+          "npu_3kg_ok": 4,
+          "npu_p50_ms": 288.16,
+          "npu_prm_count": 9,
+          "rtx_prm_count": 8
+        },
+        {
+          "dataset": "mpinets",
+          "scene_family": "cubby",
+          "count": 10,
+          "rtx_0kg_ok": 10,
+          "rtx_3kg_ok": 10,
+          "rtx_p50_ms": 50.4,
+          "npu_0kg_ok": 10,
+          "npu_3kg_ok": 10,
+          "npu_p50_ms": 70.65,
+          "npu_prm_count": 1,
+          "rtx_prm_count": 0
+        },
+        {
+          "dataset": "mpinets",
+          "scene_family": "dresser",
+          "count": 10,
+          "rtx_0kg_ok": 10,
+          "rtx_3kg_ok": 10,
+          "rtx_p50_ms": 58.34,
+          "npu_0kg_ok": 10,
+          "npu_3kg_ok": 9,
+          "npu_p50_ms": 151.71,
+          "npu_prm_count": 3,
+          "rtx_prm_count": 1
+        },
+        {
+          "dataset": "mpinets",
+          "scene_family": "merged_cubby",
+          "count": 10,
+          "rtx_0kg_ok": 10,
+          "rtx_3kg_ok": 10,
+          "rtx_p50_ms": 53.27,
+          "npu_0kg_ok": 10,
+          "npu_3kg_ok": 10,
+          "npu_p50_ms": 61.91,
+          "npu_prm_count": 0,
+          "rtx_prm_count": 0
+        },
+        {
+          "dataset": "mpinets",
+          "scene_family": "tabletop",
+          "count": 10,
+          "rtx_0kg_ok": 10,
+          "rtx_3kg_ok": 10,
+          "rtx_p50_ms": 56.38,
+          "npu_0kg_ok": 10,
+          "npu_3kg_ok": 9,
+          "npu_p50_ms": 78.83,
+          "npu_prm_count": 0,
+          "rtx_prm_count": 0
+        }
+      ]
+    },
+    "panel15_stepwise": {
+      "arms": [
+        {
+          "arm": "B0",
+          "label": "최소 이식 기준선 (B0)",
+          "description": "요청마다 콜드 모델·월드 재구축 + Eager IK + CPU PRM + 호환 TrajOpt",
+          "count": 15,
+          "planner_success": 12,
+          "used_graph_count": 15,
+          "verified_0kg": 12,
+          "verified_3kg": 10,
+          "stages_ms": {
+            "world_update_ms": {
+              "min": 6.29,
+              "p50": 7.29,
+              "max": 13.97
+            },
+            "ik_ms": {
+              "min": 2971.58,
+              "p50": 3520.55,
+              "max": 9194.79
+            },
+            "init_traj_ms": {
+              "min": 191.44,
+              "p50": 1952.98,
+              "max": 71863.61
+            },
+            "trajopt_ms": {
+              "min": 0.0,
+              "p50": 8080.55,
+              "max": 9303.59
+            },
+            "finetune_ms": {
+              "min": 0.0,
+              "p50": 7646.66,
+              "max": 8384.96
+            },
+            "validate_interp_ms": {
+              "min": 0.0,
+              "p50": 531.66,
+              "max": 1381.31
+            },
+            "request_to_candidate_ms": {
+              "min": 5948.83,
+              "p50": 22266.61,
+              "max": 74876.48
+            }
+          },
+          "total_3kg_ms": {
+            "min": 5977.04,
+            "p50": 22290.04,
+            "max": 74876.48
+          }
+        },
+        {
+          "arm": "S1",
+          "label": "+ 상주 MAX_OBBS=41 워크스페이스 (S1)",
+          "description": "고정 41-OBB 상주 버퍼로 장면별 재컴파일 제거",
+          "count": 15,
+          "planner_success": 13,
+          "used_graph_count": 15,
+          "verified_0kg": 13,
+          "verified_3kg": 9,
+          "stages_ms": {
+            "world_update_ms": {
+              "min": 1.9,
+              "p50": 2.24,
+              "max": 5.35
+            },
+            "ik_ms": {
+              "min": 3024.82,
+              "p50": 3540.83,
+              "max": 9271.72
+            },
+            "init_traj_ms": {
+              "min": 162.9,
+              "p50": 1921.34,
+              "max": 72280.2
+            },
+            "trajopt_ms": {
+              "min": 0.0,
+              "p50": 954.81,
+              "max": 955.64
+            },
+            "finetune_ms": {
+              "min": 0.0,
+              "p50": 384.14,
+              "max": 384.57
+            },
+            "validate_interp_ms": {
+              "min": 0.0,
+              "p50": 596.88,
+              "max": 1343.07
+            },
+            "request_to_candidate_ms": {
+              "min": 6387.87,
+              "p50": 7823.86,
+              "max": 75435.44
+            }
+          },
+          "total_3kg_ms": {
+            "min": 6416.57,
+            "p50": 7851.8,
+            "max": 75435.44
+          }
+        },
+        {
+          "arm": "S2",
+          "label": "+ Stage 3·4 61-구 TrajOpt 융합·NPUGraph (S2)",
+          "description": "61-구 Triton 커널 융합(full_ns61) + 동적 nb_active + NPUGraph 재생",
+          "count": 15,
+          "planner_success": 13,
+          "used_graph_count": 15,
+          "verified_0kg": 13,
+          "verified_3kg": 10,
+          "stages_ms": {
+            "world_update_ms": {
+              "min": 1.85,
+              "p50": 2.18,
+              "max": 5.02
+            },
+            "ik_ms": {
+              "min": 2783.8,
+              "p50": 3129.0,
+              "max": 8305.94
+            },
+            "init_traj_ms": {
+              "min": 152.67,
+              "p50": 1669.15,
+              "max": 66687.91
+            },
+            "trajopt_ms": {
+              "min": 0.0,
+              "p50": 54.7,
+              "max": 74.77
+            },
+            "finetune_ms": {
+              "min": 0.0,
+              "p50": 19.19,
+              "max": 29.38
+            },
+            "validate_interp_ms": {
+              "min": 0.0,
+              "p50": 571.05,
+              "max": 1254.54
+            },
+            "request_to_candidate_ms": {
+              "min": 4833.23,
+              "p50": 6088.39,
+              "max": 69473.95
+            }
+          },
+          "total_3kg_ms": {
+            "min": 4861.32,
+            "p50": 6116.45,
+            "max": 69473.95
+          }
+        },
+        {
+          "arm": "S3",
+          "label": "+ Stage 1 Triton Ring-L-BFGS IK 그래프 (S3)",
+          "description": "256-시드 스크리닝 + 32-시드 융합 Triton L-BFGS 단일 NPUGraph",
+          "count": 15,
+          "planner_success": 14,
+          "used_graph_count": 15,
+          "verified_0kg": 13,
+          "verified_3kg": 10,
+          "stages_ms": {
+            "world_update_ms": {
+              "min": 1.88,
+              "p50": 2.25,
+              "max": 5.38
+            },
+            "ik_ms": {
+              "min": 13.8,
+              "p50": 16.45,
+              "max": 35.14
+            },
+            "init_traj_ms": {
+              "min": 154.18,
+              "p50": 1706.84,
+              "max": 4898.05
+            },
+            "trajopt_ms": {
+              "min": 0.0,
+              "p50": 53.5,
+              "max": 69.61
+            },
+            "finetune_ms": {
+              "min": 0.0,
+              "p50": 20.47,
+              "max": 34.0
+            },
+            "validate_interp_ms": {
+              "min": 0.0,
+              "p50": 495.65,
+              "max": 1129.84
+            },
+            "request_to_candidate_ms": {
+              "min": 569.28,
+              "p50": 2340.7,
+              "max": 6150.7
+            }
+          },
+          "total_3kg_ms": {
+            "min": 569.28,
+            "p50": 2369.52,
+            "max": 6179.32
+          }
+        },
+        {
+          "arm": "S4",
+          "label": "+ Stage 2 지연 직선 시딩·Triton PRM* (S4)",
+          "description": "1~2차 직선·호 시딩 우선 + 실패 시 batch-4096 Triton PRM* 전환",
+          "count": 15,
+          "planner_success": 15,
+          "used_graph_count": 3,
+          "verified_0kg": 13,
+          "verified_3kg": 10,
+          "stages_ms": {
+            "world_update_ms": {
+              "min": 1.26,
+              "p50": 1.48,
+              "max": 2.35
+            },
+            "ik_ms": {
+              "min": 13.98,
+              "p50": 16.15,
+              "max": 25.1
+            },
+            "init_traj_ms": {
+              "min": 0.8,
+              "p50": 0.84,
+              "max": 136.53
+            },
+            "trajopt_ms": {
+              "min": 16.21,
+              "p50": 32.25,
+              "max": 142.02
+            },
+            "finetune_ms": {
+              "min": 12.0,
+              "p50": 22.71,
+              "max": 56.57
+            },
+            "validate_interp_ms": {
+              "min": 336.37,
+              "p50": 630.34,
+              "max": 2397.75
+            },
+            "request_to_candidate_ms": {
+              "min": 398.16,
+              "p50": 735.01,
+              "max": 2684.7
+            }
+          },
+          "total_3kg_ms": {
+            "min": 426.64,
+            "p50": 763.69,
+            "max": 2703.83
+          }
+        },
+        {
+          "arm": "S5",
+          "label": "+ Stage 4 온디바이스 검증·25 ms 보간 (S5)",
+          "description": "NpuTrajectoryValidator 단일 론치 검증 + NPU 보간 + TOPPRA 스플라인 안전 여백",
+          "count": 15,
+          "planner_success": 15,
+          "used_graph_count": 3,
+          "verified_0kg": 13,
+          "verified_3kg": 13,
+          "stages_ms": {
+            "world_update_ms": {
+              "min": 0.69,
+              "p50": 0.76,
+              "max": 1.07
+            },
+            "ik_ms": {
+              "min": 13.27,
+              "p50": 15.43,
+              "max": 24.94
+            },
+            "init_traj_ms": {
+              "min": 0.74,
+              "p50": 0.8,
+              "max": 139.27
+            },
+            "trajopt_ms": {
+              "min": 16.44,
+              "p50": 32.23,
+              "max": 144.11
+            },
+            "finetune_ms": {
+              "min": 12.37,
+              "p50": 21.96,
+              "max": 54.93
+            },
+            "validate_interp_ms": {
+              "min": 10.98,
+              "p50": 11.56,
+              "max": 25.43
+            },
+            "request_to_candidate_ms": {
+              "min": 59.0,
+              "p50": 88.06,
+              "max": 309.17
+            }
+          },
+          "total_3kg_ms": {
+            "min": 87.11,
+            "p50": 116.38,
+            "max": 340.98
+          }
+        }
+      ],
+      "rtx_reference": {
+        "arm": "RTX",
+        "label": "RTX PRO 5000 CUDA Graph (공식 v0.7.8)",
+        "count": 15,
+        "planner_success": 15,
+        "used_graph_count": 2,
+        "verified_0kg": 13,
+        "verified_3kg": 12,
+        "stages_ms": {
+          "world_update_ms": {
+            "min": 0.89,
+            "p50": 1.41,
+            "max": 5.69
+          },
+          "ik_ms": {
+            "min": 4.75,
+            "p50": 5.65,
+            "max": 26.74
+          },
+          "init_traj_ms": {
+            "min": 0.0,
+            "p50": 0.0,
+            "max": 695.44
+          },
+          "trajopt_ms": {
+            "min": 3.23,
+            "p50": 7.19,
+            "max": 59.78
+          },
+          "finetune_ms": {
+            "min": 12.53,
+            "p50": 15.64,
+            "max": 21.56
+          },
+          "validate_interp_ms": {
+            "min": 0.46,
+            "p50": 0.49,
+            "max": 0.54
+          },
+          "request_to_candidate_ms": {
+            "min": 39.31,
+            "p50": 48.33,
+            "max": 857.66
+          }
+        },
+        "total_0kg_ms": {
+          "min": 43.63,
+          "p50": 49.23,
+          "max": 1019.96
+        },
+        "total_3kg_ms": {
+          "min": 72.7,
+          "p50": 77.13,
+          "max": 1049.51
+        }
+      }
+    },
+    "showcase_3scenes": null
+  },
+  "v2": {
+    "curobo_tag": "v0.8.0",
+    "algorithm": "Dynamics/Torque-constrained + PRM (32 IK / 4 TrajOpt seeds, 200 L-BFGS iters, max_attempts=20)",
+    "rtx_pro_5000_120": {
+      "0": {
+        "executed": 120,
+        "expected": 120,
+        "certified": 100,
+        "native_success": 105,
+        "statuses": {
+          "accepted": 100,
+          "independent_reject": 5,
+          "no_native_plan": 15
+        },
+        "within_10s": 100,
+        "plan_ms_all": {
+          "p50": 89.75959999952465,
+          "p95": 3386.1401798320003
+        },
+        "plan_ms_accepted": {
+          "p50": 88.42204988468438,
+          "p95": 132.584585074801
+        },
+        "request_ms_all": {
+          "p50": 168.8857499975711,
+          "p95": 3394.7409549960867
+        },
+        "plan_duration_s_accepted": {
+          "p50": 2.0000000298023224,
+          "p95": 2.500000037252903
+        }
+      },
+      "3": {
+        "executed": 120,
+        "expected": 120,
+        "certified": 101,
+        "native_success": 104,
+        "statuses": {
+          "accepted": 101,
+          "independent_reject": 3,
+          "no_native_plan": 16
+        },
+        "within_10s": 101,
+        "plan_ms_all": {
+          "p50": 92.93490007985383,
+          "p95": 3517.8732199128717
+        },
+        "plan_ms_accepted": {
+          "p50": 90.44869989156723,
+          "p95": 283.0030000768602
+        },
+        "request_ms_all": {
+          "p50": 175.9407001081854,
+          "p95": 3525.6681700237095
+        },
+        "plan_duration_s_accepted": {
+          "p50": 2.0000000298023224,
+          "p95": 2.500000037252903
+        }
+      }
+    },
+    "ascend_910b3_s5_120": {
+      "0kg": {
+        "count": 120,
+        "certified": 113,
+        "native_success": 119,
+        "min_ms": 532.9,
+        "p50_ms": 572.05,
+        "p95_ms": 2614.68,
+        "max_ms": 33611.55,
+        "accepted_p50_ms": 568.72,
+        "ik_p50_ms": 23.02,
+        "prm_p50_ms": 0.0,
+        "trajopt_p50_ms": 547.78,
+        "upload_p50_ms": 9.63
+      },
+      "3kg": {
+        "count": 120,
+        "certified": 111,
+        "native_success": 117,
+        "min_ms": 532.74,
+        "p50_ms": 579.8,
+        "p95_ms": 3063.04,
+        "max_ms": 13664.23,
+        "accepted_p50_ms": 572.92,
+        "ik_p50_ms": 23.41,
+        "prm_p50_ms": 0.0,
+        "trajopt_p50_ms": 554.57,
+        "upload_p50_ms": 9.38
+      },
+      "families": [
+        {
+          "family": "bookshelf_small_panda",
+          "dataset": "MotionBenchMaker",
+          "cert_0kg": 10,
+          "cert_3kg": 9,
+          "total": 10,
+          "p50_0kg_ms": 545.0,
+          "p50_3kg_ms": 554.4,
+          "prm_0kg": 1,
+          "prm_3kg": 1
+        },
+        {
+          "family": "bookshelf_tall_panda",
+          "dataset": "MotionBenchMaker",
+          "cert_0kg": 10,
+          "cert_3kg": 8,
+          "total": 10,
+          "p50_0kg_ms": 591.3,
+          "p50_3kg_ms": 600.1,
+          "prm_0kg": 0,
+          "prm_3kg": 1
+        },
+        {
+          "family": "bookshelf_thin_panda",
+          "dataset": "MotionBenchMaker",
+          "cert_0kg": 9,
+          "cert_3kg": 9,
+          "total": 10,
+          "p50_0kg_ms": 628.2,
+          "p50_3kg_ms": 634.0,
+          "prm_0kg": 0,
+          "prm_3kg": 0
+        },
+        {
+          "family": "box_panda",
+          "dataset": "MotionBenchMaker",
+          "cert_0kg": 8,
+          "cert_3kg": 10,
+          "total": 10,
+          "p50_0kg_ms": 547.8,
+          "p50_3kg_ms": 558.7,
+          "prm_0kg": 0,
+          "prm_3kg": 0
+        },
+        {
+          "family": "box_panda_flipped",
+          "dataset": "MotionBenchMaker",
+          "cert_0kg": 10,
+          "cert_3kg": 9,
+          "total": 10,
+          "p50_0kg_ms": 550.1,
+          "p50_3kg_ms": 558.9,
+          "prm_0kg": 1,
+          "prm_3kg": 1
+        },
+        {
+          "family": "cage_panda",
+          "dataset": "MotionBenchMaker",
+          "cert_0kg": 10,
+          "cert_3kg": 10,
+          "total": 10,
+          "p50_0kg_ms": 557.5,
+          "p50_3kg_ms": 564.2,
+          "prm_0kg": 1,
+          "prm_3kg": 1
+        },
+        {
+          "family": "cubby",
+          "dataset": "MπNets",
+          "cert_0kg": 9,
+          "cert_3kg": 10,
+          "total": 10,
+          "p50_0kg_ms": 555.7,
+          "p50_3kg_ms": 558.4,
+          "prm_0kg": 1,
+          "prm_3kg": 1
+        },
+        {
+          "family": "dresser",
+          "dataset": "MπNets",
+          "cert_0kg": 8,
+          "cert_3kg": 8,
+          "total": 10,
+          "p50_0kg_ms": 726.3,
+          "p50_3kg_ms": 690.0,
+          "prm_0kg": 3,
+          "prm_3kg": 3
+        },
+        {
+          "family": "merged_cubby",
+          "dataset": "MπNets",
+          "cert_0kg": 10,
+          "cert_3kg": 10,
+          "total": 10,
+          "p50_0kg_ms": 543.1,
+          "p50_3kg_ms": 553.1,
+          "prm_0kg": 0,
+          "prm_3kg": 0
+        },
+        {
+          "family": "table_pick_panda",
+          "dataset": "MotionBenchMaker",
+          "cert_0kg": 10,
+          "cert_3kg": 10,
+          "total": 10,
+          "p50_0kg_ms": 574.5,
+          "p50_3kg_ms": 582.8,
+          "prm_0kg": 0,
+          "prm_3kg": 1
+        },
+        {
+          "family": "table_under_pick_panda",
+          "dataset": "MotionBenchMaker",
+          "cert_0kg": 9,
+          "cert_3kg": 8,
+          "total": 10,
+          "p50_0kg_ms": 1936.3,
+          "p50_3kg_ms": 2698.4,
+          "prm_0kg": 8,
+          "prm_3kg": 7
+        },
+        {
+          "family": "tabletop",
+          "dataset": "MπNets",
+          "cert_0kg": 10,
+          "cert_3kg": 10,
+          "total": 10,
+          "p50_0kg_ms": 590.2,
+          "p50_3kg_ms": 593.6,
+          "prm_0kg": 0,
+          "prm_3kg": 0
+        }
+      ]
+    },
+    "panel15_stepwise": {
+      "B0": {
+        "0kg": {
+          "count": 15,
+          "certified": 14,
+          "native_success": 15,
+          "min_ms": 24436.52,
+          "p50_ms": 28317.81,
+          "p95_ms": 363001.0,
+          "max_ms": 533032.38,
+          "accepted_p50_ms": 28357.8,
+          "ik_p50_ms": 516.02,
+          "prm_p50_ms": 0.0,
+          "trajopt_p50_ms": 27821.17,
+          "upload_p50_ms": 31.97
+        }
+      },
+      "S1": {
+        "0kg": {
+          "count": 15,
+          "certified": 15,
+          "native_success": 15,
+          "min_ms": 20349.56,
+          "p50_ms": 20709.04,
+          "p95_ms": 203538.96,
+          "max_ms": 236830.26,
+          "accepted_p50_ms": 20709.04,
+          "ik_p50_ms": 492.93,
+          "prm_p50_ms": 0.0,
+          "trajopt_p50_ms": 20231.03,
+          "upload_p50_ms": 10.97
+        }
+      },
+      "S2": {
+        "0kg": {
+          "count": 15,
+          "certified": 12,
+          "native_success": 15,
+          "min_ms": 12773.96,
+          "p50_ms": 13129.65,
+          "p95_ms": 131654.58,
+          "max_ms": 134480.85,
+          "accepted_p50_ms": 13115.04,
+          "ik_p50_ms": 254.39,
+          "prm_p50_ms": 0.0,
+          "trajopt_p50_ms": 12875.29,
+          "upload_p50_ms": 11.46
+        }
+      },
+      "S3": {
+        "0kg": {
+          "count": 15,
+          "certified": 13,
+          "native_success": 15,
+          "min_ms": 3925.16,
+          "p50_ms": 4071.2,
+          "p95_ms": 58550.99,
+          "max_ms": 87124.83,
+          "accepted_p50_ms": 4080.16,
+          "ik_p50_ms": 133.42,
+          "prm_p50_ms": 0.0,
+          "trajopt_p50_ms": 3937.67,
+          "upload_p50_ms": 11.45
+        },
+        "3kg": {
+          "count": 15,
+          "certified": 14,
+          "native_success": 15,
+          "min_ms": 3972.17,
+          "p50_ms": 4099.74,
+          "p95_ms": 18444.41,
+          "max_ms": 18555.46,
+          "accepted_p50_ms": 4102.31,
+          "ik_p50_ms": 132.99,
+          "prm_p50_ms": 0.0,
+          "trajopt_p50_ms": 3965.46,
+          "upload_p50_ms": 10.03
+        }
+      },
+      "S4": {
+        "0kg": {
+          "count": 15,
+          "certified": 14,
+          "native_success": 15,
+          "min_ms": 537.59,
+          "p50_ms": 570.99,
+          "p95_ms": 8222.71,
+          "max_ms": 10326.55,
+          "accepted_p50_ms": 580.92,
+          "ik_p50_ms": 23.34,
+          "prm_p50_ms": 0.0,
+          "trajopt_p50_ms": 545.61,
+          "upload_p50_ms": 10.57
+        },
+        "3kg": {
+          "count": 15,
+          "certified": 14,
+          "native_success": 15,
+          "min_ms": 532.65,
+          "p50_ms": 581.49,
+          "p95_ms": 4623.35,
+          "max_ms": 7264.96,
+          "accepted_p50_ms": 572.89,
+          "ik_p50_ms": 23.55,
+          "prm_p50_ms": 0.0,
+          "trajopt_p50_ms": 556.92,
+          "upload_p50_ms": 9.64
+        }
+      },
+      "S5": {
+        "0kg": {
+          "count": 15,
+          "certified": 14,
+          "native_success": 15,
+          "min_ms": 541.19,
+          "p50_ms": 570.32,
+          "p95_ms": 7418.13,
+          "max_ms": 9237.55,
+          "accepted_p50_ms": 578.69,
+          "ik_p50_ms": 23.66,
+          "prm_p50_ms": 0.0,
+          "trajopt_p50_ms": 545.87,
+          "upload_p50_ms": 10.62
+        },
+        "3kg": {
+          "count": 15,
+          "certified": 14,
+          "native_success": 15,
+          "min_ms": 537.04,
+          "p50_ms": 582.81,
+          "p95_ms": 4209.48,
+          "max_ms": 6595.51,
+          "accepted_p50_ms": 572.66,
+          "ik_p50_ms": 23.45,
+          "prm_p50_ms": 0.0,
+          "trajopt_p50_ms": 557.62,
+          "upload_p50_ms": 9.59
+        }
+      }
+    },
+    "kernel_parity_w3b": {
+      "kinematics": {
+        "tpos_diff": 1.1920928955078125e-07,
+        "tquat_diff": 2.384185791015625e-07,
+        "sph_diff": 2.384185791015625e-07,
+        "com_diff": 1.9073486328125e-06,
+        "jac_diff": 1.1920928955078125e-07,
+        "grad_q_diff": 5.7220458984375e-06,
+        "ref_ms": 14.93,
+        "tri_ms": 2.526,
+        "speedup": 5.91
+      },
+      "cuboid": {
+        "colliding_spheres": 7594,
+        "static_cost_diff": 6.4373016357421875e-06,
+        "static_grad_diff": 0.0013275146484375,
+        "swept_speed_cost_diff": 0.001495361328125,
+        "swept_speed_grad_diff": 0.2596893310546875,
+        "ref_swept_ms": 39.71,
+        "tri_swept_ms": 2.385,
+        "speedup": 16.65
+      },
+      "self_collision": {
+        "n_pairs": 694,
+        "colliding_states": 942,
+        "dist_diff": 0.0,
+        "vec_diff": 0.0,
+        "sparse_diff": 0,
+        "ref_ms": 2.801,
+        "tri_ms": 0.263,
+        "speedup": 10.65
+      },
+      "bspline": {
+        "pos_diff": 1.1920928955078125e-07,
+        "vel_diff": 1.9073486328125e-06,
+        "acc_diff": 0.0001220703125,
+        "jrk_diff": 0.001953125,
+        "dt_diff": 0.0,
+        "grad_u_diff": 0.015625,
+        "ref_ms": 7.029,
+        "tri_ms": 2.201,
+        "speedup": 3.19
+      },
+      "rnea_3kg": {
+        "tau_diff": 3.0517578125e-05,
+        "grad_q_diff": 6.4849853515625e-05,
+        "grad_qd_diff": 2.288818359375e-05,
+        "grad_qdd_diff": 5.7220458984375e-06,
+        "ref_fwd_bwd_ms": 52.458,
+        "tri_fwd_bwd_ms": 2.288,
+        "speedup": 22.93
+      },
+      "cspace_state": {
+        "cost_diff": 0.00048828125,
+        "gp_diff": 0.0,
+        "gv_diff": 0.0,
+        "ga_diff": 0.0,
+        "gj_diff": 0.0,
+        "ge_diff": 0.0,
+        "ref_ms": 4.118,
+        "tri_ms": 0.372,
+        "speedup": 11.07
+      },
+      "legacy_tool_pose": {
+        "rm0_p0": {
+          "dist": 0.00022125244140625,
+          "pdist": 0.0,
+          "rdist": 9.655952453613281e-06,
+          "pgrad": 2.9802322387695312e-08,
+          "rgrad": 7.963180541992188e-05
+        },
+        "rm0_p1": {
+          "dist": 0.0002155303955078125,
+          "pdist": 8.940696716308594e-08,
+          "rdist": 9.834766387939453e-06,
+          "pgrad": 1.9073486328125e-06,
+          "rgrad": 8.106231689453125e-05
+        },
+        "rm1_p0": {
+          "dist": 2.6702880859375e-05,
+          "pdist": 0.0,
+          "rdist": 2.2649765014648438e-06,
+          "pgrad": 2.9802322387695312e-08,
+          "rgrad": 1.3828277587890625e-05
+        },
+        "rm1_p1": {
+          "dist": 2.6702880859375e-05,
+          "pdist": 8.940696716308594e-08,
+          "rdist": 2.2649765014648438e-06,
+          "pgrad": 1.9073486328125e-06,
+          "rgrad": 1.430511474609375e-05
+        },
+        "ref_ms": 6.061,
+        "tri_ms": 0.297,
+        "speedup": 20.41
+      },
+      "cspace_position_and_nograd_cuboid": {
+        "cost_diff": 6.103515625e-05,
+        "gp_diff": 6.103515625e-05,
+        "gtau_diff": 0.0,
+        "nograd_cuboid_diff": 6.4373016357421875e-06,
+        "ref_ms": 2.667,
+        "tri_ms": 0.276,
+        "speedup": 9.66
+      }
+    },
+    "npugraph_per_iter_ms": {
+      "fk_fwd_bwd": 0.4674,
+      "rnea_fwd_bwd": 0.4218,
+      "cuboid_swept_speed": 0.5555,
+      "self_collision": 0.3505,
+      "bspline_fwd_bwd": 0.0714,
+      "cspace_state": 0.0746,
+      "legacy_tool_pose": 0.0524,
+      "sum_7_kernels": 1.9936
+    }
+  },
+  "v2_fast": {
+    "curobo_tag": "v0.9.0",
+    "algorithm": "Dynamics/Torque-constrained + PRM + TimeOpt 0.95 reserve (32 IK / 4 TrajOpt seeds, 50+25 L-BFGS iters, max_attempts=20)",
+    "rtx_pro_5000_prm_120": {
+      "0.0": {
+        "measured": 120,
+        "statuses": {
+          "certified": 117,
+          "independent_reject": 3
+        },
+        "native_success": 120,
+        "geometry_certified": 117,
+        "kinematic_certified": 117,
+        "sampled_torque_within_limits": 120,
+        "accepted": 117,
+        "all_p50_ms": {
+          "plan_ms": 18.493799958378077,
+          "request_to_native_return_ms": 34.16719997767359,
+          "audit_ms": 6.4852500800043344,
+          "request_to_verdict_ms": 41.510900016874075
+        },
+        "accepted_p50_ms": {
+          "plan_ms": 18.472099909558892,
+          "request_to_native_return_ms": 33.906100085005164,
+          "audit_ms": 6.4801000989973545,
+          "request_to_verdict_ms": 41.39900021255016
+        }
+      },
+      "3.0": {
+        "measured": 120,
+        "statuses": {
+          "certified": 117,
+          "independent_reject": 3
+        },
+        "native_success": 120,
+        "geometry_certified": 117,
+        "kinematic_certified": 117,
+        "sampled_torque_within_limits": 120,
+        "accepted": 117,
+        "all_p50_ms": {
+          "plan_ms": 17.74529996328056,
+          "request_to_native_return_ms": 33.46799989230931,
+          "audit_ms": 6.530949962325394,
+          "request_to_verdict_ms": 40.96454998943955
+        },
+        "accepted_p50_ms": {
+          "plan_ms": 17.75539992377162,
+          "request_to_native_return_ms": 33.502799924463034,
+          "audit_ms": 6.534199928864837,
+          "request_to_verdict_ms": 41.24410008080304
+        }
+      }
+    },
+    "ascend_910b3_status": "staged_awaiting_idle_card",
+    "ascend_910b3_s5_120": null,
+    "panel15_stepwise": null,
+    "kernel_parity": null
+  }
+}
