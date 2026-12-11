@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="cuRobo v1 (v0.7.8) Ascend 910B3 NPU 알고리즘·커널 최적화 상세 보고서: 4단계 파이프라인, Baseline→최종 253× 단계별 분석, 범용 다종 로봇·Unitree G1·3D 메시 5대 아키텍처, Ascend 하드웨어·컴파일러 이슈 8선 및 FP32 수치 검증.">
+  <meta name="description" content="cuRobo v1 (v0.7.8) Ascend 910B3 NPU 알고리즘·커널 최적화 상세 보고서: 4단계 파이프라인, Baseline→최종 253× 단계별 분석, 범용 다종 로봇·Unitree G1(928.8 ms, GPU 6.18×)·3D 메시(208×, 1.72× 확장) 5대 아키텍처, Ascend 하드웨어·컴파일러 이슈 10선 및 FP32 수치 검증.">
   <meta name="theme-color" content="#171b18">
   <title>cuRobo v1 (v0.7.8) · 알고리즘 개선 및 Ascend 910B3 NPU 최적화 상세</title>
   <link rel="icon" type="image/png" href="assets/mark.png">
@@ -42,7 +42,7 @@
         <div class="frame">
           <p class="eyebrow hero-kicker"><span class="signal" aria-hidden="true"></span> ALGORITHMIC &amp; KERNEL ENGINEERING REPORT <span class="m-dot">·</span> ASCEND 910B3 NPU</p>
           <h1 id="details-title">cuRobo v1 NPU Architecture<span data-i18n="d.hero.sub">알고리즘 개선 및 계층형 커널 최적화 상세</span></h1>
-          <p class="hero-summary" data-i18n="d.hero.summary">공식 <strong>cuRobo v1 (v0.7.8)</strong>의 4단계 모션 플래너를 <strong>100% FP32 수치 동등성</strong>을 유지하면서 Ascend 910B3 NPU에 맞게 재설계한 전 과정을 정리했습니다. MotionBench 4단계 전체 병목 제거(<strong>22,267 → 88.1 ms, 253×</strong>)와 로봇·장면 하드코딩이 없는 범용 다종 로봇·휴머노이드·실제 3D 메시 엔진(<strong>447.3 → 4.51 s, 99.2× · Unitree G1 GPU 대비 4.21×</strong>)의 핵심 원리를 체계적으로 설명합니다.</p>
+          <p class="hero-summary" data-i18n="d.hero.summary">공식 <strong>cuRobo v1 (v0.7.8)</strong>의 4단계 모션 플래너를 <strong>100% FP32 수치 동등성</strong>을 유지하면서 Ascend 910B3 NPU에 맞게 재설계한 전 과정을 정리했습니다. MotionBench 4단계 전체 병목 제거(<strong>22,267 → 88.1 ms, 253×</strong>)와 로봇·장면 하드코딩이 없는 범용 다종 로봇·휴머노이드·실제 3D 메시 엔진(<strong>447.3 → 2.15 s, 208× · 60→310구 1.72× 확장 · Unitree G1 928.8 ms, GPU 대비 6.18×</strong>)의 핵심 원리를 체계적으로 설명합니다.</p>
           <div class="hero-actions">
             <a class="action primary" href="index.html" data-keep-lang data-i18n="d.hero.btn_main">← GPU vs NPU 메인 비교 보기</a>
             <a class="action secondary" href="#motionbench-opt" data-i18n="d.hero.btn_mb">MotionBench 253× 단계별 분석</a>
@@ -533,25 +533,25 @@ else:             assemble_cost_bulk(prog - 4 * B)</code></pre>
             <p data-i18n="d.gen.p2.p">공식 <code>ArmBase / MotionGen</code>의 PyTorch autograd 그래프를 거치지 않고 FK→충돌→목표→시간축 역전파를 단일 영구 워크스페이스에서 융합 실행하며, <code>ParallelMPPI</code>용 역전파 생략(Cost-Only) 경로와 <code>NPUGraph</code> 캡처로 호스트 디스패치를 제거했습니다.</p>
           </article>
           <article class="pillar-card">
-            <span class="pillar-tag">03 · LINK-ALIGNED BOUNDING-SPHERE SELF</span>
-            <h3 data-i18n="d.gen.p3.h">링크 정렬 공간 블록 자체충돌 + 스칼라 기울기 분리</h3>
-            <p data-i18n="d.gen.p3.p">충돌 구를 링크 단위로 정렬한 64-구 공간 블록마다 경계구(bounding sphere)를 구축해 원거리 블록 쌍을 온칩 UB에서 O(1) 가지치기하고, 충돌 히트가 발생한 극소수 구의 기울기만 <strong>별도 스칼라 커널</strong>(<code>grid=(min(B,40),)</code>)로 분리 누적했습니다. 이 설계로 BiShengIR D-cache 폴트 없이 <code>BT=16</code> 벡터화가 가능해져 <strong>Unitree G1 29-DoF(400구)에서 RTX PRO 5000을 4.21× 추월</strong>했습니다.</p>
+            <span class="pillar-tag">03 · ZERO-GATHER SELF-COLLISION &amp; CHUNK OBB CULLING</span>
+            <h3 data-i18n="d.gen.p3.h">제로-개더 직접 브로드캐스트 자체충돌 &amp; 강체 청크 OBB 컬링</h3>
+            <p data-i18n="d.gen.p3.p">링크 정렬 64-구 공간 블록 경계구 가지치기에서 간접 인덱스 <code>c_pidx</code> 개더와 <code>b_safe</code> 포인터 선택 스칼라화를 제거하고, 히트 전용 스칼라 기울기 분리(<code>BT=16</code>) 및 강체 청크 L-∞ OBB 사전 컬링을 결합했습니다. 310구 자체충돌이 <strong>3.5× 추가 가속</strong>(<code>1.10 → 0.314 ms</code>)되며 <strong>Unitree G1 29-DoF(400구)가 928.8 ms(서브초)로 RTX PRO 5000을 6.18×(IK 7.80×) 추월</strong>하고 Franka 7-DoF도 <code>258.8 ms</code>로 1.35× 단축되었습니다.</p>
           </article>
           <article class="pillar-card">
-            <span class="pillar-tag">04 · 1-LIPSCHITZ SDF-GRID + TILE-AABB + 40-CORE 1-WAVE</span>
-            <h3 data-i18n="d.gen.p4.h">로컬 SDF-Grid (G=32) · 타일 AABB 가지치기 · 40코어 1-Wave</h3>
-            <p data-i18n="d.gen.p4.p">각 3D 메시당 1회 구축하는 <strong>1-Lipschitz 하한/상한 로컬 SDF 그리드(Theorems 1–3)</strong>로 외부/빈 공간 쿼리를 오차 0으로 즉시 가지치기합니다. 월드 AABB를 사전 패킹해 <code>WRITE_MIN_D=False</code> 패스(IK/PRM/스윕 슬롯1)에서 타일 단위 메시 컬링을 수행하고, Ascend 910B3의 물리 40 AI-Vector 코어에 맞춘 <strong>정확한 40-코어 1-Wave 스케줄링</strong>(<code>grid=(40,), BLOCK=512</code>)으로 내로우페이즈를 실행합니다.</p>
+            <span class="pillar-tag">04 · PADDED SDF-GRID (G=32) + 2D [32×64] SIMD NARROWPHASE</span>
+            <h3 data-i18n="d.gen.p4.h">패딩 SDF 그리드(G=32) + 2D [32×64] SIMD 내로우페이즈 · 타일 스킵 레이</h3>
+            <p data-i18n="d.gen.p4.p">메시별 <code>pad = max(max_dist, 0.12 m)</code> 패딩 1-Lipschitz 로컬 SDF 그리드를 1회 구축(<code>0.25 s</code>)해 빈 공간을 오차 0으로 가지치기하고, 1D 쿼리별 스칼라 축약(<code>21.5 µs</code> 스톨)을 <strong>2D <code>[QB=32, TB=64]</code> 순수 UB <code>axis=1</code> 벡터 축약 + 256B 연속 삼각형 버스트</strong>로 전면 재설계했습니다. 미확정 쿼리만 타일 스킵 정확 레이 폴백으로 넘겨 내로우페이즈가 <strong>4.16×–4.67×</strong> 빨라졌습니다(<code>call-3</code> L-BFGS <code>1.474 → 0.354 ms</code>, FP32 <code>3.54e-8</code>).</p>
           </article>
           <article class="pillar-card">
-            <span class="pillar-tag">05 · ZERO-SCATTER COMPACT SWEPT-MESH &amp; SOA PRM</span>
-            <h3 data-i18n="d.gen.p5.h">제로-스캐터 압축 스윕 메시 &amp; 융합 SoA 제로-스킵 PRM</h3>
-            <p data-i18n="d.gen.p5.p">스윕 메시 충돌에서 전체 구를 조밀 방출하는 대신 1D 카운팅 + 이중 프리픽스 압축으로 <strong>실제 히트(~0.1%) 구만 스칼라 방출·인플레이스 축약·CHOMP 속도 스케일링</strong>해 구 수 5.17배 증가 시 <strong>3.28×–3.92× 서브선형 확장</strong>을 달성했습니다. 아울러 정적 박스 충돌과 활성→전체 스캐터를 융합한 제로-스킵 커널로 PRM 그래프 시간을 <strong>3.3× 단축</strong>(<code>0.948 → 0.280 s</code>)했습니다.</p>
+            <span class="pillar-tag">05 · FLAT SINGLE-STORE HIER. BROADPHASE &amp; OBB-REFINED SWEPT</span>
+            <h3 data-i18n="d.gen.p5.h">단일 저장 계층형 브로드페이즈 &amp; 정확 OBB 정밀화 압축 스윕</h3>
+            <p data-i18n="d.gen.p5.p">강체 청크 경계구 2단계 브로드페이즈에서 분기 저장(<code>if/else</code>)을 단일 후행 저장으로 통합해 BiShengIR 병목(<code>52.6×</code>)을 해소하고(<code>7.58 → 0.144 ms</code>), 스윕 카운터에 정확한 삼각부등식 <code>span</code> 바운드와 히트 타일 전용 <strong>구별 정확 OBB 거리 정밀화</strong>를 도입해 스윕 오탐을 <strong>6× 감축</strong>했습니다. 이로써 310구 <code>call-3</code>가 <strong><code>447.3 → 2.15 s</code>(208×)</strong>, 60→310구(5.17배) 확장비가 <strong><code>1.72×–2.81×</code></strong>(IK <code>1.03×</code> 평탄)에 도달했습니다.</p>
           </article>
         </div>
 
         <div class="results-tabs" role="tablist" aria-label="General backend progression tables" data-tabs="gen-tables">
-          <button type="button" id="tab-gen-fb" role="tab" aria-selected="true" aria-controls="panel-gen-fb" data-i18n="d.gen.tab1">FetchBench 3D 메시 단계별 단축 (99.2×)</button>
-          <button type="button" id="tab-gen-mr" role="tab" aria-selected="false" aria-controls="panel-gen-mr" tabindex="-1" data-i18n="d.gen.tab2">6종 로봇 · Unitree G1 단계별 단축 (4.98×)</button>
+          <button type="button" id="tab-gen-fb" role="tab" aria-selected="true" aria-controls="panel-gen-fb" data-i18n="d.gen.tab1">FetchBench 3D 메시 단계별 단축 (208×)</button>
+          <button type="button" id="tab-gen-mr" role="tab" aria-selected="false" aria-controls="panel-gen-mr" tabindex="-1" data-i18n="d.gen.tab2">6종 로봇 · Unitree G1 단계별 단축 (7.30×)</button>
         </div>
 
         <!-- TAB 1: FETCHBENCH PROGRESSION -->
@@ -559,9 +559,9 @@ else:             assemble_cost_bulk(prog - 4 * B)</code></pre>
           <div class="report-intro">
             <div>
               <p class="report-label">FETCHBENCH REAL 3D MESH OPTIMIZATION PROGRESSION (17 MESHES · 32,122 TRIS · USE_GRAPH=TRUE)</p>
-              <h3 data-i18n="d.gfb.title">FetchBench 60구 → 310구 단계별 최적화 실측 (초기 이식 → 최종 계층형 40코어)</h3>
+              <h3 data-i18n="d.gfb.title">FetchBench 60구 → 310구 단계별 최적화 실측 (초기 이식 → 최종 계층형 2D SIMD)</h3>
             </div>
-            <div class="report-score" data-i18n="d.gfb.score"><strong>99.2× 단축</strong><span>call-3: 447.3 s → 4.51 s · 310/60 확장 3.28×</span></div>
+            <div class="report-score" data-i18n="d.gfb.score"><strong>208× 단축</strong><span>call-3: 447.3 s → 2.15 s · 310/60 확장 1.72×</span></div>
           </div>
 
           <div class="table-scroll" tabindex="0" role="region" aria-label="FetchBench optimization progression table">
@@ -571,12 +571,13 @@ else:             assemble_cost_bulk(prog - 4 * B)</code></pre>
                   <th scope="col" data-i18n="d.gfb.th1">FetchBench 호출 &amp; 구 수</th>
                   <th scope="col" class="num" data-i18n="d.gfb.th2">1단계<span>융합 롤아웃 (s)</span></th>
                   <th scope="col" class="num" data-i18n="d.gfb.th3">2단계<span>로컬 SDF 그리드 (s)</span></th>
-                  <th scope="col" class="num" data-i18n="d.gfb.th4">3단계<span>1D 브로드·압축 (s)</span></th>
-                  <th scope="col" class="num" data-i18n="d.gfb.th5">최종본<span>40코어·압축스윕 (s)</span></th>
+                  <th scope="col" class="num" data-i18n="d.gfb.th4">3단계<span>1D 압축 (s)</span></th>
+                  <th scope="col" class="num" data-i18n="d.gfb.th4b">4단계<span>40코어·스윕 (s)</span></th>
+                  <th scope="col" class="num" data-i18n="d.gfb.th5">최종본<span>계층·2D SIMD (s)</span></th>
                   <th scope="col" class="num" data-i18n="d.gfb.th6">최종 세부 분해<span>IK / Graph / TO</span></th>
                   <th scope="col" class="num" data-i18n="d.gfb.th7">공식 GPU<span>RTX PRO 5000 (s)</span></th>
                   <th scope="col" class="num" data-i18n="d.gfb.th8">누적 단축<span>vs 1단계 (초기)</span></th>
-                  <th scope="col" class="num" data-i18n="d.gfb.th9">310/60 확장<span>3단계 → 최종</span></th>
+                  <th scope="col" class="num" data-i18n="d.gfb.th9">310/60 확장<span>4단계 → 최종</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -585,10 +586,11 @@ else:             assemble_cost_bulk(prog - 4 * B)</code></pre>
                   <td class="num">9.509</td>
                   <td class="num">7.672</td>
                   <td class="num">2.036</td>
-                  <td class="num hit-cell"><b>1.152</b></td>
-                  <td class="num">0.080 / 0.071 / 0.995</td>
+                  <td class="num">1.152</td>
+                  <td class="num hit-cell"><b>1.252</b></td>
+                  <td class="num">0.127 / 0.077 / 1.043</td>
                   <td class="num">0.744</td>
-                  <td class="num gain"><b>8.26×</b></td>
+                  <td class="num gain"><b>7.59×</b></td>
                   <td class="num">—</td>
                 </tr>
                 <tr class="selected">
@@ -596,21 +598,23 @@ else:             assemble_cost_bulk(prog - 4 * B)</code></pre>
                   <td class="num">78.614</td>
                   <td class="num">26.846</td>
                   <td class="num">8.913</td>
-                  <td class="num hit-cell"><b>4.511</b></td>
-                  <td class="num">0.228 / 0.259 / 4.019</td>
+                  <td class="num">4.511</td>
+                  <td class="num hit-cell"><b>2.150</b></td>
+                  <td class="num">0.131 / 0.265 / 1.749</td>
                   <td class="num">0.875</td>
-                  <td class="num gain" data-i18n="d.gfb.sp2"><b>17.4×</b><span class="sample-range">초기 대비 99.2×</span></td>
-                  <td class="num gain">4.38× → <b>3.92×</b></td>
+                  <td class="num gain" data-i18n="d.gfb.sp2"><b>36.6×</b><span class="sample-range">초기 대비 208×</span></td>
+                  <td class="num gain">3.92× → <b>1.72×</b></td>
                 </tr>
                 <tr>
                   <th scope="row"><code>inputs-2048 / call-0</code> (60 sph)</th>
                   <td class="num">14.557</td>
                   <td class="num">7.169</td>
                   <td class="num">1.958</td>
-                  <td class="num hit-cell"><b>1.679</b></td>
-                  <td class="num">0.090 / 0.136 / 1.449</td>
+                  <td class="num">1.679</td>
+                  <td class="num hit-cell"><b>1.381</b></td>
+                  <td class="num">0.107 / 0.130 / 1.137</td>
                   <td class="num">0.773</td>
-                  <td class="num gain"><b>8.67×</b></td>
+                  <td class="num gain"><b>10.5×</b></td>
                   <td class="num">—</td>
                 </tr>
                 <tr>
@@ -618,16 +622,17 @@ else:             assemble_cost_bulk(prog - 4 * B)</code></pre>
                   <td class="num">84.840</td>
                   <td class="num">37.794</td>
                   <td class="num">12.706</td>
-                  <td class="num hit-cell"><b>5.509</b></td>
-                  <td class="num">0.208 / 0.280 / 4.999</td>
+                  <td class="num">5.509</td>
+                  <td class="num hit-cell"><b>3.878</b></td>
+                  <td class="num">0.137 / 0.285 / 3.452</td>
                   <td class="num">0.907</td>
-                  <td class="num gain"><b>15.4×</b></td>
-                  <td class="num gain">6.49× → <b>3.28×</b></td>
+                  <td class="num gain"><b>21.9×</b></td>
+                  <td class="num gain">3.28× → <b>2.81×</b></td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p class="table-note" data-i18n="d.gfb.note">3단계 대비 최종본에서 310구 <code>call-3</code>가 <code>8.913 → 4.511 s</code>(<strong>1.98×</strong>), <code>call-1</code>이 <code>12.706 → 5.509 s</code>(<strong>2.31×</strong>)로 단축되었으며, PRM Graph는 융합 SoA 제로-스킵 정적 충돌로 <strong>3.3×</strong> 빨라졌습니다(<code>0.948 → 0.280 s</code>). 310/60구 확장비도 <code>6.49× → 3.28×</code>로 구 수 증가(<code>5.17×</code>)보다 낮은 <strong>서브선형 스케일링</strong>에 도달했습니다.</p>
+          <p class="table-note" data-i18n="d.gfb.note">4단계 대비 최종본에서 계층형 단일 저장 브로드페이즈 + 2D <code>[32×64]</code> SIMD 패딩 SDF 내로우페이즈 + 정확 OBB 정밀화 스윕 카운터를 적용해 310구 <code>call-3</code>가 <code>4.511 → 2.150 s</code>(<strong>2.10× 추가 단축</strong>, 초기 대비 <strong>208×</strong>), <code>call-1</code>이 <code>5.509 → 3.878 s</code>(<strong>1.42×</strong>)로 단축되었습니다. 310/60구 확장비도 <code>3.92× → 1.72×</code>(IK <code>1.03×</code> 평탄)로 구 수 <code>5.17×</code> 증가 대비 압도적인 서브선형 확장에 도달했습니다.</p>
         </article>
 
         <!-- TAB 2: 6-ROBOT & HUMANOID PROGRESSION -->
@@ -637,7 +642,7 @@ else:             assemble_cost_bulk(prog - 4 * B)</code></pre>
               <p class="report-label">6-ROBOT &amp; UNITREE G1 29-DOF OPTIMIZATION PROGRESSION (USE_GRAPH=TRUE · 5 FIXED TASKS)</p>
               <h3 data-i18n="d.gmr.title">6종 로봇 · Unitree G1 29-DoF 단계별 단축 (1단계 → 최종본 vs 공식 GPU)</h3>
             </div>
-            <div class="report-score" data-i18n="d.gmr.score"><strong>G1 4.98× 단축</strong><span>6,776 → 1,361.5 ms (GPU 5,737 ms 대비 4.21×)</span></div>
+            <div class="report-score" data-i18n="d.gmr.score"><strong>G1 7.30× 단축</strong><span>6,776 → 928.8 ms (GPU 5,737 ms 대비 6.18×)</span></div>
           </div>
 
           <div class="table-scroll" tabindex="0" role="region" aria-label="6-robot optimization progression table">
@@ -648,23 +653,24 @@ else:             assemble_cost_bulk(prog - 4 * B)</code></pre>
                   <th scope="col" class="num" data-i18n="d.gmr.th2">1단계 MG<span>ms</span></th>
                   <th scope="col" class="num" data-i18n="d.gmr.th3">2단계 MG<span>URDF JIT (ms)</span></th>
                   <th scope="col" class="num" data-i18n="d.gmr.th4">3단계 MG<span>2D UB (ms)</span></th>
-                  <th scope="col" class="num" data-i18n="d.gmr.th5">최종 MG<span>계층·스칼라 (ms)</span></th>
+                  <th scope="col" class="num" data-i18n="d.gmr.th4b">4단계 MG<span>계층·스칼라 (ms)</span></th>
+                  <th scope="col" class="num" data-i18n="d.gmr.th5">최종 MG<span>제로개더·OBB (ms)</span></th>
                   <th scope="col" class="num" data-i18n="d.gmr.th6">최종 IK<span>ms (GPU IK)</span></th>
                   <th scope="col" class="num" data-i18n="d.gmr.th7">공식 GPU MG<span>RTX PRO 5000</span></th>
                   <th scope="col" class="num" data-i18n="d.gmr.th8">1단계→최종<span>vs GPU</span></th>
                 </tr>
               </thead>
               <tbody>
-                <tr><th scope="row">Franka FR3 (7 · 61 · 1)</th><td class="num">1,420.9</td><td class="num">894.4</td><td class="num">349.1</td><td class="num hit-cell"><b>349.7</b></td><td class="num">39.6 (8.1)</td><td class="num">58.8</td><td class="num gain"><b>4.06×</b><span class="sample-range">5.95×</span></td></tr>
-                <tr><th scope="row">Franka Mobile (10 · 61 · 1)</th><td class="num">1,421.6</td><td class="num">968.5</td><td class="num">357.0</td><td class="num hit-cell"><b>358.1</b></td><td class="num">41.8 (10.0)</td><td class="num">75.9</td><td class="num gain"><b>3.97×</b><span class="sample-range">4.72×</span></td></tr>
-                <tr><th scope="row">Dual UR10e (12 · 40 · 2)</th><td class="num">1,250.2</td><td class="num">956.4</td><td class="num">348.8</td><td class="num hit-cell"><b>351.7</b></td><td class="num">45.8 (9.7)</td><td class="num">74.2</td><td class="num gain"><b>3.55×</b><span class="sample-range">4.74×</span></td></tr>
-                <tr><th scope="row">Tri UR10e (18 · 60 · 3)</th><td class="num">1,951.3</td><td class="num">1,343.2</td><td class="num">456.9</td><td class="num hit-cell"><b>462.1</b></td><td class="num">60.9 (12.5)</td><td class="num">90.9</td><td class="num gain"><b>4.22×</b><span class="sample-range">5.08×</span></td></tr>
-                <tr><th scope="row">Quad UR10e (24 · 80 · 4)</th><td class="num">2,240.4</td><td class="num">1,673.7</td><td class="num">555.3</td><td class="num hit-cell"><b>560.2</b></td><td class="num">80.1 (15.0)</td><td class="num">103.9</td><td class="num gain"><b>4.00×</b><span class="sample-range">5.39×</span></td></tr>
-                <tr class="selected"><th scope="row"><b>Unitree G1 (29 · 400 · 4)</b></th><td class="num">6,776.5</td><td class="num">3,258.5</td><td class="num">2,394.6</td><td class="num hit-cell"><b>1,361.5</b></td><td class="num hit-cell"><b>215.3</b> (1,061.1)</td><td class="num">5,737.2</td><td class="num"><span class="badge-win" data-i18n="d.gmr.win">4.98× · GPU 4.21×</span></td></tr>
+                <tr><th scope="row">Franka FR3 (7 · 61 · 1)</th><td class="num">1,420.9</td><td class="num">894.4</td><td class="num">349.1</td><td class="num">349.7</td><td class="num hit-cell"><b>258.8</b></td><td class="num">38.5 (8.1)</td><td class="num">58.8</td><td class="num gain"><b>5.49×</b><span class="sample-range">4.40×</span></td></tr>
+                <tr><th scope="row">Franka Mobile (10 · 61 · 1)</th><td class="num">1,421.6</td><td class="num">968.5</td><td class="num">357.0</td><td class="num">358.1</td><td class="num hit-cell"><b>269.8</b></td><td class="num">39.3 (10.0)</td><td class="num">75.9</td><td class="num gain"><b>5.27×</b><span class="sample-range">3.55×</span></td></tr>
+                <tr><th scope="row">Dual UR10e (12 · 40 · 2)</th><td class="num">1,250.2</td><td class="num">956.4</td><td class="num">348.8</td><td class="num">351.7</td><td class="num hit-cell"><b>345.9</b></td><td class="num">47.0 (9.7)</td><td class="num">74.2</td><td class="num gain"><b>3.61×</b><span class="sample-range">4.66×</span></td></tr>
+                <tr><th scope="row">Tri UR10e (18 · 60 · 3)</th><td class="num">1,951.3</td><td class="num">1,343.2</td><td class="num">456.9</td><td class="num">462.1</td><td class="num hit-cell"><b>463.8</b></td><td class="num">64.2 (12.5)</td><td class="num">90.9</td><td class="num gain"><b>4.21×</b><span class="sample-range">5.10×</span></td></tr>
+                <tr><th scope="row">Quad UR10e (24 · 80 · 4)</th><td class="num">2,240.4</td><td class="num">1,673.7</td><td class="num">555.3</td><td class="num">560.2</td><td class="num hit-cell"><b>558.0</b></td><td class="num">83.1 (15.0)</td><td class="num">103.9</td><td class="num gain"><b>4.01×</b><span class="sample-range">5.37×</span></td></tr>
+                <tr class="selected"><th scope="row"><b>Unitree G1 (29 · 400 · 4)</b></th><td class="num">6,776.5</td><td class="num">3,258.5</td><td class="num">2,394.6</td><td class="num">1,361.5</td><td class="num hit-cell"><b>928.8</b></td><td class="num hit-cell"><b>136.1</b> (1,061.1)</td><td class="num">5,737.2</td><td class="num"><span class="badge-win" data-i18n="d.gmr.win">7.30× · GPU 6.18×</span></td></tr>
               </tbody>
             </table>
           </div>
-          <p class="table-note" data-i18n="d.gmr.note">Unitree G1 29-DoF(400구)에서는 3단계의 2D UB 블록 타일 자체충돌(<code>2,394.6 ms</code>) 위에 최종본의 <strong>링크 정렬 공간 블록 경계구 가지치기 + 히트 전용 스칼라 기울기 분리(<code>BT=16</code>)</strong>를 적용해 <strong>1.76× 추가 가속(<code>1,361.5 ms</code>)</strong>하며 공식 RTX PRO 5000 대비 <strong>MotionGen 4.21× · IK 4.93×</strong> 우위를 확보했습니다.</p>
+          <p class="table-note" data-i18n="d.gmr.note">최종본에서 자체충돌의 <code>b_safe</code> 스칼라화·간접 개더 제거와 강체 청크 OBB 단일 저장 컬링을 결합해 <strong>Unitree G1 29-DoF(400구)가 <code>1,361.5 → 928.8 ms</code>(서브초, 1.47× 추가 가속)</strong>, IK가 <code>215.3 → 136.1 ms</code>(1.58× 추가)로 단축되며 공식 RTX PRO 5000 대비 <strong>MotionGen 6.18× · IK 7.80×</strong> 우위를 달성했습니다. Franka 7-DoF(<code>349.7 → 258.8 ms</code>, 1.35×)와 Franka Mobile(<code>358.1 → 269.8 ms</code>, 1.33×)도 대폭 개선되었습니다.</p>
         </article>
       </div>
     </section>
@@ -675,14 +681,14 @@ else:             assemble_cost_bulk(prog - 4 * B)</code></pre>
         <header class="section-head">
           <div>
             <p class="eyebrow">04 · ENGINEERING POST-MORTEM &amp; FP32 NUMERICAL PARITY</p>
-            <h2 id="ver-title" data-i18n="d.ver.title">Ascend 910B3 하드웨어·컴파일러 8대 이슈 해결 &amp; FP32 검증</h2>
+            <h2 id="ver-title" data-i18n="d.ver.title">Ascend 910B3 하드웨어·컴파일러 10대 이슈 해결 &amp; FP32 검증</h2>
           </div>
-          <p data-i18n="d.ver.desc">단순한 커널 포팅만으로는 속도와 정확도를 동시에 확보할 수 없었습니다. 최적화 전 과정에서 격리 검증으로 규명·해결한 8가지 결정적 하드웨어·컴파일러·수치 문제와 전체 로봇·메시 FP32 동등성 감사 결과입니다.</p>
+          <p data-i18n="d.ver.desc">단순한 커널 포팅만으로는 속도와 정확도를 동시에 확보할 수 없었습니다. 최적화 전 과정에서 격리 검증으로 규명·해결한 10가지 결정적 하드웨어·컴파일러·수치 문제와 전체 로봇·메시 FP32 동등성 감사 결과입니다.</p>
         </header>
 
         <article class="bug-matrix-card" style="margin-top:0">
-          <p class="eyebrow">8 CRITICAL ROOT CAUSES SOLVED ON ASCEND 910B3</p>
-          <h3 data-i18n="d.bugs.title">하드웨어 · Triton-Ascend 컴파일러 · 수치 근본 원인 8선</h3>
+          <p class="eyebrow">10 CRITICAL ROOT CAUSES SOLVED ON ASCEND 910B3</p>
+          <h3 data-i18n="d.bugs.title">하드웨어 · Triton-Ascend 컴파일러 · 수치 근본 원인 10선</h3>
           <div class="table-scroll" tabindex="0" role="region" aria-label="8 critical hardware, compiler, and numerical issues">
             <table class="bug-table">
               <thead>
@@ -733,6 +739,16 @@ else:             assemble_cost_bulk(prog - 4 * B)</code></pre>
                   <td data-i18n="d.bugs.r8.p">관절 경계 밀착 궤적이 FP32→FP64 반올림(<code>+2.43e-7 rad</code>)과 3 kg <code>CubicSpline</code> 미세 오버슈트(<code>0.01–1.40 mrad</code>)로 27건 탈락</td>
                   <td data-i18n="d.bugs.r8.f">TrajOpt 한계에 <code>2 mrad (0.11°)</code> 안전 여백 적용 → <strong>3 kg 통과 82 → 97/120 (+15건, GPU 추월)</strong></td>
                 </tr>
+                <tr>
+                  <td data-i18n="d.bugs.r9.c"><span class="bug-tag">포인터 스칼라화</span><br>자체·브로드·스윕</td>
+                  <td data-i18n="d.bugs.r9.p">연속 포인터 연산에 <code>b_safe = tl.where(bm, b, 0)</code>를 넣으면 BiShengIR이 데이터 의존 주소로 판정해 MTE2/3 버스트 대신 128-way 스칼라 개더로 퇴화(<strong>10×–50× 저하</strong>)</td>
+                  <td data-i18n="d.bugs.r9.f">전 7개 커널을 아핀 <code>(base + b0) + tl.arange</code> + <code>mask=bm</code>으로 통일 → <strong>자체충돌 3.5× (1.10→0.314 ms) · 스윕 카운터 10.8×</strong></td>
+                </tr>
+                <tr>
+                  <td data-i18n="d.bugs.r10.c"><span class="bug-tag hw">분기저장·축약스톨</span><br>브로드·내로우·OBB</td>
+                  <td data-i18n="d.bugs.r10.p"><code>if/else</code> 양 분기 <code>tl.store</code>는 컴파일 4분 정체 또는 <strong>52.6× 저하</strong>(<code>7.58→0.144 ms</code>) 유발; 1D 쿼리별 스칼라 축약은 쿼리당 <code>5×4.2 µs=21.5 µs</code> 파이프라인 스톨 발생</td>
+                  <td data-i18n="d.bugs.r10.f">단일 후행 <code>tl.store</code> 통합 + <strong>2D <code>[32×64]</code> UB <code>axis=1</code> SIMD 내로우페이즈</strong> → <strong>내로우 4.67× · G1 928.8 ms (GPU 6.18×) · call-3 2.15 s (1.72× 확장)</strong></td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -761,8 +777,8 @@ else:             assemble_cost_bulk(prog - 4 * B)</code></pre>
                 <tr><td>Tri UR10e</td><td>18-DoF · 60 sph</td><td><code>5.37e-08 / 1.49e-08</code> (LS=0)</td><td><code>8.42e-06 / 8.90e-04</code> (LS=0)</td><td><span class="opt-badge impact">PASS</span></td></tr>
                 <tr><td>Quad UR10e</td><td>24-DoF · 80 sph</td><td><code>6.12e-08 / 1.56e-08</code> (LS=0)</td><td><code>4.45e-08 / 1.49e-09</code> (LS=0)</td><td><span class="opt-badge impact">PASS</span></td></tr>
                 <tr><td><b>Unitree G1 Humanoid</b></td><td><b>29-DoF · 400 sph</b></td><td><code>6.98e-08 / 1.98e-07</code> (LS=0)</td><td><code>4.25e-07 / 5.81e-05</code> (LS=0)</td><td><span class="opt-badge impact">PASS</span></td></tr>
-                <tr><td>FetchBench <code>call-2</code> (17 Real Meshes)</td><td>7-DoF · 60 sph</td><td><code>2.07e-08 / 3.27e-08</code> (LS=0)</td><td><code>3.88e-08 / 5.11e-11</code> (LS=0)</td><td><span class="opt-badge impact">PASS</span></td></tr>
-                <tr><td>FetchBench <code>call-3</code> (17 Real Meshes)</td><td>7-DoF · 310 sph</td><td><code>2.71e-08 / 1.22e-07</code> (LS=0)</td><td>SDF 65,536-query: <code>2.01e-08 / 1.74e-08</code></td><td><span class="opt-badge impact">PASS</span></td></tr>
+                <tr><td>FetchBench <code>call-2</code> (17 Real Meshes)</td><td>7-DoF · 60 sph</td><td><code>2.07e-08 / 1.73e-06</code> (LS=0)</td><td><code>3.88e-08 / 5.11e-11</code> (LS=0)</td><td><span class="opt-badge impact">PASS</span></td></tr>
+                <tr><td>FetchBench <code>call-3</code> (17 Real Meshes)</td><td>7-DoF · 310 sph</td><td><code>2.71e-08 / 1.22e-07</code> (LS=0)</td><td>2D SIMD SDF: <code>3.54e-08 / 2.77e-06</code></td><td><span class="opt-badge impact">PASS</span></td></tr>
               </tbody>
             </table>
           </div>

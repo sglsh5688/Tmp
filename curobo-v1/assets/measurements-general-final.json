@@ -17,7 +17,8 @@
         "npu_stage1_fused": 171.77,
         "npu_stage2_jit_soa": 121.12,
         "npu_stage3_ub_self": 40.5,
-        "npu_final": 39.61
+        "npu_stage4_hier_scalar": 39.61,
+        "npu_final": 38.52
       },
       "ik_success": {
         "rtx5000": "5/5",
@@ -28,14 +29,15 @@
         "npu_stage1_fused": 1420.88,
         "npu_stage2_jit_soa": 894.39,
         "npu_stage3_ub_self": 349.06,
-        "npu_final": 349.66
+        "npu_stage4_hier_scalar": 349.66,
+        "npu_final": 258.80
       },
       "mg_success": {
         "rtx5000": "5/5",
         "npu_final": "4/5"
       },
-      "speedup_vs_stage1": 4.06,
-      "ratio_mg_npu_vs_gpu": 5.95
+      "speedup_vs_stage1": 5.49,
+      "ratio_mg_npu_vs_gpu": 4.40
     },
     {
       "name": "franka_mobile_10dof",
@@ -49,7 +51,8 @@
         "npu_stage1_fused": 163.55,
         "npu_stage2_jit_soa": 119.69,
         "npu_stage3_ub_self": 41.92,
-        "npu_final": 41.83
+        "npu_stage4_hier_scalar": 41.83,
+        "npu_final": 39.27
       },
       "ik_success": {
         "rtx5000": "5/5",
@@ -60,14 +63,15 @@
         "npu_stage1_fused": 1421.64,
         "npu_stage2_jit_soa": 968.49,
         "npu_stage3_ub_self": 356.97,
-        "npu_final": 358.12
+        "npu_stage4_hier_scalar": 358.12,
+        "npu_final": 269.78
       },
       "mg_success": {
         "rtx5000": "5/5",
         "npu_final": "5/5"
       },
-      "speedup_vs_stage1": 3.97,
-      "ratio_mg_npu_vs_gpu": 4.72
+      "speedup_vs_stage1": 5.27,
+      "ratio_mg_npu_vs_gpu": 3.55
     },
     {
       "name": "dual_ur10e_12dof",
@@ -81,7 +85,8 @@
         "npu_stage1_fused": 141.88,
         "npu_stage2_jit_soa": 106.81,
         "npu_stage3_ub_self": 46.56,
-        "npu_final": 45.83
+        "npu_stage4_hier_scalar": 45.83,
+        "npu_final": 46.99
       },
       "ik_success": {
         "rtx5000": "5/5",
@@ -92,14 +97,15 @@
         "npu_stage1_fused": 1250.16,
         "npu_stage2_jit_soa": 956.41,
         "npu_stage3_ub_self": 348.84,
-        "npu_final": 351.68
+        "npu_stage4_hier_scalar": 351.68,
+        "npu_final": 345.90
       },
       "mg_success": {
         "rtx5000": "5/5",
         "npu_final": "5/5"
       },
-      "speedup_vs_stage1": 3.55,
-      "ratio_mg_npu_vs_gpu": 4.74
+      "speedup_vs_stage1": 3.61,
+      "ratio_mg_npu_vs_gpu": 4.66
     },
     {
       "name": "tri_ur10e_18dof",
@@ -113,25 +119,27 @@
         "npu_stage1_fused": 240.92,
         "npu_stage2_jit_soa": 145.27,
         "npu_stage3_ub_self": 61.68,
-        "npu_final": 60.94
+        "npu_stage4_hier_scalar": 60.94,
+        "npu_final": 64.16
       },
       "ik_success": {
         "rtx5000": "5/5",
-        "npu_final": "3/5"
+        "npu_final": "5/5"
       },
       "mg_p50_ms": {
         "rtx5000": 90.89,
         "npu_stage1_fused": 1951.32,
         "npu_stage2_jit_soa": 1343.18,
         "npu_stage3_ub_self": 456.87,
-        "npu_final": 462.08
+        "npu_stage4_hier_scalar": 462.08,
+        "npu_final": 463.80
       },
       "mg_success": {
         "rtx5000": "5/5",
         "npu_final": "5/5"
       },
-      "speedup_vs_stage1": 4.22,
-      "ratio_mg_npu_vs_gpu": 5.08
+      "speedup_vs_stage1": 4.21,
+      "ratio_mg_npu_vs_gpu": 5.10
     },
     {
       "name": "quad_ur10e_24dof",
@@ -145,7 +153,8 @@
         "npu_stage1_fused": 246.81,
         "npu_stage2_jit_soa": 193.12,
         "npu_stage3_ub_self": 79.36,
-        "npu_final": 80.07
+        "npu_stage4_hier_scalar": 80.07,
+        "npu_final": 83.08
       },
       "ik_success": {
         "rtx5000": "5/5",
@@ -156,14 +165,15 @@
         "npu_stage1_fused": 2240.38,
         "npu_stage2_jit_soa": 1673.67,
         "npu_stage3_ub_self": 555.32,
-        "npu_final": 560.21
+        "npu_stage4_hier_scalar": 560.21,
+        "npu_final": 558.04
       },
       "mg_success": {
         "rtx5000": "5/5",
         "npu_final": "5/5"
       },
-      "speedup_vs_stage1": 4.0,
-      "ratio_mg_npu_vs_gpu": 5.39
+      "speedup_vs_stage1": 4.01,
+      "ratio_mg_npu_vs_gpu": 5.37
     },
     {
       "name": "unitree_g1_29dof",
@@ -177,7 +187,8 @@
         "npu_stage1_fused": 1008.45,
         "npu_stage2_jit_soa": 475.91,
         "npu_stage3_ub_self": 288.43,
-        "npu_final": 215.27
+        "npu_stage4_hier_scalar": 215.27,
+        "npu_final": 136.11
       },
       "ik_success": {
         "rtx5000": "1/5",
@@ -188,16 +199,17 @@
         "npu_stage1_fused": 6776.45,
         "npu_stage2_jit_soa": 3258.46,
         "npu_stage3_ub_self": 2394.61,
-        "npu_final": 1361.48
+        "npu_stage4_hier_scalar": 1361.48,
+        "npu_final": 928.82
       },
       "mg_success": {
         "rtx5000": "5/5",
         "npu_final": "5/5"
       },
-      "speedup_vs_stage1": 4.98,
-      "ratio_mg_npu_vs_gpu": 0.24,
-      "npu_faster_than_gpu_mg": 4.21,
-      "npu_faster_than_gpu_ik": 4.93
+      "speedup_vs_stage1": 7.30,
+      "ratio_mg_npu_vs_gpu": 0.16,
+      "npu_faster_than_gpu_mg": 6.18,
+      "npu_faster_than_gpu_ik": 7.80
     }
   ],
   "fetchbench_real_mesh": {
@@ -215,12 +227,13 @@
           "npu_stage1_fused": 9.509,
           "npu_stage2_sdf_grid": 7.672,
           "npu_stage3_1d_compact": 2.036,
-          "npu_final": 1.152
+          "npu_stage4_40core_swept": 1.152,
+          "npu_final": 1.252
         },
         "final_breakdown_s": {
-          "ik_s": 0.080,
-          "graph_s": 0.071,
-          "trajopt_s": 0.995,
+          "ik_s": 0.127,
+          "graph_s": 0.077,
+          "trajopt_s": 1.043,
           "other_s": 0.006
         },
         "rtx_breakdown_s": {
@@ -228,8 +241,8 @@
           "graph_s": 0.029,
           "trajopt_s": 0.667
         },
-        "speedup_vs_stage1": 8.26,
-        "ratio_npu_vs_gpu": 1.55,
+        "speedup_vs_stage1": 7.59,
+        "ratio_npu_vs_gpu": 1.68,
         "success": true
       },
       {
@@ -242,12 +255,13 @@
           "npu_stage1_fused": 78.614,
           "npu_stage2_sdf_grid": 26.846,
           "npu_stage3_1d_compact": 8.913,
-          "npu_final": 4.511
+          "npu_stage4_40core_swept": 4.511,
+          "npu_final": 2.150
         },
         "final_breakdown_s": {
-          "ik_s": 0.228,
-          "graph_s": 0.259,
-          "trajopt_s": 4.019,
+          "ik_s": 0.131,
+          "graph_s": 0.265,
+          "trajopt_s": 1.749,
           "other_s": 0.004
         },
         "rtx_breakdown_s": {
@@ -255,10 +269,10 @@
           "graph_s": 0.029,
           "trajopt_s": 0.821
         },
-        "speedup_vs_stage1": 17.43,
-        "speedup_vs_initial_port": 99.16,
-        "ratio_npu_vs_gpu": 5.16,
-        "scaling_310_vs_60": 3.92,
+        "speedup_vs_stage1": 36.57,
+        "speedup_vs_initial_port": 208.06,
+        "ratio_npu_vs_gpu": 2.46,
+        "scaling_310_vs_60": 1.72,
         "success": true
       },
       {
@@ -271,12 +285,13 @@
           "npu_stage1_fused": 14.557,
           "npu_stage2_sdf_grid": 7.169,
           "npu_stage3_1d_compact": 1.958,
-          "npu_final": 1.679
+          "npu_stage4_40core_swept": 1.679,
+          "npu_final": 1.381
         },
         "final_breakdown_s": {
-          "ik_s": 0.090,
-          "graph_s": 0.136,
-          "trajopt_s": 1.449,
+          "ik_s": 0.107,
+          "graph_s": 0.130,
+          "trajopt_s": 1.137,
           "other_s": 0.006
         },
         "rtx_breakdown_s": {
@@ -284,8 +299,8 @@
           "graph_s": 0.029,
           "trajopt_s": 0.708
         },
-        "speedup_vs_stage1": 8.67,
-        "ratio_npu_vs_gpu": 2.17,
+        "speedup_vs_stage1": 10.54,
+        "ratio_npu_vs_gpu": 1.79,
         "success": true
       },
       {
@@ -298,12 +313,13 @@
           "npu_stage1_fused": 84.84,
           "npu_stage2_sdf_grid": 37.794,
           "npu_stage3_1d_compact": 12.706,
-          "npu_final": 5.509
+          "npu_stage4_40core_swept": 5.509,
+          "npu_final": 3.878
         },
         "final_breakdown_s": {
-          "ik_s": 0.208,
-          "graph_s": 0.280,
-          "trajopt_s": 4.999,
+          "ik_s": 0.137,
+          "graph_s": 0.285,
+          "trajopt_s": 3.452,
           "other_s": 0.004
         },
         "rtx_breakdown_s": {
@@ -311,9 +327,9 @@
           "graph_s": 0.032,
           "trajopt_s": 0.849
         },
-        "speedup_vs_stage1": 15.40,
-        "ratio_npu_vs_gpu": 6.07,
-        "scaling_310_vs_60": 3.28,
+        "speedup_vs_stage1": 21.88,
+        "ratio_npu_vs_gpu": 4.28,
+        "scaling_310_vs_60": 2.81,
         "success": true
       }
     ]
@@ -325,7 +341,7 @@
     "tri_ur10e_18dof": { "ik_l2": "5.37e-08 / 1.49e-08", "trajopt_l2": "8.42e-06 / 8.90e-04" },
     "quad_ur10e_24dof": { "ik_l2": "6.12e-08 / 1.56e-08", "trajopt_l2": "4.45e-08 / 1.49e-09" },
     "unitree_g1_29dof": { "ik_l2": "6.98e-08 / 1.98e-07", "trajopt_l2": "4.25e-07 / 5.81e-05" },
-    "fetchbench_call2": { "ik_l2": "2.07e-08 / 3.27e-08", "trajopt_l2": "3.88e-08 / 5.11e-11" },
-    "fetchbench_call3": { "ik_l2": "2.71e-08 / 1.22e-07", "sdf_grid_65536_l2": "2.01e-08 / 1.74e-08" }
+    "fetchbench_call2": { "ik_l2": "2.07e-08 / 1.73e-06", "trajopt_l2": "3.88e-08 / 5.11e-11" },
+    "fetchbench_call3": { "ik_l2": "2.71e-08 / 1.22e-07", "sdf_2d_narrowphase_l2": "3.54e-08 / 2.77e-06" }
   }
 }
