@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="cuRobo v1(v0.7.8), v2(v0.8.0 동역학+PRM), v2-Fast(v0.9.0 TimeOpt) 전 세대 Ascend 910B3 단계별 NPU 최적화와 120문제 RTX PRO 5000 비교 실측.">
+  <meta name="theme-color" content="#171b18">
+  <title>cuRobo v1 · v2 · v2-Fast · Ascend 910B3 전 세대 NPU 최적화 실측</title>
+  <link rel="icon" type="image/png" href="assets/mark.png">
+  <link rel="stylesheet" href="brief.css">
+  <script src="brief.js" defer></script>
+</head>
+<body>
+  <noscript><style>.stage-detail[hidden],.result-panel[hidden]{display:block!important}.present-toggle{display:none!important}</style></noscript>
+  <a class="skip" href="#main">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="frame nav">
+      <a class="brand" href="#top" aria-label="cuRobo v1 처음으로"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span> cuRobo<span class="version">v1 · v2 · Fast</span></a>
+      <nav class="nav-links" aria-label="목차">
+        <a href="#results">실측 개요</a>
+        <a href="#algorithm">알고리즘</a>
+        <a href="#optimization">최적화</a>
+        <a href="#evaluation">평가 영상</a>
+      </nav>
+      <button type="button" class="present-toggle" aria-pressed="false"><span class="screen-icon" aria-hidden="true"></span><span>발표 모드</span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="chapter hero" id="top" aria-labelledby="title" data-slide="표지">
+      <div class="frame hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-kicker"><span class="signal" aria-hidden="true"></span> cuRobo v1 · v2 · v2-Fast <span class="m-dot">·</span> Ascend 910B3 vs RTX PRO 5000</p>
+          <h1 id="title">cuRobo<span>전 세대 NPU 최적화</span></h1>
+          <p class="hero-summary">동일 120문제 × 2하중(0/3 kg)에서 <strong>cuRobo v1(82.4 ms · 114/120)</strong>에 이어 동역학·토크 제약이 추가된 <strong>cuRobo v2(572.1 ms · 113/120, B0 대비 49.7×)</strong>까지 Ascend 910B3로 전 단계 최적화해 <strong>양 세대 모두 RTX GPU 통과율을 추월</strong>했습니다.</p>
+          <div class="hero-actions">
+            <a class="action primary" href="#results">단계별 실측 보기</a>
+            <a class="action secondary" href="#evaluation">검증 궤적 영상</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src="assets/evaluation/bookshelf.webp" width="1120" height="800" alt="Bookshelf #99 평가에서 Ascend 910B3 최종 S5 4단계 플래너가 생성한 Franka 손끝 경로" fetchpriority="high">
+          <figcaption><span class="mini-path" aria-hidden="true"></span> Bookshelf #99 · 910B3 S5 309.2 ms (RTX 1,020.0 ms 대비 3.3×) <span>0 kg·3 kg 검증 통과</span></figcaption>
+        </figure>
+      </div>
+      <div class="frame hero-flow" aria-label="최적화 전후 전체 성능 요약">
+        <div><span>v1 (v0.7.8) 120문제 S5</span><strong>p50 <code>82.4 ms</code> (253×) · 0 kg <code>114/120</code> · 3 kg <code>97/120</code></strong></div>
+        <div class="hero-flow-link" aria-hidden="true"></div>
+        <div><span>v2 (v0.8.0 동역학) 120문제 S5</span><strong>p50 <code>572.0 ms</code> (49.7×) · 0 kg <code>113/120</code> · 3 kg <code>111/120</code> · v2-Fast 커널 스테이징 완료</strong></div>
+      </div>
+    </section>
+
+    <section class="chapter section overview" id="results" aria-labelledby="results-title" data-slide="실측 개요">
+      <div class="frame">
+        <header class="section-head">
+          <div><p class="eyebrow">END-TO-END &amp; STEPWISE ABLATION</p><h2 id="results-title">파트별 병목 제거와 GPU 대비 실측</h2></div>
+          <p>TrajOpt만 17.5× 가속해도 전체 지연은 7,824 → 6,088 ms에 머물렀습니다. 4단계 전체를 누적 분해(<code>B0→S5</code>)하고 120문제 전체를 수정 없는 독립 공통 검증기로 채점했습니다.</p>
+        </header>
+
+        <div class="kpi-strip" aria-label="120문제 핵심 실측 지표">
+          <div class="kpi-card accent">
+            <span class="kpi-label">120문제 중앙값 (0 kg)</span>
+            <strong class="kpi-value">82.40 ms</strong>
+            <span class="kpi-sub">min 59.00 · RTX 49.14 ms (1.68×)</span>
+          </div>
+          <div class="kpi-card accent">
+            <span class="kpi-label">0 kg 독립 공통 검증</span>
+            <strong class="kpi-value">114 / 120</strong>
+            <span class="kpi-sub">95.0% · RTX 111/120 (92.5%) 추월</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">3 kg TOPPRA 독립 검증</span>
+            <strong class="kpi-value">97 / 120</strong>
+            <span class="kpi-sub">80.8% · RTX 95/120 (79.2%) 추월</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">단계별 누적 가속 (panel15)</span>
+            <strong class="kpi-value">253× / 89×</strong>
+            <span class="kpi-sub">콜드 B0(22.3초) · 상주 S1(7.8초) → S5 88.1 ms</span>
+          </div>
+        </div>
+
+
+        <div class="result-panel" style="margin-bottom:1.15rem" aria-label="3세대 통합 120문제 비교">
+          <div class="report-intro">
+            <div>
+              <p class="report-label">CROSS-GENERATION EXECUTIVE MATRIX (FIXED 120 PROBLEMS × 0 KG &amp; 3 KG)</p>
+              <h3>cuRobo v1 · v2 · v2-Fast 전 세대 120문제 NPU vs GPU 비교</h3>
+            </div>
+            <div class="report-score"><strong>GPU 추월</strong><span>v1(+3/+2건) · v2(+13/+10건) 인증 통과율 우위</span></div>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="cuRobo v1, v2, v2-Fast 120문제 통합 비교표">
+            <table class="report-table step-table">
+              <thead>
+                <tr>
+                  <th scope="col">cuRobo 세대 / 구성</th>
+                  <th scope="col" class="num">910B3 0 kg<span>독립 인증</span></th>
+                  <th scope="col" class="num">910B3 0 kg<span>p50 / tail (ms)</span></th>
+                  <th scope="col" class="num">910B3 3 kg<span>독립 인증</span></th>
+                  <th scope="col" class="num">910B3 3 kg<span>p50 / tail (ms)</span></th>
+                  <th scope="col" class="num">RTX 0 kg<span>인증 · p50</span></th>
+                  <th scope="col" class="num">RTX 3 kg<span>인증 · p50</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="selected">
+                  <th scope="row"><span class="chem">v1</span>cuRobo v0.7.8 (4단계 + TOPPRA)</th>
+                  <td class="num"><span class="badge-ok">114 / 120</span></td>
+                  <td class="num"><b>82.4</b><span class="sample-range">min 59.0 · 253×</span></td>
+                  <td class="num"><span class="badge-ok">97 / 120</span></td>
+                  <td class="num"><b>110.9</b><span class="sample-range">3 kg TOPPRA 포함</span></td>
+                  <td class="num"><span class="badge-rtx">111/120 · 49.1 ms</span></td>
+                  <td class="num"><span class="badge-rtx">95/120 · 77.6 ms</span></td>
+                </tr>
+                <tr class="selected">
+                  <th scope="row"><span class="chem">v2</span>cuRobo v0.8.0 (동역학 RNEA + PRM)</th>
+                  <td class="num"><span class="badge-ok">113 / 120</span></td>
+                  <td class="num"><b>572.0</b><span class="sample-range">p95 2,614.7 · 49.7×</span></td>
+                  <td class="num"><span class="badge-ok">111 / 120</span></td>
+                  <td class="num"><b>579.8</b><span class="sample-range">p95 3,063.0 · 49.0×</span></td>
+                  <td class="num"><span class="badge-rtx">100/120 · 89.8 ms</span></td>
+                  <td class="num"><span class="badge-rtx">101/120 · 92.9 ms</span></td>
+                </tr>
+                <tr><th scope="row"><span class="chem">v2-Fast</span>cuRobo v0.9.0 (PRM + TimeOpt)</th><td class="num">대기 중</td><td class="num">커널 스테이징 완료</td><td class="num">대기 중</td><td class="num">유휴 카드 대기</td><td class="num"><span class="badge-rtx">117/120 · 18.5 ms</span></td><td class="num"><span class="badge-rtx">117/120 · 17.8 ms</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">동일 120개 고정 요청(SHA-256 일치)에 대해 v1은 <code>score_paired_v1_host.py</code>, v2는 <code>v2_loaded_command_gate.score</code>, v2-Fast는 <code>common-proof-kit-v1</code>의 수정 없는 독립 C++ 기하 + NumPy/Pinocchio float64 RNEA 검증기로 채점했습니다. v2의 910B3 p95(<code>2,615 / 3,063 ms</code>)는 RTX PRO 5000(<code>3,386 / 3,518 ms</code>)보다 빠릅니다.</p>
+        </div>
+
+        <div class="results-tabs" role="tablist" aria-label="실측 비교 보기 전환" data-tabs="results">
+          <button type="button" id="tab-v2-stepwise" role="tab" aria-selected="true" aria-controls="panel-v2-stepwise">v2 단계별 (B0→S5)</button>
+          <button type="button" id="tab-v2-120" role="tab" aria-selected="false" aria-controls="panel-v2-120" tabindex="-1">v2 120문제 상세</button>
+          <button type="button" id="tab-v2fast" role="tab" aria-selected="false" aria-controls="panel-v2fast" tabindex="-1">v2-Fast (v0.9.0)</button>
+          <button type="button" id="tab-stepwise" role="tab" aria-selected="false" aria-controls="panel-stepwise" tabindex="-1">v1 단계별 (B0→S5)</button>
+          <button type="button" id="tab-full120" role="tab" aria-selected="false" aria-controls="panel-full120" tabindex="-1">v1 120문제 비교</button>
+          <button type="button" id="tab-families" role="tab" aria-selected="false" aria-controls="panel-families" tabindex="-1">v1 12개 장면군</button>
+        </div>
+
+        <article class="result-panel" id="panel-v2-stepwise" role="tabpanel" aria-labelledby="tab-v2-stepwise">
+          <div class="report-intro">
+            <div>
+              <p class="report-label">CUROBO V2 (V0.8.0 · TORQUE + PRM) STRATIFIED 15-CASE STEPWISE ABLATION</p>
+              <h3>cuRobo v2 동역학·충돌·L-BFGS·PRM 단계별 누적 가속 (B0 → S5)</h3>
+            </div>
+            <div class="report-score"><strong>49.7×</strong><span>p50 28,318 → 570.3 ms · max 57.7×</span></div>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="cuRobo v2 B0부터 S5까지 단계별 누적 실측">
+            <table class="report-table step-table">
+              <thead>
+                <tr>
+                  <th scope="col">누적 구성 (cuRobo v2 · v0.8.0)</th>
+                  <th scope="col" class="num">IK<span>p50</span></th>
+                  <th scope="col" class="num">TrajOpt<span>p50</span></th>
+                  <th scope="col" class="num">Upload<span>p50</span></th>
+                  <th scope="col" class="num">전체 p50<span>min–max (ms)</span></th>
+                  <th scope="col" class="num">p95<span>ms</span></th>
+                  <th scope="col" class="num">단계 가속</th>
+                  <th scope="col" class="num">검증<span>0 kg / 3 kg</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"><span class="chem">B0</span>Stock TorchNPU Eager 기준선</th><td class="num">516.0</td><td class="num">27,821.2</td><td class="num">32.0</td><td class="num"><strong class="median">28,317.8</strong><span class="sample-range">24,436.5–533,032.4</span></td><td class="num">363,001.0</td><td class="num gain">1.0×</td><td class="num">14/15</td></tr>
+<tr><th scope="row"><a href="#opt-v2-s1"><span class="chem">S1</span>+ Triton Swept/No-Grad Cuboid · UB Self-Coll · Batch World</a></th><td class="num">492.9</td><td class="num">20,231.0</td><td class="num">11.0</td><td class="num"><strong class="median">20,709.0</strong><span class="sample-range">20,349.6–236,830.3</span></td><td class="num">203,539.0</td><td class="num gain">1.37×</td><td class="num">15/15</td></tr>
+<tr><th scope="row"><a href="#opt-v2-s2"><span class="chem">S2</span>+ Ascend Cube-Core B-Spline · 상수폴딩 SoA FK</a></th><td class="num">254.4</td><td class="num">12,875.3</td><td class="num">11.5</td><td class="num"><strong class="median">13,129.6</strong><span class="sample-range">12,774.0–134,480.9</span></td><td class="num">131,654.6</td><td class="num gain">1.58×</td><td class="num">12/15</td></tr>
+<tr><th scope="row"><a href="#opt-v2-s3"><span class="chem">S3</span>+ SoA 2-Pass RNEA (Fwd/Bwd) · CSpace/ToolPose Triton</a></th><td class="num">133.4</td><td class="num">3,937.7</td><td class="num">11.4</td><td class="num"><strong class="median">4,071.2</strong><span class="sample-range">3,925.2–87,124.8</span></td><td class="num">58,551.0</td><td class="num gain"><b>3.23×</b></td><td class="num">13/15 · 14/15</td></tr>
+<tr><th scope="row"><a href="#opt-v2-s4"><span class="chem">S4</span>+ 네이티브 NPUGraph · 무제한-M Triton L-BFGS · 융합 Wolfe</a></th><td class="num">23.3</td><td class="num">545.6</td><td class="num">10.6</td><td class="num"><strong class="median">571.0</strong><span class="sample-range">537.6–10,326.5</span></td><td class="num">8,222.7</td><td class="num gain"><b>7.13×</b></td><td class="num">14/15 · 14/15</td></tr>
+<tr class="selected"><th scope="row"><a href="#opt-v2-s5"><span class="chem">S5</span>+ PRM/IK 정적 롤아웃 Dead-RNEA 제거</a></th><td class="num">23.7</td><td class="num">545.9</td><td class="num">10.6</td><td class="num"><strong class="median">570.3</strong><span class="sample-range">541.2–9,237.5</span></td><td class="num">7,418.1</td><td class="num gain">1.00×</td><td class="num"><span class="badge-ok">14/15 · 14/15</span></td></tr>
+<tr><th scope="row"><span class="chem">GPU</span>RTX PRO 5000 (공식 CUDA Graph · 120문제)</th><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num"><strong class="median">89.8</strong><span class="sample-range">3 kg 92.9 ms</span></td><td class="num">3,386.1</td><td class="num">기준 GPU</td><td class="num"><span class="badge-rtx">100/120 · 101/120</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="stage-stack-panel" aria-label="cuRobo v2 단계별 지연 비중 막대 비교">
+            <div class="stage-stack-head">
+              <h4>cuRobo v2 단계별 지연 변화 (로그 스케일 · IK vs TrajOpt 점유율)</h4>
+              <div class="stage-legend">
+                <span><i class="seg-ik" aria-hidden="true"></i>01 IK</span>
+                <span><i class="seg-to" aria-hidden="true"></i>03 동역학 TrajOpt (200 L-BFGS)</span>
+              </div>
+            </div>
+            <div class="stack-rows">
+              <div class="stack-row"><span class="stack-name">B0 Stock TorchNPU Eager 기준선</span><div class="stack-track"><div class="stack-fill" style="--w:100.0%"><span class="stack-seg seg-ik" style="--p:1.8%"></span><span class="stack-seg seg-to" style="--p:98.2%"></span></div></div><span class="stack-val">28,317.8 ms<small>기준선 1.0×</small></span></div>
+<div class="stack-row"><span class="stack-name">S1 Triton Swept/No-Grad Cuboid </span><div class="stack-track"><div class="stack-fill" style="--w:95.2%"><span class="stack-seg seg-ik" style="--p:2.4%"></span><span class="stack-seg seg-to" style="--p:97.6%"></span></div></div><span class="stack-val">20,709.0 ms<small>1.4× 누적 · p95 203,539</small></span></div>
+<div class="stack-row"><span class="stack-name">S2 Ascend Cube-Core B-Spline </span><div class="stack-track"><div class="stack-fill" style="--w:88.3%"><span class="stack-seg seg-ik" style="--p:1.9%"></span><span class="stack-seg seg-to" style="--p:98.1%"></span></div></div><span class="stack-val">13,129.6 ms<small>2.2× 누적 · p95 131,655</small></span></div>
+<div class="stack-row"><span class="stack-name">S3 SoA 2-Pass RNEA (Fwd/Bwd) </span><div class="stack-track"><div class="stack-fill" style="--w:70.4%"><span class="stack-seg seg-ik" style="--p:3.3%"></span><span class="stack-seg seg-to" style="--p:96.7%"></span></div></div><span class="stack-val">4,071.2 ms<small>7.0× 누적 · p95 58,551</small></span></div>
+<div class="stack-row"><span class="stack-name">S4 네이티브 NPUGraph </span><div class="stack-track"><div class="stack-fill" style="--w:40.5%"><span class="stack-seg seg-ik" style="--p:4.1%"></span><span class="stack-seg seg-to" style="--p:95.9%"></span></div></div><span class="stack-val">571.0 ms<small>49.6× 누적 · p95 8,223</small></span></div>
+<div class="stack-row highlight"><span class="stack-name">S5 PRM/IK 정적 롤아웃 Dead-RNEA 제거</span><div class="stack-track"><div class="stack-fill" style="--w:40.5%"><span class="stack-seg seg-ik" style="--p:4.2%"></span><span class="stack-seg seg-to" style="--p:95.8%"></span></div></div><span class="stack-val">570.3 ms<small>49.7× 누적 · p95 7,418</small></span></div>
+<div class="stack-row"><span class="stack-name">RTX PRO 5000 GPU</span><div class="stack-track"><div class="stack-fill" style="--w:12.3%"><span class="stack-seg seg-to" style="--p:100%"></span></div></div><span class="stack-val">89.8 ms<small>p95 3,386 ms · 100/120</small></span></div>
+            </div>
+          </div>
+          <p class="table-note">Wave 3b 8종 Triton-Ascend 커널의 <code>NPUGraph</code> 반복당 합계는 <b>1.99 ms/iter</b>(FK <code>0.467</code> + RNEA <code>0.422</code> + Swept+Speed Cuboid <code>0.556</code> + Self-Coll <code>0.351</code> + Cube-Core B-Spline <code>0.071</code> + CSpace <code>0.075</code> + ToolPose <code>0.052 ms</code>)입니다. <code>S5</code>는 정적 PRM/IK의 불필요 RNEA를 제거해 tail p95를 추가 10% 절감했습니다.</p>
+        </article>
+
+        <article class="result-panel" id="panel-v2-120" role="tabpanel" aria-labelledby="tab-v2-120" hidden>
+          <div class="report-intro">
+            <div>
+              <p class="report-label">CUROBO V2 (V0.8.0) FULL 120-PROBLEM BREAKDOWN (0 KG &amp; 3 KG)</p>
+              <h3>cuRobo v2 12개 장면군별 통과율과 중앙 지연 시간</h3>
+            </div>
+            <div class="report-score"><strong>113 / 111</strong><span>0 kg 94.2% · 3 kg 92.5% (RTX 100/101 추월)</span></div>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="cuRobo v2 12개 장면군별 120문제 결과">
+            <table class="report-table step-table">
+              <thead>
+                <tr>
+                  <th scope="col">장면군 (각 10문제)</th>
+                  <th scope="col">데이터셋</th>
+                  <th scope="col" class="num">910B3 0 kg</th>
+                  <th scope="col" class="num">910B3 3 kg</th>
+                  <th scope="col" class="num">0 kg p50 (ms)</th>
+                  <th scope="col" class="num">3 kg p50 (ms)</th>
+                  <th scope="col" class="num">PRM 발동<span>0 / 3 kg</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">bookshelf_small_panda</th><td>MotionBenchMaker</td><td class="num gain"><b>10/10</b></td><td class="num">9/10</td><td class="num">545.0</td><td class="num">554.4</td><td class="num">1 / 1</td></tr>
+<tr><th scope="row">bookshelf_tall_panda</th><td>MotionBenchMaker</td><td class="num gain"><b>10/10</b></td><td class="num">8/10</td><td class="num">591.3</td><td class="num">600.1</td><td class="num">0 / 1</td></tr>
+<tr><th scope="row">bookshelf_thin_panda</th><td>MotionBenchMaker</td><td class="num">9/10</td><td class="num">9/10</td><td class="num">628.2</td><td class="num">634.0</td><td class="num">0 / 0</td></tr>
+<tr><th scope="row">box_panda</th><td>MotionBenchMaker</td><td class="num">8/10</td><td class="num gain"><b>10/10</b></td><td class="num">547.8</td><td class="num">558.7</td><td class="num">0 / 0</td></tr>
+<tr><th scope="row">box_panda_flipped</th><td>MotionBenchMaker</td><td class="num gain"><b>10/10</b></td><td class="num">9/10</td><td class="num">550.1</td><td class="num">558.9</td><td class="num">1 / 1</td></tr>
+<tr><th scope="row">cage_panda</th><td>MotionBenchMaker</td><td class="num gain"><b>10/10</b></td><td class="num gain"><b>10/10</b></td><td class="num">557.5</td><td class="num">564.2</td><td class="num">1 / 1</td></tr>
+<tr><th scope="row">cubby</th><td>MπNets</td><td class="num">9/10</td><td class="num gain"><b>10/10</b></td><td class="num">555.7</td><td class="num">558.4</td><td class="num">1 / 1</td></tr>
+<tr><th scope="row">dresser</th><td>MπNets</td><td class="num">8/10</td><td class="num">8/10</td><td class="num">726.3</td><td class="num">690.0</td><td class="num">3 / 3</td></tr>
+<tr><th scope="row">merged_cubby</th><td>MπNets</td><td class="num gain"><b>10/10</b></td><td class="num gain"><b>10/10</b></td><td class="num">543.1</td><td class="num">553.1</td><td class="num">0 / 0</td></tr>
+<tr><th scope="row">table_pick_panda</th><td>MotionBenchMaker</td><td class="num gain"><b>10/10</b></td><td class="num gain"><b>10/10</b></td><td class="num">574.5</td><td class="num">582.8</td><td class="num">0 / 1</td></tr>
+<tr><th scope="row">table_under_pick_panda</th><td>MotionBenchMaker</td><td class="num">9/10</td><td class="num">8/10</td><td class="num">1,936.3</td><td class="num">2,698.4</td><td class="num">8 / 7</td></tr>
+<tr><th scope="row">tabletop</th><td>MπNets</td><td class="num gain"><b>10/10</b></td><td class="num gain"><b>10/10</b></td><td class="num">590.2</td><td class="num">593.6</td><td class="num">0 / 0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">120문제 전수 실행 벽시계 시간: 0 kg <b>216.8초</b>, 3 kg <b>204.7초</b>(모두 <code>guarded: true, released_idle: true</code>). 직접 해(105건) 중앙값은 <code>563.5 ms</code>(0 kg) / <code>569.0 ms</code>(3 kg), PRM 발동 난제(15~16건) 중앙값은 <code>2,484 ms</code>입니다.</p>
+        </article>
+
+        <article class="result-panel" id="panel-v2fast" role="tabpanel" aria-labelledby="tab-v2fast" hidden>
+          <div class="report-intro"><div><p class="report-label">CUROBO V2-FAST (V0.9.0 · PRM + TIMEOPT · 50+25 ITERS)</p><h3>cuRobo v2-Fast 아키텍처 커널 구현 완료 · 유휴 910B3 카드 대기</h3></div><div class="report-score"><strong>17.1×</strong><span>v0.9.0 Swept Cuboid 1차 실측 확인</span></div></div><div class="table-scroll" tabindex="0" role="region" aria-label="cuRobo v2-Fast 기준선 및 커널 준비 현황"><table class="report-table step-table"><thead><tr><th scope="col">대상 / 구성</th><th scope="col" class="num">0 kg 통과</th><th scope="col" class="num">0 kg p50 (ms)</th><th scope="col" class="num">3 kg 통과</th><th scope="col" class="num">3 kg p50 (ms)</th><th scope="col">비고</th></tr></thead><tbody><tr><th scope="row"><span class="chem">B0</span>910B3 아카이브 Eager 기준선 (슬롯 실측)</th><td class="num">부분 실측</td><td class="num">16,617–18,425</td><td class="num">부분 실측</td><td class="num">16,272–18,231</td><td>TorchNPU Eager (PRM + Eager TimeOpt)</td></tr><tr class="selected"><th scope="row"><span class="chem">S5</span>910B3 Wave 3b + Triton Banded-3 TimeOpt NPUGraph</th><td class="num">대기 중</td><td class="num">구현·스테이징 완료</td><td class="num">대기 중</td><td class="num">유휴 카드 확보 즉시 실행</td><td>v0.9.0 Swept Cuboid 39.4→2.30 ms(17.1×), B-Spline 1.2e-7, 쿼터니언 VJP 보정 완료</td></tr><tr><th scope="row"><span class="chem">GPU</span>RTX PRO 5000 (Fast PRM CUDA Graph · 120문제)</th><td class="num"><span class="badge-rtx">117 / 120</span></td><td class="num"><b>18.49</b></td><td class="num"><span class="badge-rtx">117 / 120</span></td><td class="num"><b>17.75</b></td><td>동일 120문제 · <code>common-proof-kit-v1</code> 인증</td></tr></tbody></table></div><p class="table-note">공용 910B3 노드의 정상 카드 7장이 타 작업에 점유 중이어서 가드 원칙상 유휴 카드 확보 후 즉시 <code>panel15 (B0→S5)</code> 및 120문제 본 벤치마크를 실행해 본 탭을 자동 갱신합니다.</p>
+        </article>
+
+        <article class="result-panel" id="panel-stepwise" role="tabpanel" aria-labelledby="tab-stepwise" hidden>
+          <div class="report-intro">
+            <div>
+              <p class="report-label">STRATIFIED 15-CASE STEPWISE ABLATION (12 SCENE FAMILIES + 3 SHOWCASE)</p>
+              <h3>각 최적화 요소를 하나씩 추가했을 때의 단계별 속도 변화</h3>
+            </div>
+            <div class="report-score"><strong>253×</strong><span>B0 대비 누적 (S1 대비 88.8×)</span></div>
+          </div>
+
+          <div class="table-scroll" tabindex="0" role="region" aria-label="B0부터 S5까지 단계별 누적 지연 시간과 독립 검증 통과 수">
+            <table class="report-table step-table">
+              <thead>
+                <tr>
+                  <th scope="col">누적 구성</th>
+                  <th scope="col" class="num">01 IK<span>p50</span></th>
+                  <th scope="col" class="num">02 Init/PRM<span>p50</span></th>
+                  <th scope="col" class="num">03 TrajOpt<span>p50</span></th>
+                  <th scope="col" class="num">04 Finetune<span>p50</span></th>
+                  <th scope="col" class="num">04 검증·보간<span>p50</span></th>
+                  <th scope="col" class="num">전체 p50<span>min–max (ms)</span></th>
+                  <th scope="col" class="num">단계 가속</th>
+                  <th scope="col" class="num">검증<span>0 kg / 3 kg</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row"><span class="chem">B0</span>최소 이식 기준선 (콜드)</th>
+                  <td class="num">3,520.6</td>
+                  <td class="num">1,953.0</td>
+                  <td class="num">8,080.6</td>
+                  <td class="num">7,646.7</td>
+                  <td class="num">531.7</td>
+                  <td class="num"><strong class="median">22,266.6</strong><span class="sample-range">5,948.8–74,876.5</span></td>
+                  <td class="num">1.0×</td>
+                  <td class="num">12/15 · 10/15</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="#opt-s1"><span class="chem">S1</span>+ 상주 41-OBB 워크스페이스</a></th>
+                  <td class="num">3,540.8</td>
+                  <td class="num">1,921.3</td>
+                  <td class="num">954.8</td>
+                  <td class="num">384.1</td>
+                  <td class="num">596.9</td>
+                  <td class="num"><strong class="median">7,823.9</strong><span class="sample-range">6,387.9–75,435.4</span></td>
+                  <td class="num gain">2.85×</td>
+                  <td class="num">13/15 · 9/15</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="#opt-s2"><span class="chem">S2</span>+ 61-구 TrajOpt 융합·NPUGraph</a></th>
+                  <td class="num">3,129.0</td>
+                  <td class="num">1,669.2</td>
+                  <td class="num gain"><b>54.7</b></td>
+                  <td class="num gain"><b>19.2</b></td>
+                  <td class="num">571.0</td>
+                  <td class="num"><strong class="median">6,088.4</strong><span class="sample-range">4,833.2–69,474.0</span></td>
+                  <td class="num gain">1.29×</td>
+                  <td class="num">13/15 · 10/15</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="#opt-s3"><span class="chem">S3</span>+ Triton Ring-L-BFGS IK 그래프</a></th>
+                  <td class="num gain"><b>16.4</b></td>
+                  <td class="num">1,706.8</td>
+                  <td class="num">53.5</td>
+                  <td class="num">20.5</td>
+                  <td class="num">495.6</td>
+                  <td class="num"><strong class="median">2,340.7</strong><span class="sample-range">569.3–6,150.7</span></td>
+                  <td class="num gain">2.60×</td>
+                  <td class="num">13/15 · 10/15</td>
+                </tr>
+                <tr>
+                  <th scope="row"><a href="#opt-s4"><span class="chem">S4</span>+ 지연 직선 시딩·Triton PRM*</a></th>
+                  <td class="num">16.1</td>
+                  <td class="num gain"><b>0.8</b></td>
+                  <td class="num">32.2</td>
+                  <td class="num">22.7</td>
+                  <td class="num">630.3</td>
+                  <td class="num"><strong class="median">735.0</strong><span class="sample-range">398.2–2,684.7</span></td>
+                  <td class="num gain">3.18×</td>
+                  <td class="num">13/15 · 10/15</td>
+                </tr>
+                <tr class="selected">
+                  <th scope="row"><a href="#opt-s5"><span class="chem">S5</span>+ 온디바이스 검증·25 ms 보간</a></th>
+                  <td class="num"><b>15.4</b></td>
+                  <td class="num"><b>0.8</b></td>
+                  <td class="num"><b>32.2</b></td>
+                  <td class="num"><b>22.0</b></td>
+                  <td class="num gain"><b>11.6</b></td>
+                  <td class="num"><strong class="median">88.1</strong><span class="sample-range">59.0–309.2</span></td>
+                  <td class="num gain"><b>8.35×</b></td>
+                  <td class="num"><span class="badge-ok">13/15 · 13/15</span></td>
+                </tr>
+                <tr>
+                  <th scope="row"><span class="chem">GPU</span>RTX PRO 5000 (공식 CUDA Graph)</th>
+                  <td class="num">5.7</td>
+                  <td class="num">0.0</td>
+                  <td class="num">7.2</td>
+                  <td class="num">15.6</td>
+                  <td class="num">0.5</td>
+                  <td class="num"><strong class="median">49.2</strong><span class="sample-range">43.6–1,020.0</span></td>
+                  <td class="num">기준 GPU</td>
+                  <td class="num"><span class="badge-rtx">13/15 · 12/15</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="stage-stack-panel" aria-label="단계별 지연 비중 막대 비교">
+            <div class="stage-stack-head">
+              <h4>단계별 지연 비중 변화 (로그 스케일 막대 · 내부 색상은 각 파트 점유율)</h4>
+              <div class="stage-legend">
+                <span><i class="seg-ik" aria-hidden="true"></i>01 IK</span>
+                <span><i class="seg-init" aria-hidden="true"></i>02 Init/PRM*</span>
+                <span><i class="seg-to" aria-hidden="true"></i>03 TrajOpt</span>
+                <span><i class="seg-ft" aria-hidden="true"></i>04 Finetune</span>
+                <span><i class="seg-vi" aria-hidden="true"></i>04 검증·보간</span>
+              </div>
+            </div>
+            <div class="stack-rows">
+              <div class="stack-row">
+                <span class="stack-name">B0 최소 이식</span>
+                <div class="stack-track"><div class="stack-fill" style="--w:100%"><span class="stack-seg seg-ik" style="--p:16.2%"></span><span class="stack-seg seg-init" style="--p:9.0%"></span><span class="stack-seg seg-to" style="--p:37.2%"></span><span class="stack-seg seg-ft" style="--p:35.2%"></span><span class="stack-seg seg-vi" style="--p:2.4%"></span></div></div>
+                <span class="stack-val">22,266.6 ms<small>기준선 1.0×</small></span>
+              </div>
+              <div class="stack-row">
+                <span class="stack-name">S1 상주 41-OBB</span>
+                <div class="stack-track"><div class="stack-fill" style="--w:84%"><span class="stack-seg seg-ik" style="--p:47.9%"></span><span class="stack-seg seg-init" style="--p:26.0%"></span><span class="stack-seg seg-to" style="--p:12.9%"></span><span class="stack-seg seg-ft" style="--p:5.2%"></span><span class="stack-seg seg-vi" style="--p:8.0%"></span></div></div>
+                <span class="stack-val">7,823.9 ms<small>2.85× 누적</small></span>
+              </div>
+              <div class="stack-row">
+                <span class="stack-name">S2 + TrajOpt 융합</span>
+                <div class="stack-track"><div class="stack-fill" style="--w:80%"><span class="stack-seg seg-ik" style="--p:57.5%"></span><span class="stack-seg seg-init" style="--p:30.7%"></span><span class="stack-seg seg-to" style="--p:1.0%"></span><span class="stack-seg seg-ft" style="--p:0.4%"></span><span class="stack-seg seg-vi" style="--p:10.4%"></span></div></div>
+                <span class="stack-val">6,088.4 ms<small>3.66× 누적</small></span>
+              </div>
+              <div class="stack-row">
+                <span class="stack-name">S3 + Triton IK</span>
+                <div class="stack-track"><div class="stack-fill" style="--w:65%"><span class="stack-seg seg-ik" style="--p:0.7%"></span><span class="stack-seg seg-init" style="--p:74.4%"></span><span class="stack-seg seg-to" style="--p:2.3%"></span><span class="stack-seg seg-ft" style="--p:0.9%"></span><span class="stack-seg seg-vi" style="--p:21.7%"></span></div></div>
+                <span class="stack-val">2,340.7 ms<small>9.51× 누적</small></span>
+              </div>
+              <div class="stack-row">
+                <span class="stack-name">S4 + 지연 PRM*</span>
+                <div class="stack-track"><div class="stack-fill" style="--w:47%"><span class="stack-seg seg-ik" style="--p:2.3%"></span><span class="stack-seg seg-init" style="--p:0.1%"></span><span class="stack-seg seg-to" style="--p:4.6%"></span><span class="stack-seg seg-ft" style="--p:3.2%"></span><span class="stack-seg seg-vi" style="--p:89.8%"></span></div></div>
+                <span class="stack-val">735.0 ms<small>30.3× 누적</small></span>
+              </div>
+              <div class="stack-row highlight">
+                <span class="stack-name">S5 + 온디바이스 검증</span>
+                <div class="stack-track"><div class="stack-fill" style="--w:15%"><span class="stack-seg seg-ik" style="--p:18.8%"></span><span class="stack-seg seg-init" style="--p:1.0%"></span><span class="stack-seg seg-to" style="--p:39.3%"></span><span class="stack-seg seg-ft" style="--p:26.8%"></span><span class="stack-seg seg-vi" style="--p:14.1%"></span></div></div>
+                <span class="stack-val">88.1 ms<small>253× · 0/3 kg 13/15</small></span>
+              </div>
+              <div class="stack-row">
+                <span class="stack-name">RTX PRO 5000 GPU</span>
+                <div class="stack-track"><div class="stack-fill" style="--w:8.5%"><span class="stack-seg seg-ik" style="--p:19.5%"></span><span class="stack-seg seg-init" style="--p:0%"></span><span class="stack-seg seg-to" style="--p:24.8%"></span><span class="stack-seg seg-ft" style="--p:54.0%"></span><span class="stack-seg seg-vi" style="--p:1.7%"></span></div></div>
+                <span class="stack-val">49.2 ms<small>max 1,020 ms</small></span>
+              </div>
+            </div>
+          </div>
+          <p class="table-note">S2에서 TrajOpt+Finetune을 1,339 ms → 74 ms(18×)로 줄인 직후에도 전체 지연의 98.6%가 IK(57.5%)·PRM*(30.7%)·CPU 검증(10.4%)에 남았습니다. S3(IK 191×), S4(초기 경로 지연 실행 + Triton PRM*), S5(온디바이스 검증 54×)까지 순차 적용해 최악 지연(309.2 ms)은 RTX(1,020.0 ms)보다 3.3× 빨라졌습니다.</p>
+        </article>
+
+        <article class="result-panel" id="panel-full120" role="tabpanel" aria-labelledby="tab-full120" hidden>
+          <div class="report-grid">
+            <div>
+              <div class="report-intro">
+                <div>
+                  <p class="report-label">FULL 120-PROBLEM BENCHMARK (80 MOTIONBENCHMAKER + 40 MπNETS)</p>
+                  <h3>120문제 전체 단계별 min / p50 / max 비교</h3>
+                </div>
+                <div class="report-score"><strong>114 / 120</strong><span>910B3 0 kg 통과 (RTX 111)</span></div>
+              </div>
+              <div class="table-scroll" tabindex="0" role="region" aria-label="120문제 전체 단계별 910B3 S5 대 RTX PRO 5000 비교">
+                <table class="report-table step-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">구간 / 항목</th>
+                      <th scope="col" class="num">910B3 S5<span>min / p50 / max (ms)</span></th>
+                      <th scope="col" class="num">RTX PRO 5000<span>min / p50 / max (ms)</span></th>
+                      <th scope="col" class="num">p50 비율</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row">월드 갱신 (OBB 적재)</th><td class="num">0.67 / <b>0.76</b> / 1.09</td><td class="num">0.89 / 1.90 / 7.41</td><td class="num gain">0.40× (2.5× 빠름)</td></tr>
+                    <tr><th scope="row">01 역기구학 (IK)</th><td class="num">13.14 / <b>15.60</b> / 102.95</td><td class="num">3.73 / 5.39 / 28.50</td><td class="num">2.89×</td></tr>
+                    <tr><th scope="row">02 초기 경로 / PRM*</th><td class="num">0.00 / <b>0.80</b> / 3,343.92</td><td class="num">0.00 / 0.00 / 1,104.81</td><td class="num">PRM* 19 vs 11건</td></tr>
+                    <tr><th scope="row">03 L-BFGS TrajOpt</th><td class="num">0.00 / <b>29.01</b> / 249.42</td><td class="num">3.10 / 7.22 / 59.78</td><td class="num">4.02×</td></tr>
+                    <tr><th scope="row">04 동적 Δt Finetune</th><td class="num">0.00 / <b>22.18</b> / 103.18</td><td class="num">11.47 / 15.65 / 31.78</td><td class="num">1.42×</td></tr>
+                    <tr><th scope="row">04 검증 · 25 ms 보간</th><td class="num">0.00 / <b>11.41</b> / 29.41</td><td class="num">0.44 / 0.50 / 0.91</td><td class="num">연속충돌 검증 포함</td></tr>
+                    <tr class="selected"><th scope="row">전체 계획 (0 kg, 120문제)</th><td class="num">59.00 / <b>82.40</b> / 3,405.09</td><td class="num">42.51 / <b>49.14</b> / 1,019.96</td><td class="num"><b>1.68×</b></td></tr>
+                    <tr><th scope="row">전체 + 3 kg CPU TOPPRA</th><td class="num">87.11 / <b>110.85</b> / 3,405.09</td><td class="num">69.74 / <b>77.58</b> / 1,049.51</td><td class="num"><b>1.43×</b></td></tr>
+                    <tr><th scope="row">직선 시드 성공 subset</th><td class="num">59.00 / <b>80.75</b> / 230.87 (101건)</td><td class="num">39.31 / 49.02 / 73.53 (109건)</td><td class="num">1.65×</td></tr>
+                    <tr><th scope="row">PRM* 발동 subset</th><td class="num">229.77 / <b>338.64</b> / 3,405.09 (19건)</td><td class="num">135.21 / 205.91 / 1,268.77 (11건)</td><td class="num">1.64×</td></tr>
+                    <tr class="verification-row"><th scope="row">독립 공통 검증 (0 kg / 3 kg)</th><td class="num"><span class="badge-ok">114/120 · 97/120</span></td><td class="num"><span class="badge-rtx">111/120 · 95/120</span></td><td class="num gain"><b>+3건 / +2건</b></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="table-note">120문제 × 3회 반복(총 360회 풀-플래너 실행)을 가드된 단일 910B3 카드에서 93.7초에 완주했습니다(초기화 10.14초 포함). RTX 단계별 수치는 별도 프로파일 캡처(p50 49.70 ms), 전체 0 kg·3 kg 지연 및 통과율은 수정 없는 공식 페어링 채점기(<code>score_paired_v1_host.py</code>) 출력 기준입니다.</p>
+            </div>
+            <aside class="report-side" aria-label="기존 초기 포트 대비 도약 요약">
+              <p class="report-label">BEFORE VS AFTER</p>
+              <h3>초기 910B3 포트에서 GPU 동급까지</h3>
+              <p>이전 아카이브 910B3 포트는 3개 대표 장면만으로도 6.76–28.50초(예열 재계측 8.56–12.82초)가 소요되어 120문제 전수 완주가 어려웠습니다.</p>
+              <dl class="clock-rows">
+                <div><dt>이전</dt><dd><strong>9,737<small> ms</small></strong><span>아카이브 3장면 p50 (6,764–28,500 ms)</span></dd></div>
+                <div><dt>S5</dt><dd><strong>82.4<small> ms</small></strong><span>910B3 120문제 p50 · 0 kg 114/120 · 3 kg 97/120</span></dd></div>
+                <div><dt>RTX</dt><dd><strong>49.1<small> ms</small></strong><span>RTX PRO 5000 120문제 p50 · 0 kg 111/120 · 3 kg 95/120</span></dd></div>
+              </dl>
+              <p class="table-note">단일 Ascend 910B3에서 <strong>118×</strong>(아카이브 3장면 p50 기준) · <strong>253×</strong>(콜드 B0 기준) 단축과 동시에, 0 kg·3 kg 모두 공식 GPU의 독립 검증 통과율을 넘어섰습니다.</p>
+            </aside>
+          </div>
+        </article>
+
+        <article class="result-panel" id="panel-families" role="tabpanel" aria-labelledby="tab-families" hidden>
+          <div class="report-intro">
+            <div>
+              <p class="report-label">PER-FAMILY BREAKDOWN (12 FAMILIES × 10 PROBLEMS = 120)</p>
+              <h3>12개 장면군별 통과율과 중앙 지연 시간</h3>
+            </div>
+            <div class="report-score"><strong>10/10 × 8</strong><span>8개 장면군 0 kg 전원 통과</span></div>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="12개 장면군별 910B3 S5 대 RTX PRO 5000 결과">
+            <table class="report-table step-table">
+              <thead>
+                <tr>
+                  <th scope="col">장면군 (각 10문제)</th>
+                  <th scope="col">데이터셋</th>
+                  <th scope="col" class="num">910B3 0 kg</th>
+                  <th scope="col" class="num">RTX 0 kg</th>
+                  <th scope="col" class="num">910B3 3 kg</th>
+                  <th scope="col" class="num">RTX 3 kg</th>
+                  <th scope="col" class="num">910B3 p50 (ms)</th>
+                  <th scope="col" class="num">RTX p50 (ms)</th>
+                  <th scope="col" class="num">PRM*<span>NPU/RTX</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">bookshelf_small_panda</th><td>MotionBenchMaker</td><td class="num gain"><b>10/10</b></td><td class="num">9/10</td><td class="num gain"><b>10/10</b></td><td class="num">9/10</td><td class="num">71.78</td><td class="num">48.20</td><td class="num">1 / 1</td></tr>
+                <tr><th scope="row">bookshelf_tall_panda</th><td>MotionBenchMaker</td><td class="num">9/10</td><td class="num">10/10</td><td class="num">8/10</td><td class="num">10/10</td><td class="num">85.36</td><td class="num">45.77</td><td class="num">1 / 1</td></tr>
+                <tr><th scope="row">bookshelf_thin_panda</th><td>MotionBenchMaker</td><td class="num gain"><b>10/10</b></td><td class="num">9/10</td><td class="num gain"><b>10/10</b></td><td class="num">8/10</td><td class="num">100.33</td><td class="num">46.46</td><td class="num">1 / 0</td></tr>
+                <tr><th scope="row">box_panda</th><td>MotionBenchMaker</td><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td><td class="num">83.79</td><td class="num">44.76</td><td class="num">0 / 0</td></tr>
+                <tr><th scope="row">box_panda_flipped</th><td>MotionBenchMaker</td><td class="num gain"><b>10/10</b></td><td class="num">8/10</td><td class="num">0/10</td><td class="num">0/10</td><td class="num">87.75</td><td class="num">45.51</td><td class="num">0 / 0</td></tr>
+                <tr><th scope="row">cage_panda</th><td>MotionBenchMaker</td><td class="num">8/10</td><td class="num">8/10</td><td class="num gain"><b>8/10</b></td><td class="num">6/10</td><td class="num">84.82</td><td class="num">46.79</td><td class="num">3 / 0</td></tr>
+                <tr><th scope="row">table_pick_panda</th><td>MotionBenchMaker</td><td class="num">8/10</td><td class="num">10/10</td><td class="num">9/10</td><td class="num">9/10</td><td class="num">80.44</td><td class="num">46.22</td><td class="num">0 / 0</td></tr>
+                <tr><th scope="row">table_under_pick_panda</th><td>MotionBenchMaker</td><td class="num gain"><b>9/10</b></td><td class="num">7/10</td><td class="num gain"><b>4/10</b></td><td class="num">3/10</td><td class="num">288.16</td><td class="num">196.82</td><td class="num">9 / 8</td></tr>
+                <tr><th scope="row">cubby</th><td>MπNets</td><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td><td class="num">70.65</td><td class="num">50.40</td><td class="num">1 / 0</td></tr>
+                <tr><th scope="row">dresser (최대 41 OBB)</th><td>MπNets</td><td class="num">10/10</td><td class="num">10/10</td><td class="num">9/10</td><td class="num">10/10</td><td class="num">151.71</td><td class="num">58.34</td><td class="num">3 / 1</td></tr>
+                <tr><th scope="row">merged_cubby</th><td>MπNets</td><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td><td class="num">10/10</td><td class="num"><b>61.91</b></td><td class="num">53.27</td><td class="num">0 / 0</td></tr>
+                <tr><th scope="row">tabletop</th><td>MπNets</td><td class="num">10/10</td><td class="num">10/10</td><td class="num">9/10</td><td class="num">10/10</td><td class="num">78.83</td><td class="num">56.38</td><td class="num">0 / 0</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note"><code>box_panda_flipped</code>의 3 kg 0/10은 910B3·RTX 모두에서 동일하게 발생하는 물리 정적 토크 한계(하중 3 kg에서 시작·목표 자세 자체가 Panda 87 Nm 관절 토크 한계 초과)입니다. <code>merged_cubby</code>에서는 910B3 p50 61.91 ms로 RTX(53.27 ms)와 8.6 ms 차이까지 근접했습니다.</p>
+        </article>
+
+        <div class="protocol-grid" id="baseline">
+          <article>
+            <h3>동일 입력 · 동일 독립 검증 프로토콜</h3>
+            <p>MotionBenchMaker 80문제(핑거 0.04 m)와 MπNets 40문제(핑거 0.025 m) 총 120개 고정 요청(SHA-256 해시 일치)에 대해 양쪽 모두 공칭 61-구 Panda(<code>collision_buffer=0.0</code>)와 동일한 C++ 연속 구·OBB 충돌·Pinocchio 역동역학·CPU TOPPRA 채점기를 적용했습니다.</p>
+          </article>
+          <article>
+            <h3>카드 격리 및 공정성 원칙</h3>
+            <p>모든 910B3 실험은 단일 유휴 정상 카드만 점유하는 가드 런처로 실행해 실행 전후 무부하 반납을 기록했습니다. 오프라인 사전 계산된 IK 해나 시드는 일절 사용하지 않았으며(<code>offline_ik_or_seeds=false</code>), 요청마다 월드 갱신부터 25 ms 호스트 명령 반환까지 전체 벽시계 시간을 계측했습니다.</p>
+          </article>
+        </div>
+        <p class="source-note"><a href="assets/evaluation/pilot120-manifest.json">120문제 공개 입력 목록</a> · <a href="assets/measurements.json">전체 단계별 실측 및 120문제 검증 JSON</a></p>
+      </div>
+    </section>
+
+    <section class="chapter section algorithm" id="algorithm" aria-labelledby="algorithm-title" data-slide="알고리즘">
+      <div class="frame">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow">MOTION GENERATION PIPELINE</p>
+            <h2 id="algorithm-title">모션 생성의 네 단계</h2>
+          </div>
+          <p>목표 Cartesian 자세에서 실제 실행 가능한 25 ms 관절 명령까지, cuRobo v0.7.8 <code>MotionGen.plan_single</code>은 네 단계를 연속 실행합니다.</p>
+        </header>
+
+        <figure class="pipeline-figure" aria-labelledby="diagram-caption">
+          <div class="pipeline-grid" role="tablist" aria-label="cuRobo v1 모션 생성 단계" data-tabs="pipeline">
+            <button type="button" class="stage-tab" id="stage-ik" role="tab" aria-selected="true" aria-controls="detail-ik">
+              <span class="stage-top"><span class="stage-index">01</span><span>IK · 15.6 ms</span></span>
+              <canvas class="stage-visual" data-diagram="ik" width="480" height="232" role="img" aria-label="서로 다른 팔 자세 두 개가 같은 목표점에 닿는 역기구학 개념도"></canvas>
+              <strong>역기구학</strong><span class="stage-description">256스크리닝 + 32시드 L-BFGS</span>
+            </button>
+            <button type="button" class="stage-tab" id="stage-seed" role="tab" aria-selected="false" aria-controls="detail-seed" tabindex="-1">
+              <span class="stage-top"><span class="stage-index">02</span><span>SEED · 0.8 ms</span></span>
+              <canvas class="stage-visual" data-diagram="seed" width="480" height="232" role="img" aria-label="장애물을 가로지르는 직선 시드와 장애물을 피해가는 PRM 시드 개념도"></canvas>
+              <strong>초기 경로</strong><span class="stage-description">지연 직선·호 시드 또는 PRM*</span>
+            </button>
+            <button type="button" class="stage-tab" id="stage-opt" role="tab" aria-selected="false" aria-controls="detail-opt" tabindex="-1">
+              <span class="stage-top"><span class="stage-index">03</span><span>TRAJOPT · 29.0 ms</span></span>
+              <canvas class="stage-visual" data-diagram="opt" width="480" height="232" role="img" aria-label="여러 초기 경로 가운데 장애물을 피하며 매끄럽게 다듬어진 궤적을 고르는 개념도"></canvas>
+              <strong>궤적 최적화</strong><span class="stage-description">61-구 병렬 L-BFGS 80회</span>
+            </button>
+            <button type="button" class="stage-tab" id="stage-time" role="tab" aria-selected="false" aria-controls="detail-time" tabindex="-1">
+              <span class="stage-top"><span class="stage-index">04</span><span>FINETUNE · 33.6 ms</span></span>
+              <canvas class="stage-visual" data-diagram="time" width="480" height="232" role="img" aria-label="관절 상태 사이의 시간 간격 델타 t를 조정하는 개념도"></canvas>
+              <strong>정밀화·검증·보간</strong><span class="stage-description">동적 Δt 64회 + 25 ms 보간</span>
+            </button>
+          </div>
+          <figcaption id="diagram-caption" class="diagram-note"><span class="loop-indicator" aria-hidden="true">↶</span><span><strong>지연 재시도 스케줄.</strong> 1~2차 시도에서는 직선 + 3개 완만 우회호 시드로 빠르게 최적화하고(101/120 해결), 깊은 충돌이 남는 복잡한 장애물(19/120)에서만 Triton 가속 PRM* 우회 경로를 생성합니다.</span><span class="note-tag">910B3 S5 p50 기준</span></figcaption>
+        </figure>
+
+        <div class="stage-details" data-panels="pipeline">
+          <section class="stage-detail" id="detail-ik" role="tabpanel" aria-labelledby="stage-ik">
+            <div><p class="eyebrow">01 / IK</p><h3>256-시드 스크리닝 + 32-시드 융합 L-BFGS</h3></div>
+            <p>시작·수축 자세와 Halton 254개 후보를 NPU에서 일괄 평가해 상위 32개를 고른 뒤, 단일 <code>NPUGraph</code> 안에서 50회 <code>D=7</code> 순환 L-BFGS와 6-보폭 선 탐색, 정확한 구·OBB·자체 충돌 여유 검사를 마칩니다.</p>
+            <div class="io"><span>910B3 p50</span><code>15.60 ms (기존 대비 191×)</code><a href="https://github.com/NVlabs/curobo/blob/v0.7.8/src/curobo/wrap/reacher/ik_solver.py">IKSolver 소스</a></div>
+          </section>
+          <section class="stage-detail" id="detail-seed" role="tabpanel" aria-labelledby="stage-seed" hidden>
+            <div><p class="eyebrow">02 / INITIAL SEED</p><h3>직선·호 4-시드 우선, 필요시에만 PRM*</h3></div>
+            <p>1차 시도에서는 최적 IK 해 <code>g0</code>로 향하는 직선 1개와 <code>sin(πt)</code> 우회호 3개를 0.8 ms 만에 NPU에서 직접 생성합니다. 실패 시 다른 팔꿈치 분기 <code>g1</code>을 1회 더 시도하고, 그래도 막히면 4,096-배치 Triton 충돌 판정이 결합된 PRM*을 호출합니다.</p>
+            <div class="io"><span>910B3 p50</span><code>0.80 ms (PRM* 시 ~61–139 ms)</code><a href="https://github.com/NVlabs/curobo/blob/v0.7.8/src/curobo/graph/prm.py">PRM* 소스</a></div>
+          </section>
+          <section class="stage-detail" id="detail-opt" role="tabpanel" aria-labelledby="stage-opt" hidden>
+            <div><p class="eyebrow">03 / TRAJOPT</p><h3>61-구 Swept-OBB · 4-시드 병렬 L-BFGS</h3></div>
+            <p>시드 4개 × 28개 결정점(32개 평가 상태, 61개 공칭 충돌 구)의 FK·Swept-OBB·자체 충돌·관절 한계·저크 비용과 VJP 기울기를 융합 Triton 커널로 계산하고, 15-이력 순환 L-BFGS와 4-후보 근사 Wolfe 선 탐색을 <code>NPUGraph</code>로 80회 재생합니다.</p>
+            <div class="io"><span>910B3 p50</span><code>29.01 ms (호환 대비 17.5×)</code><a href="https://github.com/NVlabs/curobo/blob/v0.7.8/src/curobo/wrap/reacher/trajopt.py">TrajOptSolver 소스</a></div>
+          </section>
+          <section class="stage-detail" id="detail-time" role="tabpanel" aria-labelledby="stage-time" hidden>
+            <div><p class="eyebrow">04 / FINETUNE &amp; VALIDATION</p><h3>동적 Δt 정밀화 · 온디바이스 연속 검증 · 25 ms 보간</h3></div>
+            <p>Stage 3 생존·근접(≥ −20 mm) 후보에서 속도·가속도·저크 한계에 맞는 최적 <code>Δt</code>를 산출해 64회 Finetune(충돌 가중치 10×)을 수행합니다. 최종 궤적은 NPU에서 <code>substeps=32</code> 단일 론치로 연속 충돌 검증을 마친 뒤 25 ms 명령으로 보간해 반환합니다.</p>
+            <div class="io"><span>910B3 p50</span><code>FT 22.18 + 검증·보간 11.41 ms</code><a href="https://github.com/NVlabs/curobo/blob/v0.7.8/src/curobo/wrap/reacher/motion_gen.py">MotionGen 소스</a></div>
+          </section>
+        </div>
+
+        <div class="lbfgs" id="lbfgs" aria-labelledby="lbfgs-title">
+          <header class="prm-head">
+            <div><p class="eyebrow">THE TRAJOPT INNER LOOP</p><h3 id="lbfgs-title">L-BFGS 병렬 궤적 업데이트</h3></div>
+            <p>한 시드의 28개 관절 상태를 펼친 196차원 벡터를 <code>B=4</code>개 시드(선 탐색 4후보 포함 총 16궤적 × 32시점 = 512포즈)로 동시에 평가합니다.</p>
+          </header>
+          <ol class="solver-loop">
+            <li><strong>61-구 FK &amp; Swept-OBB</strong><p>SoA 레이아웃으로 관절 변환과 61개 구 중심을 구하고, 동적 <code>nb_active</code> 루프로 실제 장애물 박스만 순회하며 스윕 충돌을 평가합니다.</p></li>
+            <li><strong>자체·목표·VJP 융합</strong><p>관절 변환을 재사용해 자체 충돌·목표 비용과 충돌 기울기의 관절 공간 역전파(VJP)를 단일 2-행 커널로 합칩니다.</p></li>
+            <li><strong>순환 이력 &amp; 후보 생성</strong><p>15쌍의 <code>s, y</code>를 복사 없이 순환 슬롯에 갱신하고 끝점 고정 마스크(<code>d[last]=0</code>)와 4개 Wolfe 후보를 한 커널에 융합합니다.</p></li>
+            <li><strong>시간축 역전파·비용 공동 론치</strong><p>1D 그리드에서 시간축 중앙차분 역전파와 2048-타일 비용 합산을 동시에 실행해 커널 론치와 메모리 왕복을 최소화합니다.</p></li>
+          </ol>
+        </div>
+
+        <div class="prm" aria-labelledby="prm-title">
+          <header class="prm-head">
+            <div><p class="eyebrow">PROBABILISTIC ROADMAP</p><h3 id="prm-title">Triton 배치 충돌 판정이 결합된 PRM*</h3></div>
+            <p>직선·우회호로 풀리지 않는 Bookshelf #99 같은 깊은 장애물 장면에서는 4,096개 관절 자세를 1.64 ms에 일괄 판정하는 Triton SoA 엔진으로 PRM*을 가속합니다.</p>
+          </header>
+          <div class="prm-grid">
+            <figure>
+              <canvas data-diagram="prm-sample" width="480" height="232" role="img" aria-label="두 관절각으로 단순화한 공간에서 충돌 영역 밖의 관절 자세를 샘플링함"></canvas>
+              <figcaption><strong>Halton 샘플 배치 판정</strong><span>4,096개 후보를 단일 SoA FK·OBB 커널로 1.64 ms에 필터링합니다.</span></figcaption>
+            </figure>
+            <figure>
+              <canvas data-diagram="prm-connect" width="480" height="232" role="img" aria-label="이웃 노드를 이은 선분 중 충돌 영역을 통과하는 연결을 검사해 제외함"></canvas>
+              <figcaption><strong><code>cdist</code> 이웃 탐색·연결</strong><span>브로드캐스트 중간 텐서를 <code>torch.cdist</code>와 요소별 조향으로 대체해 CPU 병목을 제거했습니다.</span></figcaption>
+            </figure>
+            <figure>
+              <canvas data-diagram="prm-search" width="480" height="232" role="img" aria-label="시작 S와 목표 G 사이의 연결 가능한 그래프에서 장애물을 우회하는 경로가 강조됨"></canvas>
+              <figcaption><strong>우회 시드 생성</strong><span>Bookshelf #99에서 RTX PRM*(695 ms)보다 5× 빠른 139 ms 만에 우회 시드를 생성했습니다.</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter section optimization" id="optimization" aria-labelledby="optimization-title" data-slide="최적화">
+      <div class="frame">
+        <header class="section-head">
+          <div><p class="eyebrow">ROOT CAUSE TO 910B3 KERNEL FIX</p><h2 id="optimization-title">단계별 원인 분석과 NPU 최적화</h2></div>
+          <p>각 파트에서 속도와 정확도를 떨어뜨리던 실제 원인과 하드웨어·컴파일러 이슈를 규명하고, Ascend 910B3 맞춤형으로 모두 해결했습니다.</p>
+        </header>
+
+        <div class="mechanism-list">
+          <article class="mechanism-row" id="opt-s1">
+            <div>
+              <h3>S0 → S1 · 상주 <code>MAX_OBBS=41</code> 버퍼와 공칭 61-구 모델 복원</h3>
+              <dl class="mechanism-context">
+                <div><dt>원인과 병목</dt><dd>장면마다 장애물 개수(6~41개)가 달라지면 Triton 커널 재컴파일과 버퍼 재할당이 매 요청 15초 이상 발생했습니다. 또한 기존 모델의 <code>−0.01 m</code> 구 버퍼를 복원할 때 <code>self_offset</code>을 함께 보정하지 않으면 자체 충돌 반지름이 +20 mm 과대 팽창합니다.</dd></div>
+                <div><dt>910B3 최적화</dt><dd>최대 41-OBB 고정 상주 버퍼에 원거리 더미 패딩과 인플레이스 갱신을 도입하고, <code>link_spheres +0.01 m</code>·<code>self_offset −0.01 m</code> 동시 복원으로 Franka 감사 모델과 <code>&lt; 2e−7 m</code> 오차로 일치시켰습니다.</dd></div>
+              </dl>
+              <pre aria-label="상주 워크스페이스 의사 코드"><code>world.centers.copy_(padded_41); world.nb_active.fill_(K_scene)  # 0.76 ms</code></pre>
+            </div>
+            <div class="mechanism-times"><h4>panel15 실측 · p50</h4><dl><div><dt>월드 갱신</dt><dd><span>7.3 → 0.76 ms</span><span class="gain">RTX 대비 2.5×</span></dd></div><div><dt>TrajOpt+FT</dt><dd><span>15,727 → 1,339 ms</span><span class="gain">−91.5%</span></dd></div><div><dt>전체 (B0→S1)</dt><dd><span>22,267 → 7,824 ms</span><span class="gain">2.85×</span></dd></div></dl></div>
+          </article>
+
+          <article class="mechanism-row" id="opt-s2">
+            <div>
+              <h3>S1 → S2 · 61-구 TrajOpt Triton 융합 + 동적 <code>nb_active</code> + 컴파일러 버그 수정</h3>
+              <dl class="mechanism-context">
+                <div><dt>원인과 병목</dt><dd>기존 최적화 커널은 60-구·<code>B=2</code>에만 묶여 있었고, 41-OBB 고정 루프는 박스 8개 장면에서도 41회 순회했습니다. 특히 <code>while box &lt; nb_live</code> 안에 중첩 <code>if (EARLY_SIDE=True)</code>를 두면 Triton-Ascend 컴파일러 오동작으로 충돌 비용이 <code>−1.37e6</code>으로 오염되는 치명적 버그를 발견했습니다.</dd></div>
+                <div><dt>910B3 최적화</dt><dd><code>NS=61</code>·<code>B=4</code>로 확장한 <code>curobo_ascend_ns61</code>(2048-타일 비용, 2-행 자기·목표·VJP 융합, 1D 역전파·비용 공동 론치, 순환 피드백 + 끝점 마스크 융합)을 <code>NPUGraph</code>로 캡처하고, <code>early_side=False + while nb_active</code>로 비트 단위 오차 <code>0.0</code>과 <code>0.167 ms</code>를 동시 달성했습니다.</dd></div>
+              </dl>
+              <pre aria-label="61구 TrajOpt 커널 융합"><code>full_ns61(B=4, NS=61, nb_active=K, early_side=False) → NPUGraph</code></pre>
+            </div>
+            <div class="mechanism-times"><h4>panel15 실측 · p50</h4><dl><div><dt>Stage 3 TrajOpt</dt><dd><span>954.8 → 54.7 ms</span><span class="gain">−94.3% (17.5×)</span></dd></div><div><dt>Stage 4 Finetune</dt><dd><span>384.1 → 19.2 ms</span><span class="gain">−95.0% (20.0×)</span></dd></div><div><dt>전체 (S1→S2)</dt><dd><span>7,824 → 6,088 ms</span><span class="gain">잔여 98.6% 노출</span></dd></div></dl></div>
+          </article>
+
+          <article class="mechanism-row" id="opt-s3">
+            <div>
+              <h3>S2 → S3 · Stage 1 융합 Triton Ring-L-BFGS IK 단일 <code>NPUGraph</code></h3>
+              <dl class="mechanism-context">
+                <div><dt>원인과 병목</dt><dd>기존 Torch NPU Eager autograd IK는 60회 반복 동안 수천 번의 파이썬-장치 호출로 3.1~9.3초를 소모했습니다. 또한 Ascend AI Core에서 동일 커널 내 GM 쓰기 직후 읽기는 MTE3/MTE2 비동기 RAW 해저드를 유발해 Cage #3 수렴을 깨뜨렸습니다.</dd></div>
+                <div><dt>910B3 최적화</dt><dd>256-시드 스크리닝 + 32-시드 융합 Triton <code>D=7</code> 순환 L-BFGS(최신 슬롯 0은 레지스터 포워딩으로 RAW 해저드 제거) + <code>_box_nb_active_soa</code> + 정확한 포즈·여유 판정을 단일 <code>NPUGraph</code>로 캡처했습니다.</dd></div>
+              </dl>
+              <pre aria-label="융합 IK 커널"><code>screen(256) → top32 → ring_lbfgs_50(reg_fwd_slot0) → exact_clr  # 1 graph</code></pre>
+            </div>
+            <div class="mechanism-times"><h4>panel15 실측 · p50</h4><dl><div><dt>Stage 1 IK</dt><dd><span>3,129.0 → 16.4 ms</span><span class="gain">−99.5% (191×)</span></dd></div><div><dt>41-박스 Dresser IK</dt><dd><span>8,305.9 → 25.4 ms</span><span class="gain">327×</span></dd></div><div><dt>전체 (S2→S3)</dt><dd><span>6,088 → 2,341 ms</span><span class="gain">2.60×</span></dd></div></dl></div>
+          </article>
+
+          <article class="mechanism-row" id="opt-s4">
+            <div>
+              <h3>S3 → S4 · Stage 2 지연 직선·우회호 시딩 + Batch-4096 Triton <code>PRM*</code></h3>
+              <dl class="mechanism-context">
+                <div><dt>원인과 병목</dt><dd>기존 포트는 단순 장면에도 무조건 CPU 브로드캐스트 PRM*과 256-청크 Eager 충돌 검사를 수행해 1.7~72초가 걸렸습니다. 또한 1차 시도에서 서로 다른 IK 목표를 섞으면 단일 <code>t.goal</code> 대비 <code>exp(50·error)</code>가 FP32 오버플로(<code>+inf</code>)를 일으켜 시드 3개가 무력화되었습니다.</dd></div>
+                <div><dt>910B3 최적화</dt><dd>1~2차 시도에서는 단일 <code>t.goal</code>에 맞춘 4-시드(직선 1 + <code>sin(πt)</code> 우회호 3)를 NPU에서 0.8 ms 만에 생성하고, 실패 시에만 <code>torch.cdist</code> + 4,096-배치 Triton <code>SoAFK</code>(1.64 ms) 기반 <code>FastPublicPRMWrapper</code>로 전환합니다.</dd></div>
+              </dl>
+              <pre aria-label="지연 시딩과 Triton PRM*"><code>attempt 1-2: linear_plus_3arcs(g0/g1) [0.8 ms] | fallback: Triton-PRM* [~61 ms]</code></pre>
+            </div>
+            <div class="mechanism-times"><h4>panel15 실측 · p50</h4><dl><div><dt>Stage 2 초기 경로</dt><dd><span>1,706.8 → 0.8 ms</span><span class="gain">직선 12/15 해결</span></dd></div><div><dt>Bookshelf #99 PRM*</dt><dd><span>3,805 → 139 ms</span><span class="gain">27× (RTX 5×)</span></dd></div><div><dt>전체 (S3→S4)</dt><dd><span>2,341 → 735.0 ms</span><span class="gain">3.18×</span></dd></div></dl></div>
+          </article>
+
+          <article class="mechanism-row" id="opt-s5">
+            <div>
+              <h3>S4 → S5 · Stage 4 온디바이스 검증 · 물리 단위 Bound · TOPPRA 스플라인 여백</h3>
+              <dl class="mechanism-context">
+                <div><dt>원인과 병목</dt><dd><code>S4</code>에서 남은 지연의 89.8%(630 ms)가 CPU 조밀 충돌 검증에 몰려 있었습니다. 아울러 <code>PublicV1Temporal</code>의 물리 단위 <code>bound_act</code>에 비율 YAML 값(<code>0.001</code>)을 넣으면 500× 기울기 폭발이 발생했고, 한계 경계에 붙은 궤적은 3 kg TOPPRA 3차 스플라인에서 <code>0.01–1.40 mrad</code> 오버슈트로 27건이 탈락했습니다.</dd></div>
+                <div><dt>910B3 최적화</dt><dd><code>NpuTrajectoryValidator</code>(<code>substeps=32</code> 단일 론치 연속 검증 + NPU <code>calculate_dt_fixed</code>·25 ms 보간), 물리 단위 <code>bound_act</code>([0.2, 0.05, 0.1, 5.0]), Stage 3→4 near-miss 게이트, <code>2 mrad</code> 내측 여백을 결합해 0 kg 114/120·3 kg 97/120을 달성했습니다.</dd></div>
+              </dl>
+              <pre aria-label="온디바이스 검증과 스플라인 안전 여백"><code>NpuValidator(substeps=32) + interp_25ms_npu() + inset(2e-3 rad)  # 11.6 ms</code></pre>
+            </div>
+            <div class="mechanism-times"><h4>panel15 실측 · p50</h4><dl><div><dt>검증 · 25 ms 보간</dt><dd><span>630.3 → 11.6 ms</span><span class="gain">−98.2% (54×)</span></dd></div><div><dt>3 kg 120문제 통과</dt><dd><span>82 → 97 / 120</span><span class="gain">+15건 (RTX 추월)</span></dd></div><div><dt>전체 (S4→S5)</dt><dd><span>735.0 → 88.1 ms</span><span class="gain">8.35×</span></dd></div></dl></div>
+          </article>
+
+          <article class="mechanism-row" id="opt-v2-s1">
+            <div>
+              <h3>v2/Fast S1 · 패딩 SoA 회전불변 Swept Cuboid + No-Grad PRM + <code>PBLOCK=256</code> Self-Coll</h3>
+              <dl class="mechanism-context">
+                <div><dt>원인과 병목</dt><dd>Swept 충돌에서 인접 시점 <code>idx_nbr</code>를 간접 gather하면 Ascend MTE2가 스칼라 gather로 저하되어 정적 충돌(<code>0.44 ms</code>) 대비 8.2× 느린 <code>3.59 ms</code>가 걸렸습니다. PRM은 1,747회 정적 검사마다 불필요한 그라디언트 쓰기(총 3.4 GB)를 수행했습니다.</dd></div>
+                <div><dt>910B3 최적화</dt><dd>구 버퍼를 <code>[4, N+2S]</code>로 패딩해 <code>prev/curr/next</code> 모두 100% 단위 스트라이드 아핀 로드로 전환하고, 박스 회전 불변 <code>half_dist</code> 조기 스킵 + 인라인 속도 메트릭 + No-Grad 무복사 PRM 커널을 구현했습니다.</dd></div>
+              </dl>
+              <pre aria-label="패딩 SoA Swept Cuboid"><code>sph_pad[4, N+2S] → unit-stride (idx, idx+S, idx+2S) + rot-invariant skip</code></pre>
+            </div>
+            <div class="mechanism-times"><h4>v2 910B3 실측 (19 OBB)</h4><dl><div><dt>Swept+Speed</dt><dd><span>39.7 → 2.39 ms</span><span class="gain">16.7× (Graph 0.56 ms)</span></dd></div><div><dt>Self-Coll (694쌍)</dt><dd><span>2.80 → 0.26 ms</span><span class="gain">10.7× (오차 0.0)</span></dd></div><div><dt>v2 B0 → S1</dt><dd><span>28,318 → 20,709 ms</span><span class="gain">p95 363→204초</span></dd></div></dl></div>
+          </article>
+
+          <article class="mechanism-row" id="opt-v2-s2">
+            <div>
+              <h3>v2/Fast S2 · Ascend Cube-Core 2D GEMM B-Spline + 상수폴딩 SoA Kinematics</h3>
+              <dl class="mechanism-context">
+                <div><dt>원인과 병목</dt><dd>Cox-de Boor B-Spline의 간접 gather와 역전파 <code>scatter_add_</code>, 그리고 <code>BLOCK=32</code>(41블록 = 40 AIV 2웨이브 tail) 기구학 루프가 전체 Eager 시간의 35% 이상을 점유했습니다.</dd></div>
+                <div><dt>910B3 최적화</dt><dd>사전 계산된 기저 행렬 <code>B_fwd[324,24]</code>·<code>B_bwd[20,324]</code>를 Cube-Core <code>torch.mm</code> 1회로 실행(<code>0.071 ms</code>)하고, 상수폴딩 SoA FK를 1웨이브 <code>BLOCK=64</code> + FP 융합으로 최적화했습니다.</dd></div>
+              </dl>
+              <pre aria-label="Cube-Core B-Spline 및 SoA FK"><code>torch.mm(B_fwd[324,24], C[24,112]) [0.071 ms] + SoA FK(BN=64) [0.467 ms]</code></pre>
+            </div>
+            <div class="mechanism-times"><h4>v2 910B3 실측</h4><dl><div><dt>B-Spline Fwd+Bwd</dt><dd><span>7.03 → 0.071 ms</span><span class="gain">Graph 99×</span></dd></div><div><dt>FK Fwd+Bwd</dt><dd><span>14.93 → 0.467 ms</span><span class="gain">오차 5.7e-6</span></dd></div><div><dt>v2 S1 → S2</dt><dd><span>20,709 → 13,130 ms</span><span class="gain">1.58× (IK 2.0×)</span></dd></div></dl></div>
+          </article>
+
+          <article class="mechanism-row" id="opt-v2-s3">
+            <div>
+              <h3>v2/Fast S3 · SoA 2-Pass RNEA 역동역학(Fwd/Bwd) + CSpace·ToolPose 커널</h3>
+              <dl class="mechanism-context">
+                <div><dt>원인과 병목</dt><dd>13-링크 공간 대수 RNEA의 순전파·역전파가 <code>PortableRnea</code>에서 52.5 ms/iter(전체 TrajOpt의 65%)를 소모했고, <code>cspace_state</code>·<code>cspace_position</code>·<code>tool_pose</code>가 수십 개 PyTorch op로 분산되어 있었습니다.</dd></div>
+                <div><dt>910B3 최적화</dt><dd>100% 연속 SoA <code>scf.for</code> 2-Pass RNEA + 해석적 VJP 역전파 + 3-텐서 융합 전치(<code>BLOCK=64</code>, 1웨이브)로 22.9×(Graph <code>0.422 ms</code>) 단축하고, CSpace/Legacy·Quadratic ToolPose를 스칼라 안전 2D 타일 커널로 융합했습니다.</dd></div>
+              </dl>
+              <pre aria-label="SoA 2-Pass RNEA"><code>RNEA_2Pass_SoA(BN=64, 3x_trans) [0.422 ms] + CSpace/Pose [0.075/0.052 ms]</code></pre>
+            </div>
+            <div class="mechanism-times"><h4>v2 910B3 실측 (3 kg)</h4><dl><div><dt>RNEA Fwd+Bwd</dt><dd><span>52.5 → 2.29 ms</span><span class="gain">22.9× (Graph 0.42 ms)</span></dd></div><div><dt>Tool Pose</dt><dd><span>6.06 → 0.30 ms</span><span class="gain">20.4× (Graph 0.05 ms)</span></dd></div><div><dt>v2 S2 → S3</dt><dd><span>13,130 → 4,071 ms</span><span class="gain">3.22×</span></dd></div></dl></div>
+          </article>
+
+          <article class="mechanism-row" id="opt-v2-s4">
+            <div>
+              <h3>v2/Fast S4 · 네이티브 Ascend <code>NPUGraph</code> + 무제한-M Triton L-BFGS + 융합 Wolfe</h3>
+              <dl class="mechanism-context">
+                <div><dt>원인과 병목</dt><dd>v2 TrajOpt는 <code>history=27</code> L-BFGS를 200회 반복하며, Eager 호출 오버헤드와 CUDA 전용 <code>GraphExecutor</code>·다중 스트림 분기가 NPU 그래프 캡처를 가로막았습니다.</dd></div>
+                <div><dt>910B3 최적화</dt><dd><code>GraphExecutor</code>를 단일 스트림 <code>torch.npu.NPUGraph</code>로 포팅하고, RAW 해저드가 없는 3-커널 무제한-M(<code>M≤64, D≤512</code>) Triton L-BFGS 및 1-커널 융합 Wolfe 선 탐색으로 폴백 0건을 달성했습니다.</dd></div>
+              </dl>
+              <pre aria-label="NPUGraph 및 무제한-M L-BFGS"><code>NPUGraph(GraphExecutor) + 3-kernel LBFGS(M=27) + 1-kernel Wolfe → 0 fallback</code></pre>
+            </div>
+            <div class="mechanism-times"><h4>v2 panel15 실측</h4><dl><div><dt>TrajOpt p50</dt><dd><span>3,938 → 545.6 ms</span><span class="gain">7.22×</span></dd></div><div><dt>IK p50</dt><dd><span>133.4 → 23.3 ms</span><span class="gain">5.72×</span></dd></div><div><dt>v2 S3 → S4</dt><dd><span>4,071 → 571.0 ms</span><span class="gain">7.13× (누적 49.6×)</span></dd></div></dl></div>
+          </article>
+
+          <article class="mechanism-row" id="opt-v2-s5">
+            <div>
+              <h3>v2/Fast S5 · 정적 PRM/IK Dead-RNEA 제거 + v2-Fast Triton Banded-3 TimeOpt <code>NPUGraph</code></h3>
+              <dl class="mechanism-context">
+                <div><dt>원인과 병목</dt><dd>동역학 플래너에서 정적 자세만 판정하는 PRM <code>feasibility_rollout</code>과 IK까지 매번 RNEA를 실행했고(<code>#9</code>에서 65.5초 낭비), v2-Fast TimeOpt의 32-스텝 파이썬 밴드 Cholesky가 매 반복 H2D 복사와 250개 op를 발생시켰습니다.</dd></div>
+                <div><dt>910B3 최적화</dt><dd>토크 비용이 없는 정적 롤아웃의 <code>robot_dynamics</code>를 정확히 분리해 v2 PRM tail을 추가 10% 절감(<code>B0</code> 대비 <code>max 57.7×</code>)했고, v2-Fast용 4×4 슬라이딩 레지스터 윈도우 Banded-3 Cholesky/Solve Triton 커널과 <code>NPUGraph</code> TimeOpt를 구축했습니다.</dd></div>
+              </dl>
+              <pre aria-label="PRM Dead-RNEA 제거 및 Banded-3 TimeOpt"><code>static_rollout.robot_dynamics = None | Banded3_Chol_Triton + NPUGraph(TimeOpt)</code></pre>
+            </div>
+            <div class="mechanism-times"><h4>v2 최종 성과 (120문제)</h4><dl><div><dt>0 kg 인증 · p50</dt><dd><span>113/120 · 572.1 ms</span><span class="gain">RTX +13건</span></dd></div><div><dt>3 kg 인증 · p50</dt><dd><span>111/120 · 579.8 ms</span><span class="gain">RTX +10건</span></dd></div><div><dt>0 kg p95 / max</dt><dd><span>2,615 / 9,238 ms</span><span class="gain">RTX p95 추월</span></dd></div></dl></div>
+          </article>
+
+        </div>
+
+        <article class="probe" aria-labelledby="probe-title">
+          <header>
+            <div><p class="eyebrow">STAGE-3 61-SPHERE KERNEL DRILL-DOWN</p><h3 id="probe-title">61-구 TrajOpt 내부 커널 가속 실측 (450회 &amp; 100회)</h3></div>
+            <p>대표 3개 장면의 공칭 61-구 모델에서 <code>NPUGraph</code> 450회 업데이트(B=2, 8회 반복) 및 <code>B=4</code> 100회 Stage-3 내부 커널 단계별 속도입니다.</p>
+          </header>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="61구 Stage 3 커널 내부 분해 실측">
+            <table class="report-table">
+              <thead>
+                <tr>
+                  <th scope="col">61-구 TrajOpt 프로파일 (450회, B=2, NPUGraph)</th>
+                  <th scope="col" class="num">Bookshelf #99 (8 OBB)</th>
+                  <th scope="col" class="num">Cage #3 (9 OBB)</th>
+                  <th scope="col" class="num">Tabletop #26 (19 OBB)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">호환 포트 (<code>compatibility</code>)</th><td class="num">573.05 ms</td><td class="num">620.78 ms</td><td class="num">1,104.46 ms</td></tr>
+                <tr><th scope="row">+ 시간축·FK·VJP 기본 융합 (<code>partial_ns61</code>)</th><td class="num">116.32 ms (−79.7%)</td><td class="num">91.69 ms (−85.2%)</td><td class="num">139.69 ms (−87.4%)</td></tr>
+                <tr class="selected"><th scope="row">+ 61-구 전체 융합 + <code>nb_active</code> (<code>full_ns61</code>)</th><td class="num gain"><b>103.18 ms (5.55×)</b></td><td class="num gain"><b>79.08 ms (7.85×)</b></td><td class="num gain"><b>120.67 ms (9.15×)</b></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">실제 풀-플래너 <code>B=4</code> 100-iter 단위 측정(8-OBB 장면): <code>compatibility eager 595.53 ms</code> → <code>partial_ns61 eager 231.07 ms</code> → <code>partial_ns61 graph 30.07 ms</code> → <code>full_ns61 graph (NB=41) 22.99 ms</code> → <code>full_ns61 graph (nb_active=8) 16.81 ms</code> (**35.4× 단축**, 비트 단위 일치 <code>max_abs = 0.0</code>).</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="chapter section evaluation" id="evaluation" aria-labelledby="evaluation-title" data-slide="평가 영상">
+      <div class="frame">
+        <header class="section-head">
+          <div><p class="eyebrow">VERIFIED FULL-PLANNER PLAYBACK</p><h2 id="evaluation-title">대표 3개 장면 검증 궤적과 실측</h2></div>
+          <p>아래 세 영상은 모두 Ascend 910B3 최종 <code>S5</code> 4단계 풀-플래너가 온라인 IK부터 25 ms 호스트 명령까지 생성해 <strong>0 kg·3 kg 독립 공통 검증을 모두 통과한 실제 궤적</strong>입니다.</p>
+        </header>
+        <div class="scene-grid matched-scenes">
+          <figure id="scene-bookshelf" aria-labelledby="title-bookshelf">
+            <video controls playsinline preload="none" poster="assets/evaluation/bookshelf.webp" width="1120" height="800" aria-label="Bookshelf #99 910B3 S5 풀-플래너 검증 통과 궤적 영상">
+              <source src="assets/evaluation/bookshelf.mp4" type="video/mp4">
+              <a href="assets/evaluation/bookshelf.mp4">MP4 열기</a>
+            </video>
+            <figcaption>
+              <p class="scene-source">MotionBenchMaker · #99 · 충돌 박스 8개 · PRM* 우회</p>
+              <h3 id="title-bookshelf">Bookshelf #99</h3>
+              <p>선반 칸막이를 우회해 깊은 선반 내부 목표로 진입합니다. Triton 배치 PRM*이 RTX보다 5× 빠르게 우회 경로를 찾았습니다.</p>
+              <p class="playback-status"><span class="verification">0 kg · 3 kg 독립 검증 모두 통과</span> · 여유 6.69 mm</p>
+              <dl class="scene-meta">
+                <div><dt>910B3 S5 풀-플래너</dt><dd>309.17 ms<span class="scene-range">3회 299.4–335.8 · att=3</span></dd></div>
+                <div><dt>RTX PRO 5000 풀-플래너</dt><dd>1,019.96 ms<span class="scene-range">att=5 · 910B3가 3.30× 빠름</span></dd></div>
+              </dl>
+              <p class="scene-stage-line">IK 13.6 · PRM* 139.3 · TO 110.6 · FT 20.3 · 검증 22.1 ms</p>
+              <p class="scene-aux">실행 모션 2.325초 · RTX 0 kg·3 kg 통과</p>
+              <a class="clip-download" href="assets/evaluation/bookshelf.mp4" download>MP4 다운로드</a>
+            </figcaption>
+          </figure>
+
+          <figure id="scene-cage" aria-labelledby="title-cage">
+            <video controls playsinline preload="none" poster="assets/evaluation/cage.webp" width="1120" height="800" aria-label="Cage #3 910B3 S5 풀-플래너 검증 통과 궤적 영상">
+              <source src="assets/evaluation/cage.mp4" type="video/mp4">
+              <a href="assets/evaluation/cage.mp4">MP4 열기</a>
+            </video>
+            <figcaption>
+              <p class="scene-source">MotionBenchMaker · #3 · 충돌 박스 9개 · 1차 직선 성공</p>
+              <h3 id="title-cage">Cage #3</h3>
+              <p>공칭 61-구 온라인 IK와 2 mrad 관절 한계 안전 여백으로, 과거 미통과였던 케이지 진입을 1차 시도에서 깔끔하게 통과했습니다.</p>
+              <p class="playback-status"><span class="verification">0 kg · 3 kg 독립 검증 모두 통과</span> · 여유 7.70 mm</p>
+              <dl class="scene-meta">
+                <div><dt>910B3 S5 풀-플래너</dt><dd>81.68 ms<span class="scene-range">3회 79.7–83.0 · att=1</span></dd></div>
+                <div><dt>RTX PRO 5000 풀-플래너</dt><dd>45.31 ms<span class="scene-range">0 kg·3 kg 경계 미통과</span></dd></div>
+              </dl>
+              <p class="scene-stage-line">IK 13.3 · Init 0.8 · TO 29.4 · FT 21.7 · 검증 13.3 ms</p>
+              <p class="scene-aux">실행 모션 1.625초 · 기존 B0 22.6초 대비 277× 단축</p>
+              <a class="clip-download" href="assets/evaluation/cage.mp4" download>MP4 다운로드</a>
+            </figcaption>
+          </figure>
+
+          <figure id="scene-tabletop" aria-labelledby="title-tabletop">
+            <video controls playsinline preload="none" poster="assets/evaluation/tabletop.webp" width="1120" height="800" aria-label="Tabletop #26 910B3 S5 풀-플래너 검증 통과 궤적 영상">
+              <source src="assets/evaluation/tabletop.mp4" type="video/mp4">
+              <a href="assets/evaluation/tabletop.mp4">MP4 열기</a>
+            </video>
+            <figcaption>
+              <p class="scene-source">MπNets · #26 · 충돌 박스 19개 · 1차 직선 성공</p>
+              <h3 id="title-tabletop">Tabletop #26</h3>
+              <p>19개 테이블·장애물 사이를 0.025 m 핑거 공칭 61-구 모델로 통과하며, <code>nb_active=19</code> 동적 루프로 96.6 ms에 완주했습니다.</p>
+              <p class="playback-status"><span class="verification">0 kg · 3 kg 독립 검증 모두 통과</span> · 여유 2.20 mm</p>
+              <dl class="scene-meta">
+                <div><dt>910B3 S5 풀-플래너</dt><dd>96.63 ms<span class="scene-range">3회 96.3–97.5 · att=1</span></dd></div>
+                <div><dt>RTX PRO 5000 풀-플래너</dt><dd>62.87 ms<span class="scene-range">att=1 · 0 kg·3 kg 통과</span></dd></div>
+              </dl>
+              <p class="scene-stage-line">IK 16.1 · Init 0.8 · TO 36.3 · FT 29.3 · 검증 11.1 ms</p>
+              <p class="scene-aux">실행 모션 1.700초 · 기존 B0 23.9초 대비 247× 단축</p>
+              <a class="clip-download" href="assets/evaluation/tabletop.mp4" download>MP4 다운로드</a>
+            </figcaption>
+          </figure>
+        </div>
+        <p class="scene-legend"><span><i class="start-dot" aria-hidden="true"></i>시작 손끝</span><span><i class="goal-dot" aria-hidden="true"></i>목표 손끝 + 자세축</span><span><i class="recorded-stroke" aria-hidden="true"></i>910B3 S5 25 ms 검증 궤적</span></p>
+        <div class="protocol-grid playback-protocol">
+          <article>
+            <h3>풀-플래너 25 ms 명령 직접 재생</h3>
+            <p>각 영상은 고정 관절 시드가 아니라, 목표 6D 자세로부터 온라인 IK·초기 경로·TrajOpt·Finetune·25 ms 보간을 거쳐 출력된 실제 <code>q(t)</code>를 24 fps로 렌더링했습니다. 세 장면 모두 끝점 위치 오차 5 mm 이하, 연속 구·OBB 충돌 여유 양수, 관절 동역학(0 kg·3 kg)을 통과했습니다.</p>
+          </article>
+          <article>
+            <h3>동일 조건 120문제 감사 체계</h3>
+            <p>910B3와 RTX PRO 5000의 120개 출력은 동일한 C++ <code>cone</code> 연속 충돌 검증과 Pinocchio 역동역학(Franka URDF v0.8.0)·공유 CPU TOPPRA(3 kg)로 채점했습니다. 모든 수치와 영상 해시는 아래 JSON 파일에 연결되어 있습니다.</p>
+          </article>
+        </div>
+        <p class="source-note"><a href="assets/measurements.json">120문제 · 단계별 실측 JSON</a> · <a href="assets/evaluation/scene-provenance.json">3개 장면 궤적·영상 SHA-256</a> · <a href="assets/evaluation/pilot120-manifest.json">120문제 원본 평가 목록</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="sources">
+    <div class="frame footer-content">
+      <div><p class="eyebrow">REFERENCES</p><h2>소스와 측정 기록</h2></div>
+      <div class="reference-links">
+        <a href="https://arxiv.org/abs/2310.17274">cuRobo 원 논문 <span>알고리즘과 벤치마크</span></a>
+        <a href="https://github.com/NVlabs/curobo/tree/v0.7.8">NVlabs v0.7.8 <span>공식 CUDA 소스</span></a>
+        <a href="https://github.com/Ascend/triton-ascend">Ascend Triton <span>장치 커널 구현</span></a>
+        <a href="https://github.com/fishbotics/robometrics/tree/81e3d1d605de84100d8ab880b43096aba221a48b/robometrics/content/dataset">Robometrics <span>120개 선택의 원본 YAML</span></a>
+        <a href="assets/measurements.json" download>실측 요약 JSON <span>120문제 + B0→S5 단계별 수치</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="slide-bar" hidden>
+    <div class="frame slide-controls" aria-label="발표 슬라이드 조작">
+      <button class="slide-back" type="button">이전</button>
+      <div class="slide-state" aria-live="polite"><span class="slide-current"></span><span class="slide-position"></span></div>
+      <button class="slide-next" type="button">다음</button>
+    </div>
+  </div>
+</body>
+</html>
