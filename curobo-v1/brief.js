@@ -391,7 +391,9 @@ for (const filterBar of document.querySelectorAll("[data-detail-filter]")) {
 
     document.documentElement.lang = meta.htmlLang || lang;
     document.body.dataset.lang = lang;
-    if (meta.title) document.title = meta.title;
+    const isDetailsPage = document.body.dataset.page === "details";
+    const pageTitle = isDetailsPage ? (meta.detailsTitle || meta.title) : meta.title;
+    if (pageTitle) document.title = pageTitle;
 
     for (const el of i18nNodes) {
       const key = el.getAttribute("data-i18n");
@@ -416,6 +418,16 @@ for (const filterBar of document.querySelectorAll("[data-detail-filter]")) {
 
     for (const btn of langButtons) {
       btn.setAttribute("aria-pressed", String(btn.dataset.setLang === lang));
+    }
+
+    // Keep cross-page links (index.html <-> details.html) synced with active language
+    for (const link of document.querySelectorAll("a[data-keep-lang]")) {
+      const base = link.dataset.baseHref || link.getAttribute("href");
+      if (!link.dataset.baseHref) link.dataset.baseHref = base;
+      const [pathPart, hashPart] = base.split("#");
+      const cleanPath = pathPart.split("?")[0];
+      const nextHref = cleanPath + (lang !== "ko" ? ("?lang=" + lang) : "") + (hashPart ? ("#" + hashPart) : "");
+      link.setAttribute("href", nextHref);
     }
 
     if (persist) {
