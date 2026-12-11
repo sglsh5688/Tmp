@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="공식 cuRobo v1 (v0.7.8) 4단계 모션 플래너의 NVIDIA RTX PRO 5000 GPU 대비 최종 Ascend 910B3 NPU 성능 비교: MotionBenchMaker·MπNets 120문제, 6종 로봇·Unitree G1 29-DoF 휴머노이드(GPU 대비 6.18× 빠름), FetchBench 실제 3D 메시 실측(60→310구 1.72× 확장) 및 3D 검증 영상.">
+  <meta name="description" content="공식 cuRobo v1 (v0.7.8) 4단계 모션 플래너의 NVIDIA RTX PRO 5000 GPU 대비 최종 Ascend 910B3 NPU 성능 비교: MotionBenchMaker·MπNets 120문제, 6종 로봇·Unitree G1 29/35/49-DoF 휴머노이드(IK 최대 26.75× · MotionGen 7.51× GPU 추월), FetchBench 실제 3D 메시 실측(60→310구 1.67× 확장) 및 3D 검증 영상.">
   <meta name="theme-color" content="#171b18">
   <title>cuRobo v1 (v0.7.8) · Official GPU vs Ascend 910B3 NPU 최종 성능 비교</title>
   <link rel="icon" type="image/png" href="assets/mark.png">
@@ -41,7 +41,7 @@
         <div class="hero-copy">
           <p class="eyebrow hero-kicker"><span class="signal" aria-hidden="true"></span> cuRobo v1 (v0.7.8) <span class="m-dot">·</span> Official GPU vs Final Ascend 910B3 NPU</p>
           <h1 id="title">cuRobo v1<span data-i18n="m.hero.sub">GPU vs NPU 최종 성능 비교</span></h1>
-          <p class="hero-summary" data-i18n="m.hero.summary">공식 <strong>cuRobo v1 (v0.7.8)</strong> 4단계 모션 플래너의 <strong>NVIDIA RTX PRO 5000 (CUDA)</strong> 대비 <strong>최종 Ascend 910B3 (NPU)</strong> 실측 결과입니다. MotionBench 120문제, 6종 로봇·<strong>Unitree G1 29-DoF 휴머노이드(GPU 대비 6.18× 빠름 · 서브초)</strong>, FetchBench 실제 3D 메시(60→310구 1.72× 확장) 전 벤치마크 성능표와 11종 3D 검증 영상을 한눈에 비교합니다.</p>
+          <p class="hero-summary" data-i18n="m.hero.summary">공식 <strong>cuRobo v1 (v0.7.8)</strong> 4단계 모션 플래너의 <strong>NVIDIA RTX PRO 5000 (CUDA)</strong> 대비 <strong>최종 Ascend 910B3 (NPU)</strong> 실측 결과입니다. MotionBench 120문제, 6종 로봇·<strong>Unitree G1 휴머노이드(29-DoF MotionGen 7.51× · 49-DoF 674구 IK 26.75× GPU 추월)</strong>, FetchBench 실제 3D 메시(60→310구 1.67× 확장) 전 벤치마크 성능표와 11종 3D 검증 영상을 한눈에 비교합니다.</p>
           <div class="hero-actions">
             <a class="action primary" href="#motionbench" data-i18n="m.hero.btn_mb">MotionBench 120</a>
             <a class="action secondary" href="#multirobot" data-i18n="m.hero.btn_mr">6종 로봇 · G1 휴머노이드</a>
@@ -63,19 +63,19 @@
             <small data-i18n="m.sum1.s">114/120 통과 (GPU 111/120 추월) · 3 kg도 97/120 GPU 추월</small>
           </a>
           <a class="hero-summary-card highlight" href="#multirobot">
-            <span class="card-kicker" data-i18n="m.sum2.k">UNITREE G1 29-DOF HUMANOID</span>
-            <strong data-i18n="m.sum2.v">6.18× GPU 추월</strong>
-            <small data-i18n="m.sum2.s">NPU 928.8 ms vs GPU 5,737.2 ms · IK 7.80× 빠름 (5/5 통과)</small>
+            <span class="card-kicker" data-i18n="m.sum2.k">UNITREE G1 HUMANOID (29–49 DOF)</span>
+            <strong data-i18n="m.sum2.v">7.51× / 26.75× GPU 추월</strong>
+            <small data-i18n="m.sum2.s">29-DoF MG 763.6 ms (7.51×) · 49-DoF 674구 IK 109.9 ms (26.75×)</small>
           </a>
           <a class="hero-summary-card" href="#multirobot">
-            <span class="card-kicker" data-i18n="m.sum3.k">6-ROBOT GENERALIZATION</span>
-            <strong data-i18n="m.dof_range">7–29 DoF · 40–400구</strong>
-            <small data-i18n="m.sum3.s">단일 범용 NPU 백엔드 · 6종 로봇 전원 FP32 동등성 검증</small>
+            <span class="card-kicker" data-i18n="m.sum3.k">6-ROBOT &amp; HUMANOID GENERALIZATION</span>
+            <strong data-i18n="m.dof_range">7–49 DoF · 40–674구</strong>
+            <small data-i18n="m.sum3.s">단일 범용 NPU 백엔드 · 6종 로봇 + 전신 휴머노이드 FP32 검증</small>
           </a>
           <a class="hero-summary-card" href="#fetchbench">
             <span class="card-kicker" data-i18n="m.sum4.k">FETCHBENCH 3D MESHES</span>
-            <strong>1.25 s / 2.15 s</strong>
-            <small data-i18n="m.sum4.s">60구→310구 1.72–2.81× 서브선형 확장 · 17개 실제 3D 메시 4/4 통과</small>
+            <strong>1.12 s / 1.86 s</strong>
+            <small data-i18n="m.sum4.s">60구→310구 1.67–2.88× 서브선형 확장 · 17개 실제 3D 메시 4/4 통과</small>
           </a>
         </div>
       </div>
@@ -281,32 +281,32 @@
       <div class="frame">
         <header class="section-head">
           <div>
-            <p class="eyebrow">SUITE 02 · 6-ROBOT GENERALIZATION &amp; UNITREE G1 29-DOF HUMANOID</p>
-            <h2 id="mr-title" data-i18n="m.mr.title">6종 로봇 · Unitree G1 29-DoF 휴머노이드 비교</h2>
+            <p class="eyebrow">SUITE 02 · 6-ROBOT GENERALIZATION &amp; OFFICIAL UNITREE G1 HUMANOIDS (29–49 DOF)</p>
+            <h2 id="mr-title" data-i18n="m.mr.title">6종 로봇 · Unitree G1 (29/35/49-DoF) 휴머노이드 비교</h2>
           </div>
-          <p data-i18n="m.mr.desc">로봇이나 장면별 하드코딩이 없는 <strong>단일 범용 NPU 백엔드</strong>가 공식 <strong>cuRobo v1 (v0.7.8)</strong>을 7축 단일 암, 10축 모바일 매니퓰레이터, 12/18/24축 다중 암, 그리고 29축 400구 <strong>Unitree G1 전신 휴머노이드</strong>까지 실행한 결과입니다(동일 고정 5문제 · 그래프 모드 · 3회 중앙값).</p>
+          <p data-i18n="m.mr.desc">로봇이나 장면별 하드코딩이 없는 <strong>단일 범용 NPU 백엔드</strong>가 공식 <strong>cuRobo v1 (v0.7.8)</strong>을 7축 단일 암, 10축 모바일, 12/18/24축 다중 암, 그리고 29·35·49축(최대 674구·14링크) <strong>Unitree G1 전신 휴머노이드</strong>까지 실행한 결과입니다(동일 고정 문제 · 그래프 모드 · 3회 중앙값).</p>
         </header>
 
         <div class="kpi-strip" aria-label="6-Robot & Humanoid KPI summary">
           <div class="kpi-card accent">
             <span class="kpi-label" data-i18n="m.mr.kpi1.l">UNITREE G1 29-DOF MOTIONGEN</span>
-            <strong class="kpi-value" data-i18n="m.mr.kpi1.v">6.18× GPU 추월</strong>
-            <span class="kpi-sub" data-i18n="m.mr.kpi1.s">NPU 928.8 ms vs GPU 5,737.2 ms (5/5 통과 · 서브초)</span>
+            <strong class="kpi-value" data-i18n="m.mr.kpi1.v">7.51× GPU 추월</strong>
+            <span class="kpi-sub" data-i18n="m.mr.kpi1.s">NPU 763.6 ms vs GPU 5,737.2 ms · IK 10.94× 빠름 (5/5 통과)</span>
           </div>
           <div class="kpi-card accent">
-            <span class="kpi-label" data-i18n="m.mr.kpi2.l">UNITREE G1 29-DOF IK</span>
-            <strong class="kpi-value" data-i18n="m.mr.kpi2.v">7.80× GPU 추월</strong>
-            <span class="kpi-sub" data-i18n="m.mr.kpi2.s">NPU 136.1 ms (5/5) vs GPU 1,061.1 ms (1/5)</span>
+            <span class="kpi-label" data-i18n="m.mr.kpi2.l">G1 49-DOF (674구) IK · MOTIONGEN</span>
+            <strong class="kpi-value" data-i18n="m.mr.kpi2.v">26.75× / 4.22× 추월</strong>
+            <span class="kpi-sub" data-i18n="m.mr.kpi2.s">IK 109.9 vs 2,939.5 ms · MG 3,867 vs 16,318 ms (5/5)</span>
           </div>
           <div class="kpi-card">
-            <span class="kpi-label" data-i18n="m.mr.kpi3.l">단일 백엔드 일반화 범위</span>
-            <strong class="kpi-value" data-i18n="m.dof_range">7–29 DoF · 40–400구</strong>
-            <span class="kpi-sub" data-i18n="m.mr.kpi3.s">1–4 툴링크 · 직렬 / 모바일 / 다중 암 / 전신 휴머노이드</span>
+            <span class="kpi-label" data-i18n="m.mr.kpi3.l">35-DOF 14-링크 전신 리타게팅 IK</span>
+            <strong class="kpi-value" data-i18n="m.mr.kpi3.v">8.43× 추월 · 4.2× 정밀</strong>
+            <span class="kpi-sub" data-i18n="m.mr.kpi3.s">NPU 130.0 ms (0.575 mm) vs GPU 1,095.3 ms (2.397 mm · 10/10)</span>
           </div>
           <div class="kpi-card">
-            <span class="kpi-label" data-i18n="m.mr.kpi4.l">공식 CUROBO FP32 동등성</span>
-            <strong class="kpi-value">6 / 6 PASS</strong>
-            <span class="kpi-sub" data-i18n="m.mr.kpi4.s">IK ≤ 2.0×10⁻⁷ · TrajOpt ≤ 8.9×10⁻⁴ 정밀 일치</span>
+            <span class="kpi-label" data-i18n="m.mr.kpi4.l">단일 백엔드 범위 · FP32 동등성</span>
+            <strong class="kpi-value" data-i18n="m.dof_range">7–49 DoF · 40–674구</strong>
+            <span class="kpi-sub" data-i18n="m.mr.kpi4.s">1–14 툴링크 · 전원 FP32 정밀 동등성 통과</span>
           </div>
         </div>
 
@@ -316,7 +316,7 @@
               <p class="report-label">OFFICIAL RTX PRO 5000 GPU vs FINAL ASCEND 910B3 NPU (5 FIXED TASKS · 3-REPEAT MEDIAN)</p>
               <h3 id="mr-table-title" data-i18n="m.mr.tbl.title">6종 로봇 IK 및 4단계 MotionGen 최종 성능 비교</h3>
             </div>
-            <div class="report-score" data-i18n="m.mr.tbl.score"><strong>G1 6.18× 추월</strong><span>Unitree G1 29-DoF: NPU 0.93 s vs GPU 5.74 s</span></div>
+            <div class="report-score" data-i18n="m.mr.tbl.score"><strong>G1 7.51× 추월</strong><span>Unitree G1 29-DoF: NPU 0.76 s vs GPU 5.74 s</span></div>
           </div>
 
           <div class="table-scroll" tabindex="0" role="region" aria-label="6-robot GPU vs NPU comparison table">
@@ -335,69 +335,116 @@
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row" data-i18n="m.mr.r1">Franka FR3 (7-DoF)<span class="sample-range">직렬 7축 단일 암 · 14링크 · 테이블+기둥+선반</span></th>
+                  <th scope="row" data-i18n="m.mr.r1">Franka FR3 (7-DoF)<span class="sample-range">직렬 7축 단일 암 · 13링크 · 테이블+기둥+선반</span></th>
                   <td class="num">7 · 61 · 1</td>
                   <td class="num">8.1 (5/5)</td>
-                  <td class="num"><b>38.5</b> (5/5)</td>
+                  <td class="num"><b>29.6</b> (5/5)</td>
                   <td class="num">58.8 (5/5)</td>
-                  <td class="num"><b>258.8</b> (4/5)</td>
-                  <td class="num">4.40×</td>
+                  <td class="num"><b>216.4</b> (5/5)</td>
+                  <td class="num">3.68×</td>
                   <td class="num"><span class="badge-ok">PASS</span></td>
                 </tr>
                 <tr>
                   <th scope="row" data-i18n="m.mr.r2">Franka Mobile (10-DoF)<span class="sample-range">병진 X/Y + 요(Yaw) 베이스 + 7축 암 · 17링크</span></th>
                   <td class="num">10 · 61 · 1</td>
                   <td class="num">10.0 (5/5)</td>
-                  <td class="num"><b>39.3</b> (5/5)</td>
+                  <td class="num"><b>29.8</b> (5/5)</td>
                   <td class="num">75.9 (5/5)</td>
-                  <td class="num"><b>269.8</b> (5/5)</td>
-                  <td class="num">3.55×</td>
+                  <td class="num"><b>239.2</b> (5/5)</td>
+                  <td class="num">3.15×</td>
                   <td class="num"><span class="badge-ok">PASS</span></td>
                 </tr>
                 <tr>
                   <th scope="row" data-i18n="m.mr.r3">Dual UR10e (12-DoF)<span class="sample-range">양팔 분기 트리 · 21링크 · 2 독립 툴링크</span></th>
                   <td class="num">12 · 40 · 2</td>
                   <td class="num">9.7 (5/5)</td>
-                  <td class="num"><b>47.0</b> (5/5)</td>
+                  <td class="num"><b>36.4</b> (5/5)</td>
                   <td class="num">74.2 (5/5)</td>
-                  <td class="num"><b>345.9</b> (5/5)</td>
-                  <td class="num">4.66×</td>
+                  <td class="num"><b>349.5</b> (5/5)</td>
+                  <td class="num">4.71×</td>
                   <td class="num"><span class="badge-ok">PASS</span></td>
                 </tr>
                 <tr>
                   <th scope="row" data-i18n="m.mr.r4">Tri UR10e (18-DoF)<span class="sample-range">3팔 분기 트리 · 31링크 · 3 독립 툴링크</span></th>
                   <td class="num">18 · 60 · 3</td>
                   <td class="num">12.5 (5/5)</td>
-                  <td class="num"><b>64.2</b> (5/5)</td>
+                  <td class="num"><b>46.6</b> (5/5)</td>
                   <td class="num">90.9 (5/5)</td>
-                  <td class="num"><b>463.8</b> (5/5)</td>
-                  <td class="num">5.10×</td>
+                  <td class="num"><b>470.9</b> (5/5)</td>
+                  <td class="num">5.18×</td>
                   <td class="num"><span class="badge-ok">PASS</span></td>
                 </tr>
                 <tr>
                   <th scope="row" data-i18n="m.mr.r5">Quad UR10e (24-DoF)<span class="sample-range">4팔 대형 분기 트리 · 41링크 · 4 독립 툴링크</span></th>
                   <td class="num">24 · 80 · 4</td>
                   <td class="num">15.0 (5/5)</td>
-                  <td class="num"><b>83.1</b> (1/5)</td>
+                  <td class="num"><b>58.9</b> (4/5)</td>
                   <td class="num">103.9 (5/5)</td>
-                  <td class="num"><b>558.0</b> (5/5)</td>
-                  <td class="num">5.37×</td>
+                  <td class="num"><b>606.4</b> (5/5)</td>
+                  <td class="num">5.83×</td>
                   <td class="num"><span class="badge-ok">PASS</span></td>
                 </tr>
                 <tr class="selected">
                   <th scope="row" data-i18n="m.mr.r6"><span class="arm-pill final">G1</span>Unitree G1 Humanoid (29-DoF)<span class="sample-range">전신 4지(양손+양발) · 35링크 · 400구 (&gt;16,384 자체충돌쌍)</span></th>
                   <td class="num"><b>29 · 400 · 4</b></td>
                   <td class="num">1,061.1 (1/5)</td>
-                  <td class="num hit-cell"><b>136.1</b> (5/5)<span class="sample-range" data-i18n="m.mr.r6.ikw">GPU 대비 7.80× 빠름</span></td>
+                  <td class="num hit-cell"><b>97.0</b> (5/5)<span class="sample-range" data-i18n="m.mr.r6.ikw">GPU 대비 10.94× 빠름</span></td>
                   <td class="num">5,737.2 (5/5)</td>
-                  <td class="num hit-cell"><b>928.8</b> (5/5)</td>
-                  <td class="num"><span class="badge-win" data-i18n="m.mr.r6.win">0.16× (6.18× 빠름)</span></td>
+                  <td class="num hit-cell"><b>763.6</b> (5/5)</td>
+                  <td class="num"><span class="badge-win" data-i18n="m.mr.r6.win">0.13× (7.51× 빠름)</span></td>
                   <td class="num"><span class="badge-ok">PASS</span></td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p class="table-note" data-i18n="m.mr.tbl.note">모든 로봇은 공식 cuRobo <code>MotionGen</code> 기본 설정(<code>num_ik_seeds=32, num_trajopt_seeds=4, num_graph_seeds=4</code>)으로 동일 고정 5문제를 풀었습니다. 400개 충돌 구를 가진 <strong>Unitree G1 29-DoF 휴머노이드</strong>에서는 자체충돌 쌍이 16,384개를 넘어 공식 CUDA가 저속 경로로 전환되는 반면, 최종 NPU 백엔드는 계층형 공간 블록 가지치기와 벡터 메모리 연속화 설계로 <strong>IK 7.80× · MotionGen 6.18×(0.93 s 서브초)로 RTX PRO 5000을 압도</strong>했습니다. (<a href="details.html#general-opt" data-keep-lang>상세 원리 보기 →</a>)</p>
+          <p class="table-note" data-i18n="m.mr.tbl.note">모든 로봇은 공식 cuRobo <code>MotionGen</code> 기본 설정(<code>num_ik_seeds=32, num_trajopt_seeds=4, num_graph_seeds=4</code>)으로 동일 고정 5문제를 풀었습니다. 400개 충돌 구를 가진 <strong>Unitree G1 29-DoF 휴머노이드</strong>에서는 자체충돌 쌍이 16,384개를 넘어 공식 CUDA가 저속 경로로 전환되는 반면, 최종 NPU 백엔드는 범용 계층형 공간 블록 가지치기와 벡터 메모리 연속화 설계로 <strong>IK 10.94× · MotionGen 7.51×(0.76 s 서브초)로 RTX PRO 5000을 압도</strong>했으며, 6종 로봇 전원 IK 속도(1.29×–1.41×)와 Franka 성공률(5/5)도 동반 향상되었습니다. (<a href="details.html#general-opt" data-keep-lang>상세 원리 보기 →</a>)</p>
+        </article>
+
+        <article class="result-panel" style="margin-bottom:1.35rem" aria-labelledby="hum-table-title">
+          <div class="report-intro">
+            <div>
+              <p class="report-label">SAMPLED OFFICIAL CUROBO HUMANOID BENCHMARKS (SEC 7.4 &amp; SEC 7.5.1 · EXACT V0.7.8 · GRAPH MODE)</p>
+              <h3 id="hum-table-title" data-i18n="m.hum.tbl.title">공식 cuRobo 휴머노이드 고자유도 벤치마크 (49-DoF 674구 · 35-DoF 14링크 리타게팅)</h3>
+            </div>
+            <div class="report-score" data-i18n="m.hum.tbl.score"><strong>최대 26.75× 추월</strong><span>49-DoF IK 109.9 ms · MG 3.87 s · 35-DoF 리타게팅 8.43×</span></div>
+          </div>
+
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Official Humanoid benchmark GPU vs NPU comparison table">
+            <table class="report-table step-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="m.hum.th1">공식 휴머노이드 벤치마크</th>
+                  <th scope="col" class="num" data-i18n="m.hum.th2">DoF · 구 · 추적링크</th>
+                  <th scope="col" class="num" data-i18n="m.hum.th3">GPU IK<span>ms (성공 · 오차)</span></th>
+                  <th scope="col" class="num" data-i18n="m.hum.th4">NPU IK<span>ms (성공 · 오차)</span></th>
+                  <th scope="col" class="num" data-i18n="m.hum.th5">GPU MotionGen<span>ms (성공)</span></th>
+                  <th scope="col" class="num" data-i18n="m.hum.th6">NPU MotionGen<span>ms (성공)</span></th>
+                  <th scope="col" class="num" data-i18n="m.hum.th7">NPU 우위<span>vs RTX PRO 5000</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="selected">
+                  <th scope="row" data-i18n="m.hum.r1"><span class="arm-pill final">49D</span>Unitree G1 전신 + 다지 손 (Sec 7.4)<span class="sample-range">49축 · 56링크 · 양손+양발 4지 동시 제어 · 674 충돌 구 · 5문제</span></th>
+                  <td class="num"><b>49 · 674 · 4</b></td>
+                  <td class="num">2,939.5 (5/5)<span class="sample-range">0.043 mm</span></td>
+                  <td class="num hit-cell"><b>109.9</b> (5/5)<span class="sample-range" data-i18n="m.hum.r1.ikw">0.015 mm · 26.75× 빠름</span></td>
+                  <td class="num">16,317.9 (5/5)</td>
+                  <td class="num hit-cell"><b>3,867.3</b> (5/5)</td>
+                  <td class="num"><span class="badge-win" data-i18n="m.hum.r1.win">IK 26.75× · MG 4.22×</span></td>
+                </tr>
+                <tr class="selected">
+                  <th scope="row" data-i18n="m.hum.r2"><span class="arm-pill final">35D</span>Unitree G1 전신 리타게팅 (Sec 7.5.1)<span class="sample-range">35축 · 42링크 · 14개 전신 링크 동시 추종 · 400 충돌 구 · 10문제</span></th>
+                  <td class="num"><b>35 · 400 · 14</b></td>
+                  <td class="num">1,095.3 (10/10)<span class="sample-range">2.397 mm</span></td>
+                  <td class="num hit-cell"><b>130.0</b> (10/10)<span class="sample-range" data-i18n="m.hum.r2.ikw">0.575 mm · 4.2× 정밀</span></td>
+                  <td class="num">—</td>
+                  <td class="num">—</td>
+                  <td class="num"><span class="badge-win" data-i18n="m.hum.r2.win">IK 8.43× 빠름</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note" data-i18n="m.hum.note">공식 cuRobo 휴머노이드 벤치마크(49-DoF 674구 및 35-DoF 14-링크 전신 리타게팅)에서 GPU와 동일한 고정 작업·3회 중앙값 조건으로 측정했습니다. 전신 고자유도·다구(400–674구) 환경에서 최종 범용 NPU 백엔드는 <strong>49-DoF IK 26.75× · MotionGen 4.22×</strong>, <strong>35-DoF 14-링크 리타게팅 IK 8.43× 빠르고 4.2× 높은 위치 정밀도</strong>(0.575 mm vs 2.397 mm)를 동시에 달성했습니다.</p>
         </article>
 
         <div class="bench-subhead">
@@ -416,7 +463,7 @@
               <h3>Franka FR3 (7-DoF)</h3>
               <p data-i18n="m.mr.v1.p">테이블·기둥·상단 선반 장애물 사이를 통과하는 직렬 7축 단일 암 기준 벤치마크입니다.</p>
               <dl class="scene-meta">
-                <div><dt data-i18n="m.mr.m.npu">Ascend 910B3 NPU</dt><dd>258.8 ms<span class="scene-range">IK 38.5 ms · 4/5</span></dd></div>
+                <div><dt data-i18n="m.mr.m.npu">Ascend 910B3 NPU</dt><dd>216.4 ms<span class="scene-range">IK 29.6 ms · 5/5</span></dd></div>
                 <div><dt data-i18n="m.mr.m.gpu">RTX PRO 5000 GPU</dt><dd>58.8 ms<span class="scene-range">IK 8.1 ms · 5/5</span></dd></div>
               </dl>
               <p class="scene-stage-line">FP32 Parity: IK 6.1e-8 · TrajOpt 6.3e-8</p>
@@ -434,7 +481,7 @@
               <h3>Franka Mobile (10-DoF)</h3>
               <p data-i18n="m.mr.v2.p">병진 X/Y·요(Yaw) 이동 베이스와 7축 매니퓰레이터를 단일 기구학 트리로 동시 최적화합니다.</p>
               <dl class="scene-meta">
-                <div><dt data-i18n="m.mr.m.npu">Ascend 910B3 NPU</dt><dd>269.8 ms<span class="scene-range">IK 39.3 ms · 5/5</span></dd></div>
+                <div><dt data-i18n="m.mr.m.npu">Ascend 910B3 NPU</dt><dd>239.2 ms<span class="scene-range">IK 29.8 ms · 5/5</span></dd></div>
                 <div><dt data-i18n="m.mr.m.gpu">RTX PRO 5000 GPU</dt><dd>75.9 ms<span class="scene-range">IK 10.0 ms · 5/5</span></dd></div>
               </dl>
               <p class="scene-stage-line">FP32 Parity: IK 2.2e-8 · TrajOpt 6.1e-8</p>
@@ -452,7 +499,7 @@
               <h3>Dual UR10e (12-DoF)</h3>
               <p data-i18n="m.mr.v3.p">2개 독립 툴링크의 동시 목표 자세를 추종하면서 양팔 간 자체충돌을 함께 회피합니다.</p>
               <dl class="scene-meta">
-                <div><dt data-i18n="m.mr.m.npu">Ascend 910B3 NPU</dt><dd>345.9 ms<span class="scene-range">IK 47.0 ms · 5/5</span></dd></div>
+                <div><dt data-i18n="m.mr.m.npu">Ascend 910B3 NPU</dt><dd>349.5 ms<span class="scene-range">IK 36.4 ms · 5/5</span></dd></div>
                 <div><dt data-i18n="m.mr.m.gpu">RTX PRO 5000 GPU</dt><dd>74.2 ms<span class="scene-range">IK 9.7 ms · 5/5</span></dd></div>
               </dl>
               <p class="scene-stage-line">FP32 Parity: IK 5.3e-8 · TrajOpt 4.9e-8</p>
@@ -470,7 +517,7 @@
               <h3>Tri UR10e (18-DoF)</h3>
               <p data-i18n="m.mr.v4.p">중앙 기둥 장애물 주변의 3개 UR10e 암(31링크)을 하나의 협조 궤적으로 동시 계획합니다.</p>
               <dl class="scene-meta">
-                <div><dt data-i18n="m.mr.m.npu">Ascend 910B3 NPU</dt><dd>463.8 ms<span class="scene-range">IK 64.2 ms · 5/5</span></dd></div>
+                <div><dt data-i18n="m.mr.m.npu">Ascend 910B3 NPU</dt><dd>470.9 ms<span class="scene-range">IK 46.6 ms · 5/5</span></dd></div>
                 <div><dt data-i18n="m.mr.m.gpu">RTX PRO 5000 GPU</dt><dd>90.9 ms<span class="scene-range">IK 12.5 ms · 5/5</span></dd></div>
               </dl>
               <p class="scene-stage-line">FP32 Parity: IK 5.4e-8 · TrajOpt 8.9e-4</p>
@@ -486,9 +533,9 @@
             <figcaption>
               <p class="scene-source" data-i18n="m.mr.v5.src">24-DoF Quad-Arm Tree · 80 Spheres · 4 Tools</p>
               <h3>Quad UR10e (24-DoF)</h3>
-              <p data-i18n="m.mr.v5.p">4개 협조 암(41링크·80구·4 독립 목표)을 범용 다축 시간최적화 엔진으로 558 ms에 해결합니다.</p>
+              <p data-i18n="m.mr.v5.p">4개 협조 암(41링크·80구·4 독립 목표)을 범용 다축 시간최적화 엔진으로 606 ms(IK 58.9 ms)에 해결합니다.</p>
               <dl class="scene-meta">
-                <div><dt data-i18n="m.mr.m.npu">Ascend 910B3 NPU</dt><dd>558.0 ms<span class="scene-range">IK 83.1 ms · 5/5</span></dd></div>
+                <div><dt data-i18n="m.mr.m.npu">Ascend 910B3 NPU</dt><dd>606.4 ms<span class="scene-range">IK 58.9 ms (4/5) · MG 5/5</span></dd></div>
                 <div><dt data-i18n="m.mr.m.gpu">RTX PRO 5000 GPU</dt><dd>103.9 ms<span class="scene-range">IK 15.0 ms · 5/5</span></dd></div>
               </dl>
               <p class="scene-stage-line">FP32 Parity: IK 6.1e-8 · TrajOpt 4.5e-8</p>
@@ -504,9 +551,9 @@
             <figcaption>
               <p class="scene-source" data-i18n="m.mr.v6.src">29-DoF Whole-Body Humanoid · 400 Spheres · 4 Limbs</p>
               <h3>Unitree G1 (29-DoF)</h3>
-              <p data-i18n="m.mr.v6.p">양손·양발 4지 동시 목표와 400개 전신 충돌 구 자체충돌을 0.93초에 처리하며 <strong>GPU 대비 6.18× 빠릅니다</strong>.</p>
+              <p data-i18n="m.mr.v6.p">양손·양발 4지 동시 목표와 400개 전신 충돌 구 자체충돌을 0.76초에 처리하며 <strong>GPU 대비 7.51× 빠릅니다</strong>.</p>
               <dl class="scene-meta">
-                <div><dt data-i18n="m.mr.m.npu">Ascend 910B3 NPU</dt><dd data-i18n="m.mr.v6.npu">928.8 ms<span class="scene-range">IK 136.1 ms · 5/5 · GPU 6.18× 추월</span></dd></div>
+                <div><dt data-i18n="m.mr.m.npu">Ascend 910B3 NPU</dt><dd data-i18n="m.mr.v6.npu">763.6 ms<span class="scene-range">IK 97.0 ms · 5/5 · GPU 7.51× 추월</span></dd></div>
                 <div><dt data-i18n="m.mr.m.gpu">RTX PRO 5000 GPU</dt><dd>5,737.2 ms<span class="scene-range">IK 1,061.1 ms (1/5) · MG 5/5</span></dd></div>
               </dl>
               <p class="scene-stage-line">FP32 Parity: IK 2.0e-7 · TrajOpt 5.8e-5</p>
@@ -531,18 +578,18 @@
         <div class="kpi-strip" aria-label="FetchBench Real 3D Mesh KPI summary">
           <div class="kpi-card accent">
             <span class="kpi-label" data-i18n="m.fb.kpi1.l">60구 파지 접근 (REACH-TO-GRASP)</span>
-            <strong class="kpi-value">1.25 – 1.38 s</strong>
-            <span class="kpi-sub" data-i18n="m.fb.kpi1.s">GPU 0.74 – 0.77 s 대비 1.68× – 1.79×</span>
+            <strong class="kpi-value">1.12 – 1.25 s</strong>
+            <span class="kpi-sub" data-i18n="m.fb.kpi1.s">GPU 0.74 – 0.77 s 대비 1.50× – 1.62×</span>
           </div>
           <div class="kpi-card accent">
             <span class="kpi-label" data-i18n="m.fb.kpi2.l">310구 물체 이송 (PICK-AND-CARRY)</span>
-            <strong class="kpi-value">2.15 – 3.88 s</strong>
-            <span class="kpi-sub" data-i18n="m.fb.kpi2.s">GPU 0.88 – 0.91 s 대비 2.46× – 4.28×</span>
+            <strong class="kpi-value">1.86 – 3.61 s</strong>
+            <span class="kpi-sub" data-i18n="m.fb.kpi2.s">GPU 0.88 – 0.91 s 대비 2.13× – 3.98×</span>
           </div>
           <div class="kpi-card">
             <span class="kpi-label" data-i18n="m.fb.kpi3.l">60 → 310구 (5.17×) 확장비</span>
-            <strong class="kpi-value" data-i18n="m.fb.kpi3.v">1.72× – 2.81×</strong>
-            <span class="kpi-sub" data-i18n="m.fb.kpi3.s">충돌 구 5.17배 증가에도 1.72–2.81× 서브선형 스케일링 달성</span>
+            <strong class="kpi-value" data-i18n="m.fb.kpi3.v">1.67× – 2.88×</strong>
+            <span class="kpi-sub" data-i18n="m.fb.kpi3.s">충돌 구 5.17배 증가에도 1.67–2.88× 서브선형 · IK 0.99× 평탄</span>
           </div>
           <div class="kpi-card">
             <span class="kpi-label" data-i18n="m.fb.kpi4.l">실제 3D 메시 계획 성공률</span>
@@ -557,7 +604,7 @@
               <p class="report-label">OFFICIAL RTX PRO 5000 GPU vs FINAL ASCEND 910B3 NPU (PURE MOTIONGEN WALL-TIME)</p>
               <h3 id="fb-table-title" data-i18n="m.fb.tbl.title">FetchBench 4개 실측 호출 최종 성능 비교 (GPU vs NPU)</h3>
             </div>
-            <div class="report-score" data-i18n="m.fb.tbl.score"><strong>서브선형 1.72×</strong><span>60구 1.25 s · 310구 2.15 s · 4/4 전원 통과</span></div>
+            <div class="report-score" data-i18n="m.fb.tbl.score"><strong>서브선형 1.67×</strong><span>60구 1.12 s · 310구 1.86 s · 4/4 전원 통과</span></div>
           </div>
 
           <div class="table-scroll" tabindex="0" role="region" aria-label="FetchBench GPU vs NPU comparison table">
@@ -580,9 +627,9 @@
                   <td class="num">60</td>
                   <td class="num">0.744</td>
                   <td class="num">0.033 / 0.029 / 0.667</td>
-                  <td class="num hit-cell"><b>1.252</b></td>
-                  <td class="num">0.127 / 0.077 / 1.043</td>
-                  <td class="num"><b>1.68×</b> <span class="badge-ok">PASS</span></td>
+                  <td class="num hit-cell"><b>1.116</b></td>
+                  <td class="num">0.118 / 0.047 / 0.946</td>
+                  <td class="num"><b>1.50×</b> <span class="badge-ok">PASS</span></td>
                   <td class="num">—</td>
                 </tr>
                 <tr class="selected">
@@ -590,19 +637,19 @@
                   <td class="num"><b>310</b></td>
                   <td class="num">0.875</td>
                   <td class="num">0.022 / 0.029 / 0.821</td>
-                  <td class="num hit-cell"><b>2.150</b></td>
-                  <td class="num">0.131 / 0.265 / 1.749</td>
-                  <td class="num"><b>2.46×</b> <span class="badge-ok">PASS</span></td>
-                  <td class="num gain" data-i18n="m.fb.sc1"><b>1.72×</b><span class="sample-range">서브선형</span></td>
+                  <td class="num hit-cell"><b>1.861</b></td>
+                  <td class="num">0.117 / 0.216 / 1.521</td>
+                  <td class="num"><b>2.13×</b> <span class="badge-ok">PASS</span></td>
+                  <td class="num gain" data-i18n="m.fb.sc1"><b>1.67×</b><span class="sample-range">서브선형</span></td>
                 </tr>
                 <tr>
                   <th scope="row" data-i18n="m.fb.r3"><code>inputs-2048 / call-0</code><span class="sample-range">Reach-to-Grasp · 17개 실제 3D 메시</span></th>
                   <td class="num">60</td>
                   <td class="num">0.773</td>
                   <td class="num">0.032 / 0.029 / 0.708</td>
-                  <td class="num hit-cell"><b>1.381</b></td>
-                  <td class="num">0.107 / 0.130 / 1.137</td>
-                  <td class="num"><b>1.79×</b> <span class="badge-ok">PASS</span></td>
+                  <td class="num hit-cell"><b>1.252</b></td>
+                  <td class="num">0.098 / 0.092 / 1.057</td>
+                  <td class="num"><b>1.62×</b> <span class="badge-ok">PASS</span></td>
                   <td class="num">—</td>
                 </tr>
                 <tr>
@@ -610,15 +657,15 @@
                   <td class="num"><b>310</b></td>
                   <td class="num">0.907</td>
                   <td class="num">0.023 / 0.032 / 0.849</td>
-                  <td class="num hit-cell"><b>3.878</b></td>
-                  <td class="num">0.137 / 0.285 / 3.452</td>
-                  <td class="num"><b>4.28×</b> <span class="badge-ok">PASS</span></td>
-                  <td class="num gain" data-i18n="m.fb.sc2"><b>2.81×</b><span class="sample-range">서브선형</span></td>
+                  <td class="num hit-cell"><b>3.607</b></td>
+                  <td class="num">0.123 / 0.241 / 3.238</td>
+                  <td class="num"><b>3.98×</b> <span class="badge-ok">PASS</span></td>
+                  <td class="num gain" data-i18n="m.fb.sc2"><b>2.88×</b><span class="sample-range">서브선형</span></td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p class="table-note" data-i18n="m.fb.tbl.note">모든 수치는 웜업 후 3회 반복 중앙값 기준 순수 <code>MotionGen.plan_single</code> 계획 벽시계 시간(<code>IK + Graph + TrajOpt</code>)이며, 신경망 파지 생성(GraspGen)과 물리 로봇 이동 시간은 분리되어 있습니다. 충돌 구 수가 5.17배(60→310) 늘어날 때 NPU 실행 시간은 <strong>1.72×–2.81×</strong>(IK는 <strong>1.03×</strong> 평탄 확장)만 증가하는 강한 서브선형 확장을 달성했습니다.</p>
+          <p class="table-note" data-i18n="m.fb.tbl.note">모든 수치는 웜업 후 3회 반복 중앙값 기준 순수 <code>MotionGen.plan_single</code> 계획 벽시계 시간(<code>IK + Graph + TrajOpt</code>)이며, 신경망 파지 생성(GraspGen)과 물리 로봇 이동 시간은 분리되어 있습니다. 충돌 구 수가 5.17배(60→310) 늘어날 때 NPU 실행 시간은 <strong>1.67×–2.88×</strong>(IK는 <strong>0.99×</strong> 완전 평탄 확장)만 증가하는 강한 서브선형 확장을 달성했습니다.</p>
         </article>
 
         <div class="bench-subhead">
@@ -636,12 +683,12 @@
               <p class="scene-source" data-i18n="m.fb.v1.src">FetchBench inputs-1024 · call-2 · 60 Spheres · 17 Real 3D Meshes</p>
               <h3 data-i18n="m.fb.v1.h">Reach-to-Grasp (60구 · 파지 접근)</h3>
               <p data-i18n="m.fb.v1.p">실제 3D 메시 가구와 테이블 장애물(32,122 삼각형)을 회피하며 Franka FR3가 파지 대상 사이드 테이블 목표 자세로 접근합니다.</p>
-              <p class="playback-status" data-i18n="m.fb.v1.st"><span class="verification">4단계 MotionGen 1회 시도 성공</span> · GPU 대비 1.68×</p>
+              <p class="playback-status" data-i18n="m.fb.v1.st"><span class="verification">4단계 MotionGen 1회 시도 성공</span> · GPU 대비 1.50×</p>
               <dl class="scene-meta">
-                <div><dt data-i18n="m.fb.m.npu">Ascend 910B3 NPU</dt><dd>1.252 s<span class="scene-range">IK 0.127 · Graph 0.077 · TrajOpt 1.043 s</span></dd></div>
+                <div><dt data-i18n="m.fb.m.npu">Ascend 910B3 NPU</dt><dd>1.116 s<span class="scene-range">IK 0.118 · Graph 0.047 · TrajOpt 0.946 s</span></dd></div>
                 <div><dt data-i18n="m.fb.m.gpu">RTX PRO 5000 GPU</dt><dd>0.744 s<span class="scene-range">IK 0.033 · Graph 0.029 · TrajOpt 0.667 s</span></dd></div>
               </dl>
-              <p class="scene-stage-line">17 Real 3D Meshes · 60 Active Spheres · Traj 119 steps · FP32 Parity PASS</p>
+              <p class="scene-stage-line">17 Real 3D Meshes · 60 Active Spheres · Traj 142 steps · FP32 Parity PASS</p>
               <a class="clip-download" href="assets/evaluation/fetchbench_call2.mp4" download data-i18n="ui.dl">MP4 다운로드</a>
             </figcaption>
           </figure>
@@ -655,12 +702,12 @@
               <p class="scene-source" data-i18n="m.fb.v2.src">FetchBench inputs-1024 · call-3 · 310 Spheres (61 Arm + 249 Held Object)</p>
               <h3 data-i18n="m.fb.v2.h">Pick-and-Carry (310구 · 파지 물체 동적 부착 이송)</h3>
               <p data-i18n="m.fb.v2.p">249개 구로 근사된 파지 물체(주황색 클러스터)를 엔드이펙터에 실시간 부착해 16개 배경 3D 메시와 충돌 없이 이송합니다.</p>
-              <p class="playback-status" data-i18n="m.fb.v2.st"><span class="verification">4단계 MotionGen 1회 시도 성공</span> · 60→310구 1.72× 서브선형 확장</p>
+              <p class="playback-status" data-i18n="m.fb.v2.st"><span class="verification">4단계 MotionGen 1회 시도 성공</span> · 60→310구 1.67× 서브선형 확장</p>
               <dl class="scene-meta">
-                <div><dt data-i18n="m.fb.m.npu">Ascend 910B3 NPU</dt><dd>2.150 s<span class="scene-range">IK 0.131 · Graph 0.265 · TrajOpt 1.749 s</span></dd></div>
+                <div><dt data-i18n="m.fb.m.npu">Ascend 910B3 NPU</dt><dd>1.861 s<span class="scene-range">IK 0.117 · Graph 0.216 · TrajOpt 1.521 s</span></dd></div>
                 <div><dt data-i18n="m.fb.m.gpu">RTX PRO 5000 GPU</dt><dd>0.875 s<span class="scene-range">IK 0.022 · Graph 0.029 · TrajOpt 0.821 s</span></dd></div>
               </dl>
-              <p class="scene-stage-line">17 Real 3D Meshes · 310 Active Spheres · Traj 130 steps · FP32 Parity 3.54e-8</p>
+              <p class="scene-stage-line">17 Real 3D Meshes · 310 Active Spheres · Traj 131 steps · FP32 Parity 1.44e-6</p>
               <a class="clip-download" href="assets/evaluation/fetchbench_call3.mp4" download data-i18n="ui.dl">MP4 다운로드</a>
             </figcaption>
           </figure>
@@ -681,7 +728,7 @@
           <div>
             <p class="eyebrow">DEEP-DIVE ENGINEERING REPORT</p>
             <h3 data-i18n="m.cta.h">어떻게 이 성능을 달성했을까? — 알고리즘 · NPU 최적화 상세 보기</h3>
-            <p data-i18n="m.cta.p">cuRobo v1 4단계 파이프라인 구조, Baseline에서 최종본까지의 단계별 병목 해소(253× / 208× 가속), 범용 다종 로봇·휴머노이드·3D 메시 커널 설계, Ascend 910B3 하드웨어·컴파일러 이슈 해결 및 FP32 수치 검증 전 과정을 체계적으로 정리했습니다.</p>
+            <p data-i18n="m.cta.p">cuRobo v1 4단계 파이프라인 구조, Baseline에서 최종본까지의 단계별 병목 해소(253× / 240× 가속), 범용 다종 로봇·휴머노이드(최대 49-DoF)·3D 메시 커널 설계, Ascend 910B3 하드웨어·컴파일러 이슈 해결 및 FP32 수치 검증 전 과정을 체계적으로 정리했습니다.</p>
           </div>
           <a class="action primary" href="details.html" data-keep-lang data-i18n="m.cta.btn">알고리즘·최적화 상세 페이지 열기 →</a>
         </div>
